@@ -1,6 +1,5 @@
 // スペースのサーバー側に足すアクションの見本。
-// 注意: 本物のスペースではまだ動かしていません。defineAction / ctx.db / ctx.agent.spawnTask の書き方は、
-//       公開されている muse-talk（https://github.com/nyosegawa/muse-talk）の説明を参考にした推測を含みます。
+// 注意: 本物のスペースではまだ動かしていません。defineAction / ctx.db / ctx.agent.spawnTask の書き方には、推測が入っています。
 //       Muse に「この見本を、いまのスペースの書き方に合わせて入れて」と頼んでください。
 import { defineAction, z } from "@hatch/space-sdk";
 import { desc, eq, inArray } from "drizzle-orm";

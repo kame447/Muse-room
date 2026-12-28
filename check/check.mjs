@@ -14,12 +14,13 @@ const cached = homedir() + '/.cache/ms-playwright/chromium-1148/chrome-linux/chr
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (existsSync(cached) ? cached : undefined), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad++; console.log((ok ? 'OK   ' : 'だめ ') + text); };
+const SLOWER = /models\/(room_ways|programs|gull)\.bin/;        // 先に計算しておいた物。なくても動く
 const OPTIONAL = /muse-status\.json|muse-place\.json|vendor\/three\/three\.module\.js|api\.open-meteo\.com|favicon/;
 try {
-  const page = await browser.newPage({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true }), errors = [], missing = [];
+  const page = await browser.newPage({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true }), errors = [], missing = [], slower = new Set();
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
-  page.on('response', r => { if (r.status() >= 400 && !OPTIONAL.test(r.url())) missing.push(r.status() + ' ' + r.url()); });
+  page.on('response', r => { if (r.status() >= 400 && SLOWER.test(r.url())) slower.add(new URL(r.url()).pathname.split('/').pop()); else if (r.status() >= 400 && !OPTIONAL.test(r.url())) missing.push(r.status() + ' ' + r.url()); });
   page.on('requestfailed', r => { if (!OPTIONAL.test(r.url())) missing.push('届かない ' + r.url()); });
 
   // still=1: 1コマずつ、頼んだ時だけ描く。GPUのない機械でも重くならない
@@ -63,6 +64,7 @@ try {
     console.log('本物のデータ:', r.link ? 'つながっています' : 'まだです（見本が出ます。つなぎ方は app/つなぎ方.md にあります）');
   }
   say(!errors.length, 'プログラムの間違いがない' + (errors.length ? ':\n     ' + [...new Set(errors)].slice(0, 8).join('\n     ') : ''));
+  if (slower.size) console.log(`知らせ: ${[...slower].join('、')} がありません。部屋は動きますが、開くのが少しおそくなります`);
   say(!missing.length, '足りないファイルがない' + (missing.length ? ':\n     ' + [...new Set(missing)].slice(0, 12).join('\n     ') : ''));
 } finally { await browser.close(); }
 console.log(bad ? `だめな所が ${bad} つあります。README の「うまくいかない時」を見てください。` : 'ぜんぶ大丈夫です'); process.exit(bad ? 1 : 0);
