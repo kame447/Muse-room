@@ -1,36 +1,37 @@
 // 開いた時の中身「みんなが持ってくる」。画面ごとに、持ってくる役と持ち物がちがう。
-// どれも data.js だけを見て、{ stage: 役と一言, mast: 動かない見出し, list: 上下に動く中身, over: 手前に重なる手 } を返す。
+// どれも data.js だけを見て、{ stage: 役と一言, mast: 動かない見出し, list: 上下に動く中身, over: 手前に重なる手, aim: 横の列で選んでいるもの } を返す。
 // 押した時にすることは acts に名前で並ぶ。
 import { due, when, cite, clockOf, hm, long, states } from './data.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // 題は言葉の切れ目でだけ折り返す（最後の1字だけが次の行に落ちないように）
 const cut = globalThis.Intl?.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
-const soft = (s) => { if (!cut) return esc(s); const out = []; for (const { segment: w } of cut.segment(String(s ?? ''))) { const p = out.at(-1); if (p && (/^[ぁ-んー、。，．！？」』）】・…\s]+$/.test(w) || /[「『（【#]$/.test(p) || (/[\d.]$/.test(p) && !/^[「『（【]/.test(w)))) out[out.length - 1] += w; else out.push(w); } return out.map(esc).join('<wbr>'); };
+const soft = (s) => { if (!cut) return esc(s); const out = []; for (const { segment: w } of cut.segment(String(s ?? ''))) { const p = out.at(-1); if (p && (/^[ぁ-んー、。，．！？」』）】・…\s]+$/.test(w) || /[「『（【#]$/.test(p) || (/[\d.]$/.test(p) && !/^[「『（【]/.test(w)) || (/^\d/.test(w) && /(最高|最低|約|第|計|平均|全)$/.test(p)))) out[out.length - 1] += w; else out.push(w); } return out.map(esc).join('<wbr>'); };
 const br = (s) => esc(s).replace(/\n/g, '<br>'), data_ = (more) => Object.entries(more).map(([k, v]) => ` data-${k}="${esc(v)}"`).join(''), btn = (what, words, more = {}, cls = '') => `<button type="button" class="${cls}" data-do="${what}"${data_(more)}>${words}</button>`;
 const link = (url, words, cls = '') => (/^https:\/\//.test(url ?? '') ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${words}</a>` : btn('nowhere', words, {}, cls));
 // 記事が何の話かを、置物で見せる。言葉が当たらなければ巻き貝
-const ABOUT = [['lighthouse', /灯台|岬/], ['train', /特急|電車|列車|新幹線|鉄道|バス|自転車|道路/], ['book', /本を|図書|論文|書店|教科書|大学|学校/], ['fish', /シラス|魚|漁|水族館|水揚げ/], ['sun', /天気|台風|大雨|大雪|気温|寒波|猛暑/], ['money', /円安|円高|株|物価|値上げ|税|銀行|経済|利上げ|賃/], ['heart', /病院|医療|健康|感染|薬/], ['sport', /試合|優勝|選手|五輪|サッカー|野球|駅伝/], ['food', /食品|食べ|お米|レシピ|朝市/], ['log', /記録|規格|ルール|共通|法案|契約|報告/], ['tool', /コード|開発|補助|道具|プログラ|ツール/], ['phone', /モデル|スマホ|アプリ|AI|端末/], ['world', /国連|米国|中国|欧州|世界|首脳|外交/], ['town', /市長|市役所|町|村|駅|住宅|建/]];
-export const about = (t) => ABOUT.find(([, r]) => r.test(t))?.[0] ?? 'shell';
+const ABOUT = [['lighthouse', /灯台|岬/], ['train', /特急|電車|列車|新幹線|鉄道|バス|自転車|道路/], ['book', /本を|図書|論文|書店|教科書|大学|学校/], ['fish', /シラス|魚|漁|水族館|水揚げ/], ['snow', /大雪|積雪|降雪|吹雪|寒気|寒波|雪が|雪の|雪で/], ['sun', /天気|台風|大雨|豪雨|気温|猛暑|晴れ|梅雨|\d ?[℃度]/], ['money', /円安|円高|株|物価|値上げ|値下げ|税|銀行|日銀|経済|景気|利上げ|利下げ|賃|月給|給与|年収|[億兆]円|決算/], ['heart', /病院|医療|健康|感染|薬/], ['sport', /試合|優勝|選手|五輪|サッカー|野球|駅伝/], ['food', /食品|食べ|お米|レシピ|朝市/], ['log', /記録|規格|ルール|共通|法案|法律|契約|報告|国会|閣議|内閣|首相|政府|大臣|与党|野党|選挙|議員|判決|裁判/], ['tool', /コード|開発|補助|道具|プログラ|ツール/], ['phone', /モデル|モーダル|LLM|スマホ|アプリ|AI|端末/], ['world', /国連|米国|中国|欧州|世界|首脳|外交/], ['town', /市長|市役所|町|村|駅|住宅|建/]];
+export const about = (t, or = 'shell') => ABOUT.find(([, r]) => r.test(t))?.[0] ?? or;
 // 同じ人の返事は、いつも同じ生き物が持ってくる
 const PALS = ['crab', 'hermit', 'fish', 'jelly', 'seahorse'], SIZE = { crab: [82, 71], hermit: [72, 68], fish: [62, 68], jelly: [40, 98], seahorse: [30, 112] };
 const said = { 返信: '返信があります', merge: '取りこまれました', クローズ: '閉じられました' };
 
 export function createViews(data, { again, toast, undo, open, talk, base = '', thing = () => '' }) {
-  const v = { issue: 0, story: null, mail: null, filter: 'all', rest: false, todo: null, task: null, memo: null, shelf: new Set(), more: new Set(), talk: null, thread: {}, item: null, who: {} };
+  const v = { issue: null, story: null, mail: null, filter: 'all', rest: false, todo: null, task: null, memo: null, shelf: new Set(), more: new Set(), talk: null, thread: {}, item: null, who: {} };
   const now = () => data.now(), art = (n, w, h = w, cls = '') => `<img class="${cls}" src="${base}${n}.webp" width="${w}" height="${h}" style="width:${w}px;height:${h}px" alt="" draggable="false">`;
   const tag = () => (data.sample ? '<em class="sample">見本</em>' : ''), trouble = () => (data.trouble ? `<p class="note">${data.trouble}</p>` : '');
   const head = (small, n, unit, more = '') => `<h1 tabindex="-1"><small>${small}</small>${n === null ? '' : `<b>${n}</b>${unit}`}</h1>${more}`;
   const pal = (by) => { if (!v.who[by]) v.who[by] = PALS[Object.keys(v.who).length % PALS.length]; return v.who[by]; };
 
   // ---------------------------------------------------------------- 新聞：Museが両手で広げている
-  const story = (n, key, first) => { const [a, ...b] = String(n.headline ?? '').split('　'), s = cite(n.source), on = v.story === key, size = first ? 116 : 50; return `<li class="${first ? 'first' : ''}${on ? ' open' : ''}">${btn('story', `${art(`icon_${about(n.headline)}`, size, size, 'ic')}<span class="t"><b>${soft(a)}</b>${b.length ? `<small>${soft(b.join('　'))}</small>` : ''}</span>`, { id: key }).replace('<button', `<button aria-expanded="${on}"`)}${on ? `<div class="more"><p>${esc(n.lead)}</p>${s.name ? `<p class="src">${s.url ? link(data.sample ? '' : s.url, `${esc(s.name)}で読む`) : esc(s.name)}</p>` : ''}</div>` : ''}</li>`; };
+  const story = (n, key, first) => { const [a, ...b] = String(n.headline ?? '').split('　'), s = cite(n.source), on = v.story === key, size = first ? 116 : 50; return `<li class="${first ? 'first' : ''}${on ? ' open' : ''}">${btn('story', `${art(`icon_${about(n.headline, key[0] === 'a' ? 'phone' : 'shell')}`, size, size, 'ic')}<span class="t"><b>${soft(a)}</b>${b.length ? `<small>${soft(b.join('　'))}</small>` : ''}</span>`, { id: key }).replace('<button', `<button aria-expanded="${on}"`)}${on ? `<div class="more"><p>${esc(n.lead)}</p>${s.name ? `<p class="src">${s.url ? link(data.sample ? '' : s.url, `${esc(s.name)}で読む`) : esc(s.name)}</p>` : ''}</div>` : ''}</li>`; };
   function news() {
     const all = data.issues(), stage = art('muse_hold', 260, 187, 'muse'), over = art('muse_paws', 260, 187, 'muse');
     if (!all.length) return { stage, over, mast: `<h1 tabindex="-1">Muse新聞</h1>`, list: '<p class="none">新聞はまだ届いていません。毎朝7時ごろにできます。</p>' };
-    v.issue = Math.min(v.issue, all.length - 1); const { newspaper: n } = all[v.issue], d = (i) => /(\d+)月(\d+)日/.exec(i.dateLabel ?? '')?.slice(1).join('/') ?? i.dateKey;
-    return { stage, over, mast: `<h1 tabindex="-1">Muse新聞${tag()}</h1><nav class="days" aria-label="号を選ぶ">${all.map((i, k) => btn('issue', d(i), { id: k }, k === v.issue ? 'on' : '')).join('')}</nav>`,
+    // 号は日付で覚える。新しい号が増えても、読んでいた号のまま
+    const ids = all.map((i, k) => (all.findIndex((x) => x.dateKey === i.dateKey) === k ? String(i.dateKey) : `${i.dateKey}#${k}`)), at = Math.max(0, ids.indexOf(v.issue)), { newspaper: n } = all[at], d = (i) => /(\d+)月(\d+)日/.exec(i.dateLabel ?? '')?.slice(1).join('/') ?? i.dateKey;
+    return { stage, over, mast: `<h1 tabindex="-1">Muse新聞${tag()}</h1><nav class="days" aria-label="号を選ぶ">${all.map((i, k) => btn('issue', d(i), { id: ids[k] })).join('')}</nav>`, aim: ids[at],
       list: `${trouble()}<ul class="rows">${n.general?.[0] ? story(n.general[0], 'top', true) : ''}${(n.general ?? []).slice(1).map((x, i) => story(x, `g${i}`)).join('')}</ul>${n.ai?.length ? `<h2>AIのこと</h2><ul class="rows">${n.ai.map((x, i) => story(x, `a${i}`)).join('')}</ul>` : ''}${n.yesterday?.length ? `<h2>昨日やったこと</h2><ul class="did">${n.yesterday.map((y) => `<li>${esc(y)}</li>`).join('')}</ul>` : ''}
-<p class="turn">${v.issue < all.length - 1 ? btn('issue', `前の号 ${d(all[v.issue + 1])}`, { id: v.issue + 1 }) : '<span></span>'}${v.issue > 0 ? btn('issue', `次の号 ${d(all[v.issue - 1])}`, { id: v.issue - 1 }) : ''}</p>` };
+<p class="turn">${at < all.length - 1 ? btn('issue', `前の号 ${d(all[at + 1])}`, { id: ids[at + 1] }) : '<span></span>'}${at > 0 ? btn('issue', `次の号 ${d(all[at - 1])}`, { id: ids[at - 1] }) : ''}</p>` };
   }
 
   // ---------------------------------------------------------------- TODO：終わったら、ヒトデのはんこをぽん
@@ -103,7 +104,7 @@ ${all.length ? `<div class="slips"><div>${half[0].join('')}</div><div>${half[1].
   // ---------------------------------------------------------------- 押した時
   const load = async (id) => { v.thread[id] = await data.thread(id); again(); }, flip = (k, id) => { v[k] = v[k] === id ? null : id; again(); };
   const acts = {
-    issue: ({ id }) => { v.issue = +id; v.story = null; again({ top: true }); }, story: ({ id }) => flip('story', id), mail: ({ id }) => flip('mail', id), task: ({ id }) => flip('task', id), rest: () => { v.rest = true; again(); }, filter: ({ id }) => { v.filter = id; again({ top: true }); }, nowhere: () => toast(data.sample ? '見本なので行き先はありません。' : '行き先が書かれていません。'),
+    issue: ({ id }) => { if (id === v.issue) return again({ aim: true }); v.issue = id; v.story = null; again({ top: true }); }, story: ({ id }) => flip('story', id), mail: ({ id }) => flip('mail', id), task: ({ id }) => flip('task', id), rest: () => { v.rest = true; again(); }, filter: ({ id }) => { v.filter = id; again({ top: true }); }, nowhere: () => toast(data.sample ? '見本なので行き先はありません。' : '行き先が書かれていません。'),
     // はんこが押されるのを見てから、終わったほうへ移す
     tick: ({ id }, b) => { const t = data.room.todos.find((x) => String(x.id) === id); if (!t || b?.dataset.busy) return; const to = !t.done; if (!b) return data.tick(id, to); b.dataset.busy = 1; b.setAttribute('aria-checked', String(to)); b.closest('li')?.classList.toggle('done', to); setTimeout(() => data.tick(id, to), to ? 520 : 200); },
     'todo-edit': ({ id }) => { v.todo = v.todo === id ? null : id; again({ focus: 'todo-edit' }); }, due: ({ id, due: d }) => { const f = document.getElementById('todo-edit'); data.editTodo(id, { due: d, ...(f?.value.trim() ? { text: f.value.trim() } : {}) }); },
@@ -123,5 +124,5 @@ ${all.length ? `<div class="slips"><div>${half[0].join('')}</div><div>${half[1].
   return { v, show: { news, todo, github, routine, updates, memo, letters }, acts, forms,
     date: (id, value) => { const m = /^\d+-(\d+)-(\d+)$/.exec(value); data.editTodo(id, { due: m ? `${+m[1]}/${+m[2]}` : '' }); },
     /** 開く直前。手紙の中身が決まっていれば、その1つを上に置いて開いておく */
-    enter(name, item) { v.item = item ?? null; v.todo = v.memo = v.talk = v.story = v.task = null; v.rest = false; v.more.clear(); v.mail = name === 'github' ? v.item : null; if (name === 'updates' && item !== undefined && item !== null) v.more.add(String(item)); if (name === 'news') v.issue = Math.max(0, data.issues().findIndex((i) => i.dateKey === item)); if (name === 'github') v.filter = 'all'; see[name]?.(); } };
+    enter(name, item) { v.item = item ?? null; v.todo = v.memo = v.talk = v.story = v.task = null; v.rest = false; v.more.clear(); v.mail = name === 'github' ? v.item : null; if (name === 'updates' && item !== undefined && item !== null) v.more.add(String(item)); if (name === 'news') { const l = data.issues(); v.issue = String((l.find((i) => i.dateKey === item) ?? l[0])?.dateKey ?? ''); } if (name === 'github') v.filter = 'all'; see[name]?.(); } };
 }

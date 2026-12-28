@@ -29,7 +29,7 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   let state = 'watch', name = null, timer = 0, foods = false, news = null, holding = null, log = '';
 
   // ---------------------------------------------------------------- 状態
-  const phases = { watch: () => ({ bottom: 0, scale: 1 }), choose: () => ({ bottom: (tide.offsetHeight || 290) + 34, scale: 1 }), open: () => ({ bottom: Math.max(0, size()[1] - (size()[1] <= 600 ? 88 : 118)), scale: .56 }), laptop: () => null };
+  const phases = { watch: () => her() ?? { bottom: 0, scale: 1 }, choose: () => ({ bottom: (tide.offsetHeight || 290) + 34, scale: 1 }), open: () => ({ bottom: Math.max(0, size()[1] - (size()[1] <= 600 ? 76 : 106)), scale: .56 }), laptop: () => null };
   // 絵は、はじめて潮が満ちた時に手のあいた所で読んでおく。部屋が開く時には何も読まない
   let ready = false;
   // 字も同じ。部屋の字だけ先に出し、残り（記の入っている組）は6秒後か、潮が満ちた時に読む
@@ -38,8 +38,8 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   function prepare() { el.classList.add('wet'); if (ready || !globalThis.Image) return; ready = true; if (sayOptions.styles !== false) css(`${here}fonts_more.css`); glyphs(); const list = ['on_sand', 'on_shore', 'on_dune', 'on_board', 'on_paper', 'muse_hold', 'muse_paws', 'on_glass', 'muse_wave', 'pal_crab', 'pal_hermit', 'star', 'on_towel', 'muse_sit', 'star_hole', 'on_crate', 'muse_crate', 'shell_mark', 'crab_pencil', 'note_yellow', 'eel_up', 'eel_low', 'gull']; const next = () => { const n = list.shift(); if (!n) return; const i = new Image(); i.onload = i.onerror = () => setTimeout(next, 30); i.src = `${base}${n}.webp`; }; setTimeout(next, 500); }
   function set(s) {
     if (s === 'choose') prepare();
-    if (s !== state && s !== 'open') settle(); const was = state; state = s; el.dataset.state = s; clearTimeout(timer); if (s === 'choose') { fill(); arm(); } else foods = false;
-    tide.inert = s !== 'choose'; $('.sky').inert = s !== 'choose'; frame(was !== s); if (was !== s) tell('state', s);
+    if (s !== 'watch' && chat) leave(false); if (s !== state && s !== 'open') settle(); const was = state; state = s; el.dataset.state = s; clearTimeout(timer); if (s === 'choose') { fill(); arm(); } else foods = false;
+    tide.inert = s !== 'choose'; $('.sky').inert = s !== 'choose'; frame(was !== s); if (was !== s) tell('state', s); if (held && (s === 'watch' || s === 'choose')) setTimeout(give, 500);
   }
   function frame(moving = false) { if (el.dataset.from === 'laptop') return; const f = phases[state]?.(); if (f) room.frame?.({ ...f, moving }); }
   function arm(ms = idle) { clearTimeout(timer); if (state === 'choose') timer = setTimeout(() => { if (state !== 'choose') return; if (!talk.hidden || $('.weather').ariaExpanded === 'true' || document.hidden) return arm(); set('watch'); }, ms); }
@@ -62,11 +62,21 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   const views = createViews(data, { again: render, toast, undo, open: (n, o) => open(n, o), talk: (t) => speak(t), base, thing });
   // 役の絵は、変わった時だけ入れ直す。入れ直すたびに動くと、読むじゃまになる
   const fillIn = (e, html) => { if (e._html !== html) { e._html = html; e.innerHTML = html; } };
-  function render({ top, focus } = {}) {
-    if (!name || sheet.hidden) return; const a = document.activeElement, box = [paper, mast].find((e) => e.contains(a)), id = focus ?? (box ? a.id : ''), pick = a?.selectionStart, y = paper.scrollTop, r = views.show[name]();
-    fillIn(stage, r.stage); fillIn(over, r.over ?? ''); fillIn(mast, r.mast ?? ''); fillIn(paper, r.list); for (const t of paper.querySelectorAll('textarea')) grow(t); paper.scrollTop = top ? 0 : y; ports();
-    const f = id && el.querySelector(`#${CSS.escape(id)}`); if (f && f !== document.activeElement) { f.focus({ preventScroll: !focus }); try { const n = focus ? f.value.length : pick; f.setSelectionRange(n, n); } catch { /* 日にちの欄など */ } }
+  function render({ top, focus, aim: again } = {}) {
+    if (!name || sheet.hidden) return; const a = document.activeElement, box = [paper, mast].find((e) => e.contains(a)), id = focus ?? (box ? a.id : ''), pick = a?.selectionStart, y = paper.scrollTop, was = mast.querySelector('.days')?.scrollLeft, r = views.show[name]();
+    fillIn(stage, r.stage); fillIn(over, r.over ?? ''); fillIn(mast, r.mast ?? ''); aim(r.aim, was, again); fillIn(paper, r.list); for (const t of paper.querySelectorAll('textarea')) grow(t); paper.scrollTop = top ? 0 : y; ports();
+    const f = id && el.querySelector(`#${CSS.escape(id)}`); if (f && f !== document.activeElement) { if (writes(f)) keyboard(true); f.focus({ preventScroll: true }); bring(f); try { const n = focus ? f.value.length : pick; f.setSelectionRange(n, n); } catch { /* 日にちの欄など */ } }
   }
+  // 日付の列は作り直さない。選んだ日付が真ん中に来るまで、列だけをいまの所からすべらせる。両端では行ける所まで。
+  // scrollIntoView は、まわりの箱やページまで動かすので使わない
+  let slide = 0; const calm = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'), middleOf = (row, b) => Math.max(0, Math.min(row.scrollWidth - row.clientWidth, b.offsetLeft + b.offsetWidth / 2 - row.clientWidth / 2));
+  function aim(id, was, again) {
+    const row = mast.querySelector('.days'); if (!row || id === undefined) return; const b = [...row.children].find((x) => x.dataset.id === id), same = !again && row._at === id && was !== undefined; row._at = id; if (was !== undefined && row.scrollLeft !== was) row.scrollLeft = was; if (!b || same) return;
+    for (const x of row.children) { x.classList.toggle('on', x === b); x === b ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'); }
+    cancelAnimationFrame(slide); const from = row.scrollLeft, to = middleOf(row, b); if (was === undefined || calm?.matches || Math.abs(to - from) < 1) { row.scrollLeft = to; return; }
+    let t0 = 0; const step = (t) => { t0 ||= t; const k = Math.min(1, (t - t0) / 380); row.scrollLeft = from + (to - from) * (1 - (1 - k) ** 3); if (k < 1) slide = requestAnimationFrame(step); }; slide = requestAnimationFrame(step);
+  }
+  mast.addEventListener('touchstart', () => cancelAnimationFrame(slide), { passive: true }); mast.addEventListener('wheel', () => cancelAnimationFrame(slide), { passive: true });
   const grow = (t) => { t.style.height = 'auto'; if (t.scrollHeight) t.style.height = `${t.scrollHeight + 2}px`; };
   function ports() { const w = data.waiting; fillIn(dock, order.map((n) => { const c = { github: w.github, updates: w.updates }[n]; return `<button type="button" data-do="open" data-open="${n}" class="${n === name ? 'on' : ''}"${n === name ? ' aria-current="page"' : ''} aria-label="${names[n]}${c ? `、新しいもの${c}件` : ''}">${thing(n)}<b>${DOCK[n]}</b>${c && n !== name ? `<em>${c}</em>` : ''}</button>`; }).join('')); $('.back').textContent = el.dataset.from === 'laptop' ? 'パソコンへもどる' : '部屋へもどる'; }
   // 触った物が、役のところまで飛んでいく
@@ -77,7 +87,7 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   let settled = 0;
   function open(n, { from, item } = {}) {
     if (!views.show[n]) return; const [W, H] = size(), fresh = sheet.hidden || sheet.classList.contains('out'), p = from?.getBoundingClientRect ? middle(from) : from, port = !!from?.closest?.('.dock'); settle(); if (news && (KIND[news.kind] ?? news.kind) === n) quiet(); if (port && n === name) { paper.scrollTo?.({ top: 0, behavior: 'smooth' }); return; }
-    name = n; views.enter(n, item); el.dataset.open = n; talk.hidden = true; sheet.setAttribute('aria-label', TITLE[n]); clearTimeout(away); for (const e of [stage, over, mast, paper]) e._html = null; sheet.hidden = false; sheet.classList.remove('out', 'in'); sheet.classList.toggle('change', !fresh); if (!port) fly(n, p); render({ top: true }); set('open');
+    name = n; views.enter(n, item); el.dataset.open = n; talk.hidden = true; sheet.setAttribute('aria-label', TITLE[n]); clearTimeout(away); for (const e of [stage, over, mast, paper]) e._html = null; if (fresh) mast.textContent = ''; sheet.hidden = false; sheet.classList.remove('out', 'in'); sheet.classList.toggle('change', !fresh); if (!port) fly(n, p); render({ top: true }); set('open');
     if (fresh) { void sheet.offsetWidth; } sheet.classList.add('in', 'fresh'); clearTimeout(settled); settled = setTimeout(() => sheet.classList.remove('fresh'), 1200); $('.sheet h1')?.focus?.({ preventScroll: true }); room.mood?.(`open:${n}`); room.away?.(true); tell('change');
   }
   const middle = (e) => { const r = e.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top }; };
@@ -106,9 +116,74 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   function undo(words, step) { settle(); holding = step; toast(words, true); }
   function settle() { clearTimeout(gone); toastEl.hidden = true; const h = holding; holding = null; h?.go(); }
 
+  // ---------------------------------------------------------------- キーボード
+  // 書く欄は、キーボードが出る前に、出ても隠れない所へ置いておく。後から動かすと、iPhone がページごと押し上げてしまう。
+  // 残る高さは、ブラウザーが教えてくれればそれを使う。ほかのアプリの中では教えてもらえないので、iPhone のキーボードと、その上の帯の高さから見積もる
+  const vv = globalThis.visualViewport, screenW = Math.min(globalThis.screen?.width ?? 999, globalThis.screen?.height ?? 999), byFinger = !!globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches;
+  let keys = false, tall = 0, field = 66; const writes = (e) => !!e && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && !/date|checkbox|radio|range/.test(e.type)));
+  function seen() {
+    const H = size()[1]; if (!keys) return H; const told = vv ? innerHeight - vv.height - vv.offsetTop : 0; if (told > 90) return Math.max(120, H - told);
+    if (tall - H > 90 || !byFinger) return H; return screenW < 500 ? Math.max(190, Math.min(338, H - 335)) : Math.round(H * .5);
+  }
+  function keyboard(on) { if (on && !keys) tall = size()[1]; keys = on; lay(); }
+  function lay() {
+    const kb = keys ? Math.round(size()[1] - seen()) : 0; el.style.setProperty('--kb', `${kb}px`); el.classList.toggle('typing', keys && (kb > 90 || tall - size()[1] > 90)); if (!talk.hidden) field = (talk.offsetTop || 10) + (talk.offsetHeight || 56); frame();
+  }
+  /** 紙の中の欄が、見えている所に入るまで、紙だけを動かす */
+  function bring(f) {
+    if (!f || !paper.contains(f)) return; const b = paper.getBoundingClientRect(), top = el.getBoundingClientRect().top, low = Math.min(b.bottom, top + seen()) - 10, whole = (f.closest('form') ?? f).getBoundingClientRect(), r = whole.height < low - b.top - 16 ? whole : f.getBoundingClientRect();
+    if (r.bottom > low) paper.scrollTop += r.bottom - low; else if (r.top < b.top + 8) paper.scrollTop -= b.top + 8 - r.top;
+  }
+  el.addEventListener('focusin', (e) => { if (!writes(e.target)) return; if (!keys) keyboard(true); bring(e.target); setTimeout(() => bring(document.activeElement), 350); });
+  el.addEventListener('focusout', () => setTimeout(() => { if (!keys || (el.contains(document.activeElement) && writes(document.activeElement))) return; keyboard(false); if (root === document.body && globalThis.scrollY) scrollTo(0, 0); if (chat) { if (!$('#talk-text').value.trim()) talk.hidden = true; finish(); } }, 160));
+  // 紙の上の欄にはじめて触った時は、先に紙を上げてから書けるようにする
+  let press = null; sheet.addEventListener('touchstart', (e) => { const t = e.touches[0], f = e.target; press = e.touches.length === 1 && writes(f) && f !== document.activeElement ? { f, x: t.clientX, y: t.clientY } : null; }, { passive: true });
+  sheet.addEventListener('touchend', (e) => { const p = press, t = e.changedTouches[0]; press = null; if (!p || !e.cancelable || Math.hypot(t.clientX - p.x, t.clientY - p.y) > 9) return; e.preventDefault(); keyboard(true); bring(p.f); p.f.focus({ preventScroll: true }); try { p.f.setSelectionRange(p.f.value.length, p.f.value.length); } catch { /* 日にちの欄など */ } });
+
   // ---------------------------------------------------------------- 話す
-  function speak(words = '') { const t = $('#talk-text'); if (name) put(el.dataset.from === 'laptop' ? 'laptop' : 'choose'); else if (state === 'watch') set('choose'); talk.hidden = false; t.value = data.draft('talk') || words; grow(t); t.focus(); clearTimeout(timer); }
-  function send() { const t = $('#talk-text'), v = t.value.trim(); if (!v) { talk.hidden = true; return arm(); } data.draft('talk', ''); t.value = ''; t.blur(); talk.hidden = true; if (state !== 'laptop') set('watch'); room.mood?.('heard'); if (room.hear) room.hear(v); else data.askJob(v); tell('talk', v); }
+  // 書いている間は、欄が上、その下に返事の吹き出しとMuseの顔。書き終わって返事も読み終わったら、はじめの見え方へ戻す
+  let chat = null, held = null, later = null, quietly = 0; const since = Date.now();
+  const turns = () => room.link?.turns?.() ?? [], waiting = () => turns().slice(-8).some((t) => !t.job && !t.reply && t.state === 'sent' && Date.parse(t.at) >= since - 1000 && Date.now() - Date.parse(t.at) < 120000);
+  function speak(words = '') {
+    const t = $('#talk-text'); if (el.dataset.from === 'laptop') close(); else if (name) put('watch'); else if (state !== 'watch') set('watch');
+    if (!chat) { const v = room.view, m = v?.memo?.(); chat = m ? { mode: m.mode, who: m.who, own: m.own, at: v.now.at.clone(), size: v.now.size } : {}; if (m && !(m.mode === 'follow' && m.who === 'Muse')) v.follow('Muse'); }
+    clearTimeout(timer); clearTimeout(quietly); el.classList.add('talking'); talk.hidden = false; t.value = data.draft('talk') || words; grow(t); keyboard(true); void talk.offsetWidth; t.focus({ preventScroll: true }); room.mood?.('heard');
+  }
+  function send() {
+    const t = $('#talk-text'), v = t.value.trim(); if (!v) return stop(); data.draft('talk', ''); t.value = ''; grow(t); later = null; room.mood?.('heard'); voice.think(room.link ? 120 : 20); if (room.hear) room.hear(v); else { data.askJob(v); voice.hush(); } tell('talk', v);
+    // 返事を待つ間も続けて書けるように、キーボードは出したまま。顔と返事の両方が入らない小さな画面では、とじて見せる
+    if (keys && seen() < 260) { t.blur(); talk.hidden = true; } else t.focus({ preventScroll: true }); lay();
+  }
+  function stop() { const t = $('#talk-text'); if (document.activeElement === t) t.blur(); talk.hidden = true; if (keys) keyboard(false); finish(); }
+  const finish = () => { if (chat && talk.hidden && !voice.on && !waiting()) leave(); };
+  function leave(back = true) {
+    turned(); const was = chat; if (!was) return; chat = null; clearTimeout(quietly); talk.hidden = true; el.classList.remove('talking'); const v = room.view, t = $('#talk-text'); if (document.activeElement === t) t.blur(); if (keys && !writes(document.activeElement)) keyboard(false);
+    if (v && was.mode && v.mode === 'follow' && v.who === 'Muse') { if (!was.turned) { v.size(was.mode === 'follow' && was.who === 'Muse' ? was.own : null); if (was.mode === 'whole') v.whole(); else if (was.mode === 'free') v.goTo(was.at, was.size); else if (was.who !== 'Muse') v.follow(was.who); } } if (back) frame(true);
+  }
+  // 話している間に指で回したり寄ったりしたら、その見え方のままにする
+  const turned = () => { const v = room.view; if (chat && v?.memo && (v.userUntil > v.time + 5 || (chat.mine !== undefined && v.memo().own !== chat.mine))) chat.turned = true; return chat?.turned; }, near = (n) => { if (!turned()) { chat.mine = n; room.view.size(n); } };
+  /** Museの映し方。書いている間は、欄とキーボードの間に顔と吹き出しが入る大きさに。長い返事の時は、少し下げて、頭の上を広くあける */
+  function her() {
+    const v = room.view, [, H] = size(); if (!v?.pxPerUnit || v.mode !== 'follow' || v.who !== 'Muse') return null; const s = seen(), head = room.locate?.('muse'), mid = v.locate(v.goal.at), k = head && mid ? Math.max(.1, Math.min(.7, (mid.y - head.y) / Math.max(1, v.pxPerUnit()))) : .45;
+    if (chat && keys && H - s > 90) { const u = Math.max(84, Math.min(150, (s - field) * .5)); near(H / (2 * u)); return { bottom: Math.round(H - 2 * (s - .56 * u + k * u)), scale: 1 }; }
+    if (chat) near(chat.mode === 'follow' && chat.who === 'Muse' ? chat.own : null); if (!voice.on) return null;
+    const u = H / (2 * v.goal.size), my = H / 2 - k * u, want = (talk.hidden ? 14 : field + 6) + 30 + voice.full + 36, to = Math.min(want, H * .62, H - 40 - .6 * u); return to > my + 6 ? { bottom: Math.round(2 * (my - to)), scale: 1 } : null;
+  }
+
+  // ---------------------------------------------------------------- Museのことば
+  // 本物の返事は、文ごとに分かれて届く。前の文の後へ足していき、読んでいる間は独り言で消さない
+  const part = (t) => { for (const turn of turns().slice(-8).reverse()) { const i = turn.reply?.findIndex((x) => x.text === t) ?? -1; if (i >= 0) return { tag: turn.id, text: turn.reply.slice(0, i + 1).map((x) => x.text).join('\n') }; if (turn.result?.short === t) return { tag: `${turn.id}*`, text: t }; } return null; };
+  function say(t, seconds) {
+    t = String(t ?? ''); const mine = part(t); if (!mine && (waiting() || (voice.on && voice.tag && voice.left > .5))) { later = { t, seconds, at: Date.now() }; return; }
+    if (mine && (state === 'open' || state === 'laptop')) { held = { ...mine, seconds }; toast('Museから返事がとどきました'); return; }
+    if (mine) later = null; if (mine && !chat && state === 'watch' && room.view?.follow && !room.locate?.('muse')) room.view.follow('Muse'); mine ? voice.say(mine.text, seconds, { tag: mine.tag }) : voice.say(t, seconds); frame();
+  }
+  function give() { if (!held || (state !== 'watch' && state !== 'choose')) return; const h = held; held = null; voice.say(h.text, h.seconds, { tag: h.tag }); frame(); }
+  function rested() {
+    const l = later; later = null; if (waiting()) return voice.think(); if (l && Date.now() - l.at < 20000) return say(l.t, l.seconds); if (!chat) return frame(true); if (talk.hidden) return finish();
+    clearTimeout(quietly); quietly = setTimeout(() => { if (chat && !voice.on && !waiting() && !$('#talk-text').value.trim()) stop(); }, 8000);
+  }
+  let alone = 0; setInterval(() => { alone = voice.thinking && room.link && !waiting() ? alone + 1 : 0; if (alone > 8) voice.hush(); if (chat || (voice.on && state === 'watch')) frame(); }, 700); // 何も言えずに終わった時は、考えるのをやめる
 
   // ---------------------------------------------------------------- 触る
   const acts = {
@@ -116,30 +191,39 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
     act: ({ id }) => { if (id === 'talk') return speak(); if (id === 'meal' && room.life?.meal) { foods = true; fill(); return arm(9000); } room.act?.(id); arm(); }, food: ({ id }) => feed(id), undo: () => { clearTimeout(gone); toastEl.hidden = true; const h = holding; holding = null; h?.undo(); }, weather: () => { const b = $('.weather'); b.ariaExpanded = String(b.ariaExpanded !== 'true'); b.setAttribute('aria-expanded', b.ariaExpanded); clock(); arm(); },
   };
   const feed = (id) => { foods = false; set('watch'); room.life?.meal ? room.life.meal(id || undefined) : room.act?.('meal'); };
+  el.addEventListener('error', (e) => { const i = e.target; if (i.tagName === 'IMG' && /icon_(?!shell)/.test(i.src)) i.src = `${base}icon_shell.webp`; }, true); // 新しい絵がまだ写されていない時は巻き貝
   el.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const f = acts[b.dataset.do] ?? views.acts[b.dataset.do]; f?.({ ...b.dataset }, b); if (state === 'choose' && f !== acts.act) arm(); });
   el.addEventListener('submit', (e) => { e.preventDefault(); if (e.target === talk) return send(); const text = e.target.elements.text?.value.trim(); if (text) views.forms[e.target.dataset.form]?.(text, e.target); else if (e.target.dataset.form?.endsWith('edit')) { views.v.memo = views.v.todo = null; render(); } });
-  el.addEventListener('input', (e) => { const t = e.target; if (t.dataset.draft) data.draft(t.dataset.draft, t.value); if (t.tagName === 'TEXTAREA') grow(t); });
+  el.addEventListener('input', (e) => { const t = e.target; if (t.dataset.draft) data.draft(t.dataset.draft, t.value); if (t.tagName === 'TEXTAREA') grow(t); clearTimeout(quietly); t === $('#talk-text') ? lay() : bring(t); });
+  talk.querySelector('.go').addEventListener('mousedown', (e) => e.preventDefault()); // 送っても、キーボードをとじない
   el.addEventListener('change', (e) => { if (e.target.dataset.date) views.date(e.target.dataset.date, e.target.value); });
   el.addEventListener('toggle', (e) => { const s = e.target.dataset?.shelf; if (!s) return; const was = views.v.shelf.has(s); if (e.target.open === was) return; was ? views.v.shelf.delete(s) : views.v.shelf.add(s); if (!was && s !== 'done') render(); }, true);
-  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!talk.hidden) { talk.hidden = true; arm(); } else if (state === 'open' || state === 'laptop') close(); } else if (e.key === 'Enter' && e.target.id === 'talk-text' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!talk.hidden) stop(); else if (state === 'open' || state === 'laptop') close(); } else if (e.key === 'Enter' && e.target.id === 'talk-text' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
   // 下へ引いてとじる。題の所をつまむか、いちばん上でさらに引く
   let pull = null; sheet.addEventListener('touchstart', (e) => { const t = e.touches[0]; pull = e.touches.length === 1 && !e.target.closest('textarea, input') && (paper.scrollTop <= 0 || !paper.contains(e.target)) ? { y: t.clientY, x: t.clientX } : null; }, { passive: true });
   sheet.addEventListener('touchend', (e) => { const t = e.changedTouches[0]; if (pull && t.clientY - pull.y > 70 && Math.abs(t.clientX - pull.x) < 60 && paper.scrollTop <= 0) close(); pull = null; }, { passive: true });
 
   // ---------------------------------------------------------------- 大きさ、キーボード、データ
-  const vv = globalThis.visualViewport, fit = () => { const kb = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0; el.style.setProperty('--kb', `${kb > 90 ? kb : 0}px`); el.classList.toggle('typing', kb > 90); frame(); };
-  vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit); addEventListener('resize', fit); if (globalThis.ResizeObserver) new ResizeObserver(() => frame()).observe(tide);
+  // ほかのアプリの中では、ページの下の端がそのアプリの帯の後ろに入り、端の余白も教えてもらえないことがある（MuseのiPhoneアプリで約30px）。
+  // iPhone のアプリの中で余白が 0 の時だけ、下を36pxあけておく。Safari とふつうのブラウザーでは何もしない
+  const inApp = () => { const u = globalThis.navigator?.userAgent ?? '', s = globalThis.screen; if (!/iPhone/.test(u) || !s || s.height / s.width < 2) return false; let framed = true; try { framed = window.top !== window.self; } catch { /* よそのページの中 */ } return framed || !/Version\//.test(u); };
+  function foot() {
+    let below = 0; if (inApp()) { const p = document.createElement('i'); p.style.cssText = 'position:absolute;visibility:hidden;padding-bottom:env(safe-area-inset-bottom, 0px)'; el.append(p); if (!(parseFloat(globalThis.getComputedStyle?.(p).paddingBottom) >= 1)) below = 36; p.remove(); }
+    el.style.setProperty('--below', `${below}px`);
+  }
+  const fit = () => { foot(); const row = mast.querySelector('.days'), b = row?.querySelector('.on'); if (b) row.scrollLeft = middleOf(row, b); if (!keys) tall = size()[1]; lay(); if (keys) bring(document.activeElement); };
+  foot(); vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit); addEventListener('resize', fit); if (globalThis.ResizeObserver) new ResizeObserver(() => frame()).observe(tide);
   document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); else { data.load(); sky(); } }); addEventListener('pagehide', settle);
   const letters = () => tell('letters', data.letters());
   data.on((w) => { if (w === 'failed') return toast('うまく残せませんでした。もう一度ためしてください。'); if (state === 'choose') fill(); if (w === 'change') render(); if (state === 'laptop' && !name) home(); api.sky = data.room?.weather ?? null; tell('change'); letters(); });
   const sky = async () => { if (data.given) return; const w = await fetchWeather().catch(() => null); if (!w) return; data.outside = w; if (data.room && !data.given) { data.room.weather = w; api.sky = w; clock(); tell('change'); } };
   data.load().then(sky); setInterval(() => { clock(); if (at().getMinutes() % 20 === 0) sky(); }, 30000);
 
-  const feet = () => room.view?.locate?.(room.life?.body?.root?.position), voice = createSay(el, { base, at: () => { const p = room.locate?.('muse'); if (!p || state === 'laptop' || el.dataset.from) return null; const f = feet(); return [p.x, p.y, p.unit ?? (f ? Math.max(0, (f.y - p.y) / .95) : 0)]; }, area: () => { const [width, height] = size(); return { width, height, top: state === 'choose' ? 52 : 14, bottom: state === 'choose' ? tide.offsetHeight : state === 'open' ? Math.max(0, size()[1] - 104) : 10 }; }, ...sayOptions });
+  const feet = () => room.view?.locate?.(room.life?.body?.root?.position), voice = createSay(el, { base, at: () => { const p = room.locate?.('muse'); if (!p || state === 'laptop' || el.dataset.from) return null; const f = feet(); return [p.x, p.y, p.unit ?? (f ? Math.max(0, (f.y - p.y) / .95) : 0)]; }, rest: () => rested(), area: () => { const [width, height] = size(); if (chat) return { width, height, top: talk.hidden ? 14 : field + 6, bottom: height - seen() + 10, ...(keys ? { head: 14 } : {}) }; return { width, height, top: state === 'choose' ? 52 : 14, bottom: state === 'choose' ? tide.offsetHeight : state === 'open' ? Math.max(0, size()[1] - 104) : 10 }; }, ...sayOptions });
   const api = {
-    tap() { if (!talk.hidden) { talk.hidden = true; return arm(); } if (state === 'open') return close(); set(state === 'choose' ? 'watch' : 'choose'); },
-    touching() { if (state === 'choose') arm(); }, open, close, home, notice, quiet, weather() { if (state === 'watch') set('choose'); if (data.room?.weather && $('.weather').ariaExpanded !== 'true') acts.weather(); }, letters: () => (data.room ? data.letters() : []),
-    say: (t, s) => voice.say(t, s), hush: () => voice.hush(), log(t) { log = String(t ?? ''); const s = tide.querySelector('.doing span'); if (s) s.textContent = log; }, talk: speak,
+    tap() { if (!talk.hidden) return stop(); if (state === 'open') return close(); if (voice.on && voice.long) return voice.hush(); set(state === 'choose' ? 'watch' : 'choose'); },
+    touching() { turned(); if (state === 'choose') arm(); }, open, close, home, notice, quiet, weather() { if (state === 'watch') set('choose'); if (data.room?.weather && $('.weather').ariaExpanded !== 'true') acts.weather(); }, letters: () => (data.room ? data.letters() : []),
+    say, hush: () => voice.hush(), log(t) { log = String(t ?? ''); const s = tide.querySelector('.doing span'); if (s) s.textContent = log; }, talk: speak,
     get state() { return state; }, get waiting() { return data.room ? data.waiting : null; }, sky: null, on: (w, f) => { (heard[w] ??= new Set()).add(f); return () => heard[w].delete(f); }, data, views, voice, el, set,
   };
   tide.inert = $('.sky').inert = true; clock(); return api;
