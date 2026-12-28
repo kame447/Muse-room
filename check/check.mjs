@@ -60,7 +60,7 @@ try {
     else if (spot.ok) console.log(spot.sky ? `天気の場所: ${spot.sky}` : `天気の場所: ${spot.name}（書き方は合っていますが、天気がまだ届きません。api.open-meteo.com につながるかを見てください）`);
     else if (spot.empty) console.log(`天気の場所: まだ決めていません（${spot.why}。決めるまで天気は出ません）`);
     else say(false, `天気の場所: ${spot.why}`);
-    console.log('本物のデータ:', r.link ? 'つながっています' : 'まだです（見本が出ます。2段目でつなぎます）');
+    console.log('本物のデータ:', r.link ? 'つながっています' : 'まだです（見本が出ます。つなぎ方は app/つなぎ方.md にあります）');
   }
   say(!errors.length, 'プログラムの間違いがない' + (errors.length ? ':\n     ' + [...new Set(errors)].slice(0, 8).join('\n     ') : ''));
   say(!missing.length, '足りないファイルがない' + (missing.length ? ':\n     ' + [...new Set(missing)].slice(0, 12).join('\n     ') : ''));
