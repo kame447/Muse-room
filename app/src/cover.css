@@ -1,0 +1,28 @@
+/* 部屋ができるまで見せておく絵と、その上の波や泡。動くのは transform と opacity だけなので、読み込みで忙しい間も止まらない */
+#loading { box-sizing: border-box; font-family: var(--font-jp, "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif); line-height: 1.6; }
+#loading { position: fixed; inset: 0; z-index: 8; margin: 0; background: var(--dusk, #fbf5ea); transition: opacity .7s ease; pointer-events: none; }
+#loading.gone { opacity: 0; }
+#loading .still { position: absolute; left: 50%; top: 50%; width: min(100vw, 113.11vh); width: min(100vw, 113.11dvh); aspect-ratio: 1; transform: translate(-50%, -50%); display: block; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+#loading .last { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
+#loading.again p, #loading.again .sea { animation: late .5s 1.4s both; }
+@keyframes late { from { opacity: 0; } }
+#loading p { position: absolute; left: 50%; bottom: calc(max(9vh, 112px) + env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; padding: .45em 1.2em; border-radius: 1.6em; overflow: hidden; isolation: isolate; white-space: nowrap; font-size: 15px; font-weight: 600; color: #17464c; background: #fffaf0; box-shadow: 0 3px 10px #4a341440; }
+#loading p i { position: absolute; z-index: -1; inset: 0; background: linear-gradient(#d8f2ef, #a6dbdb); transform-origin: 0 50%; transform: scaleX(var(--done, 0)); transition: transform .7s cubic-bezier(.2, .7, .3, 1); }
+/* While the phone gets the room ready, only these move. They are moved by the part of the browser that lays pictures over each other, so they glide on while everything else is busy. */
+#loading .sea { position: absolute; inset: 0; overflow: hidden; }
+#loading .sea u { position: absolute; bottom: -9vmin; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; will-change: transform, opacity; animation: rise var(--t) var(--d) cubic-bezier(.35, .1, .7, .9) infinite both;
+  background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / .95) 0 7%, rgb(255 255 255 / 0) 17%), radial-gradient(circle, rgb(150 214 222 / .1) 48%, rgb(126 200 210 / .5) 64%, rgb(255 255 255 / .85) 68%, rgb(255 255 255 / 0) 71%); }
+#loading .sea b { position: absolute; inset: -30% -40%; will-change: transform, opacity; mix-blend-mode: normal; animation: sway 7s ease-in-out infinite alternate both;
+  background: linear-gradient(112deg, rgb(255 255 255 / 0) 30%, rgb(255 253 236 / .2) 38%, rgb(255 255 255 / 0) 45%, rgb(255 253 236 / .13) 54%, rgb(255 255 255 / 0) 60%, rgb(255 253 236 / .17) 69%, rgb(255 255 255 / 0) 76%); }
+/* the shore of the six sheets: the same painted water and sand, rising and falling a little */
+#loading .tide { position: absolute; left: 0; right: 0; bottom: -14px; height: calc(112px + env(safe-area-inset-bottom)); will-change: transform; animation: lap 3.6s ease-in-out infinite alternate both; }
+#loading .tide q { position: absolute; inset: 35px 0 0; quotes: none; background: linear-gradient(var(--shade, transparent) 0 0), url(panels/on_sand.webp) 50% 0 / 402px auto; }
+#loading .tide s { position: absolute; left: -402px; right: -402px; top: 0; height: 60px; will-change: transform; filter: var(--dim, none); background: url(panels/on_shore.webp) 0 0 / 402px 60px repeat-x; animation: drift 19s linear infinite reverse; }
+#loading .tide s:first-child { top: -13px; opacity: .75; background-image: url(panels/wave_back.webp); animation: drift 13s linear infinite; }
+@keyframes lap { from { transform: translate3d(0, 7px, 0); } to { transform: translate3d(0, -7px, 0); } }
+@keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(402px, 0, 0); } }
+@keyframes rise { 0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; } 12% { opacity: .95; } 35% { transform: translate3d(2.4vmin, -40vh, 0) scale(.8); } 65% { transform: translate3d(-2vmin, -76vh, 0) scale(.95); } 88% { opacity: .85; } 100% { transform: translate3d(1.6vmin, -112vh, 0) scale(1.05); opacity: 0; } }
+@keyframes sway { from { transform: translate3d(-9%, 0, 0); opacity: .55; } to { transform: translate3d(9%, 0, 0); opacity: 1; } }
+#loading.gone u, #loading.gone b { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { #loading .sea u { display: none; } #loading .sea b, #loading .sea s, #loading .tide { animation: none; } }
+#loading.failed p { white-space: normal; width: min(20em, 86vw); text-align: center; }

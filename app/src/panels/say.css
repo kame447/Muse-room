@@ -1,0 +1,21 @@
+.say { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.say[hidden], .say.lost { display: none; }
+.bub { position: absolute; transform: scale(.2); opacity: 0; }
+.bub canvas { position: absolute; display: block; }
+.bub p { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #24465a; font: 700 17px/27px "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; opacity: 0; }
+.bub p span { display: block; width: max-content; white-space: pre; }
+.orn { position: absolute; background: no-repeat 50% / 100% 100%; transform: scale(0) rotate(-40deg); }
+
+.say.in .bub { opacity: 1; transform: none; transition: transform .46s cubic-bezier(.25, 1.55, .45, 1), opacity .12s; }
+.say.in .bub p { opacity: 1; transition: opacity .22s .2s; }
+.say.in .orn { transform: none; transition: transform .5s cubic-bezier(.3, 1.9, .5, 1); transition-delay: calc(.16s + var(--n) * .09s); }
+.say.out .bub { opacity: 0; transform: scale(.35); transition: transform .26s .12s cubic-bezier(.6, -.3, .9, .5), opacity .16s .22s; }
+.say.out .bub p { opacity: 0; transition: opacity .12s; }
+.say.out .orn { transform: scale(0) rotate(30deg); transition: transform .2s cubic-bezier(.5, 0, .9, .4); }
+
+/* 飾りごとの動き。支点を絵の根元に置く */
+.coral, .weed, .sprig { transform-origin: 50% 82%; transform: scale(.1, 0); }
+.say.out .coral, .say.out .weed, .say.out .sprig { transform: scale(.4, 0); }
+.say.in .weed { animation: sway 3.4s 1s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(4deg) skewX(-3deg); } 70% { transform: rotate(-4deg) skewX(3deg); } }
+@media (prefers-reduced-motion: reduce) { .say, .say * { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; } }

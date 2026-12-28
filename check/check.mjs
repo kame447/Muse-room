@@ -1,0 +1,63 @@
+// 入れたあとの部屋が、ちゃんと開くかを調べる。
+//   node check/check.mjs http://127.0.0.1:8010/ <部屋のフォルダー>
+// Playwright は <部屋のフォルダー>/tools/node_modules/playwright-core を使う（src/record.mjs と同じ）。ほかの所にある時は PLAYWRIGHT に index.mjs の場所、CHROMIUM_PATH に Chromium の場所を書く。
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [address = 'http://127.0.0.1:8010/', app = '.'] = process.argv.slice(2);
+const place = [process.env.PLAYWRIGHT, resolve(app, 'tools/node_modules/playwright-core/index.mjs')].find(p => p && existsSync(p));
+if (!place) { console.error('playwright-core が見つかりません。PLAYWRIGHT=<index.mjs の場所> を付けて、もう一度動かしてください。'); process.exit(2); }
+const { chromium } = await import(pathToFileURL(resolve(place)).href);
+const cached = homedir() + '/.cache/ms-playwright/chromium-1148/chrome-linux/chrome';
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (existsSync(cached) ? cached : undefined), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
+let bad = 0;
+const say = (ok, text) => { if (!ok) bad++; console.log((ok ? 'OK   ' : 'だめ ') + text); };
+const OPTIONAL = /muse-status\.json|vendor\/three\/three\.module\.js|api\.open-meteo\.com|favicon/;
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true }), errors = [], missing = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  page.on('response', r => { if (r.status() >= 400 && !OPTIONAL.test(r.url())) missing.push(r.status() + ' ' + r.url()); });
+  page.on('requestfailed', r => { if (!OPTIONAL.test(r.url())) missing.push('届かない ' + r.url()); });
+
+  // still=1: 1コマずつ、頼んだ時だけ描く。GPUのない機械でも重くならない
+  const url = new URL(address); url.searchParams.set('still', '1'); url.searchParams.set('hair', '3'); url.searchParams.set('at', '2026-12-28T12:00:00');
+  console.log('開いています:', url.href);
+  await page.goto(url.href, { waitUntil: 'commit', timeout: 60000 });
+  await page.waitForFunction(() => window.__ready || window.__error, null, { timeout: 300000, polling: 500 });
+  const failed = await page.evaluate(() => window.__error);
+  say(!failed, '部屋が開いた' + (failed ? ': ' + failed : ''));
+  if (!failed) {
+    const r = await page.evaluate(() => {
+      const M = window.MUSE, drawn = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+      for (let i = 0; i < 20; i++) M.life.update(0.1); M.view.whole(); for (let i = 0; i < 60; i++) M.view.update(0.1); M.frame(0.02); M.frame(0.02);
+      const room = ['floor', 'bed', 'sofa', 'aquarium', 'pc_screen'].filter(n => { let hit = false; M.scene.traverse(o => { if (o.name.startsWith(n)) hit = true; }); return !hit; });
+      const k = document.createElement('canvas'); k.width = k.height = 60; const g = k.getContext('2d'); g.drawImage(M.renderer.domElement, 0, 0, 60, 60); const px = g.getImageData(0, 0, 60, 60).data, tones = new Set(); for (let i = 0; i < px.length; i += 4) tones.add((px[i] >> 4) + ',' + (px[i + 1] >> 4) + ',' + (px[i + 2] >> 4));
+      const actors = Object.values(M.life.friends?.actors ?? {}), kinds = new Set((M.life.friends?._world?.agents ?? []).map(a => a.kind));
+      return { room, muse: drawn(M.life.kit.hero), clips: Object.keys(M.life.body.clips ?? {}).length || M.rig.clips?.length || Object.keys(M.rig.clips ?? {}).length, doing: M.life.line, friends: M.life.friends?.all?.length ?? actors.length, kinds: [...kinds], tones: tones.size, link: M.link?.online ?? false };
+    });
+    say(!r.room.length, '家具がある' + (r.room.length ? '（ない物: ' + r.room.join(', ') + '）' : ''));
+    say(r.muse, `Museがいる（いま: ${r.doing}）`);
+    say(r.kinds.length >= 7, `海の生き物が${r.kinds.length}種類、${r.friends}匹いる`);
+    say(r.tones > 40, `絵が描けている（色の数 ${r.tones}）`);
+    await page.waitForFunction(() => !document.querySelector('#loading'), null, { timeout: 20000 }).catch(() => {});
+    say(await page.evaluate(() => !document.querySelector('#loading')), '待つ間の絵が消えた');
+    const names = { news: 'Muse新聞', todo: 'TODO', github: 'GitHub通知', routine: '定期タスク', updates: 'アップデート管理室', memo: 'メモ' };
+    await page.evaluate(() => window.MUSE.ui.tap()); await page.waitForTimeout(900);
+    const buttons = await page.evaluate(() => [...new Set([...document.querySelectorAll('.tide [data-open]')].map(b => b.dataset.open))]);
+    say(Object.keys(names).every(n => buttons.includes(n)), `6つのボタンが出る（${buttons.map(n => names[n] ?? n).join('、')}）`);
+    for (const [n, ja] of Object.entries(names)) {
+      await page.evaluate(n => window.MUSE.ui.open(n, { from: { x: 195, y: 400 } }), n); await page.waitForTimeout(700);
+      const text = await page.evaluate(() => { const s = document.querySelector('.sheet'); return s && !s.hidden ? s.innerText.trim().length : 0; });
+      say(text > 20, `${ja}が開く`); await page.evaluate(() => window.MUSE.ui.close()); await page.waitForTimeout(500);
+    }
+    await page.evaluate(() => { window.MUSE.view.whole(); for (let i = 0; i < 60; i++) window.MUSE.view.update(0.1); window.MUSE.frame(0.02); window.MUSE.frame(0.02); });
+    await page.screenshot({ path: 'muse-room-check.png', timeout: 120000 }); console.log('絵:', resolve('muse-room-check.png'));
+    console.log('本物のデータ:', r.link ? 'つながっています' : 'まだです（見本が出ます。2段目でつなぎます）');
+  }
+  say(!errors.length, 'プログラムの間違いがない' + (errors.length ? ':\n     ' + [...new Set(errors)].slice(0, 8).join('\n     ') : ''));
+  say(!missing.length, '足りないファイルがない' + (missing.length ? ':\n     ' + [...new Set(missing)].slice(0, 12).join('\n     ') : ''));
+} finally { await browser.close(); }
+console.log(bad ? `だめな所が ${bad} つあります。README の「うまくいかない時」を見てください。` : 'ぜんぶ大丈夫です'); process.exit(bad ? 1 : 0);

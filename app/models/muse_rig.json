@@ -1,0 +1,4989 @@
+{
+ "unit": "1.0 = Muse の身長（毛先込み）。足の裏が原点。正面は Blender の -Y（three.js の +Z）。左右は Muse から見た左右（L = +X）",
+ "bones": [
+  "root",
+  "hips",
+  "spine",
+  "chest",
+  "neck",
+  "head",
+  "shell",
+  "eyes",
+  "seam",
+  "bowl",
+  "cave",
+  "veil_1",
+  "veil_2",
+  "veil_3",
+  "veil_4",
+  "face",
+  "upperarm_L",
+  "forearm_L",
+  "hand_L",
+  "thumb_L",
+  "thigh_L",
+  "shin_L",
+  "grip_L",
+  "upperarm_R",
+  "forearm_R",
+  "hand_R",
+  "thumb_R",
+  "thigh_R",
+  "shin_R",
+  "grip_R"
+ ],
+ "bone_axes": "ローカル X+ で前へ曲げる（膝は X- で曲げる）。Z+ は背骨・首が Muse の右へ傾く／左の腕・脚が外へ開く（右は Z-）。Y+ は背骨・首が Muse の左を向く",
+ "expression_cues": {
+  "sit": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    12,
+    "determined"
+   ],
+   [
+    35,
+    "effort"
+   ],
+   [
+    52,
+    "troubled"
+   ],
+   [
+    61,
+    "effort"
+   ],
+   [
+    134,
+    "determined"
+   ],
+   [
+    161,
+    "relieved"
+   ],
+   [
+    185,
+    "smile"
+   ]
+  ],
+  "sit_down": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    7,
+    "determined"
+   ],
+   [
+    47,
+    "surprised"
+   ],
+   [
+    61,
+    "closed_smile"
+   ],
+   [
+    79,
+    "smile"
+   ]
+  ],
+  "sofa_up": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    12,
+    "determined"
+   ],
+   [
+    35,
+    "effort"
+   ],
+   [
+    52,
+    "troubled"
+   ],
+   [
+    61,
+    "effort"
+   ],
+   [
+    134,
+    "determined"
+   ],
+   [
+    163,
+    "relieved"
+   ],
+   [
+    187,
+    "smile"
+   ]
+  ],
+  "bed_up": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    12,
+    "determined"
+   ],
+   [
+    35,
+    "effort"
+   ],
+   [
+    52,
+    "troubled"
+   ],
+   [
+    61,
+    "effort"
+   ],
+   [
+    132,
+    "determined"
+   ],
+   [
+    205,
+    "relieved"
+   ],
+   [
+    240,
+    "sleepy"
+   ]
+  ],
+  "sofa_down": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    7,
+    "determined"
+   ],
+   [
+    40,
+    "surprised"
+   ],
+   [
+    54,
+    "closed_smile"
+   ],
+   [
+    72,
+    "smile"
+   ]
+  ],
+  "bed_down": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    7,
+    "determined"
+   ],
+   [
+    68,
+    "surprised"
+   ],
+   [
+    83,
+    "closed_smile"
+   ],
+   [
+    101,
+    "smile"
+   ]
+  ],
+  "bedtime": [
+   [
+    0,
+    "sleepy"
+   ],
+   [
+    13,
+    "yawn"
+   ],
+   [
+    42,
+    "sleepy"
+   ],
+   [
+    94,
+    "relieved"
+   ],
+   [
+    113,
+    "sleeping"
+   ]
+  ],
+  "sofa_lie": [
+   [
+    0,
+    "sleepy"
+   ],
+   [
+    13,
+    "yawn"
+   ],
+   [
+    42,
+    "sleepy"
+   ],
+   [
+    94,
+    "relieved"
+   ],
+   [
+    113,
+    "sleeping"
+   ]
+  ],
+  "bed_wake": [
+   [
+    0,
+    "sleeping"
+   ],
+   [
+    11,
+    "sleepy"
+   ],
+   [
+    95,
+    "yawn"
+   ],
+   [
+    128,
+    "sleepy"
+   ],
+   [
+    139,
+    "smile"
+   ]
+  ],
+  "sofa_wake": [
+   [
+    0,
+    "sleeping"
+   ],
+   [
+    11,
+    "sleepy"
+   ],
+   [
+    95,
+    "yawn"
+   ],
+   [
+    128,
+    "sleepy"
+   ],
+   [
+    139,
+    "smile"
+   ]
+  ],
+  "bed_turn": [
+   [
+    0,
+    "sleeping"
+   ],
+   [
+    22,
+    "sleepy"
+   ],
+   [
+    38,
+    "doze"
+   ],
+   [
+    70,
+    "sleeping"
+   ]
+  ],
+  "tuck": [
+   [
+    0,
+    "surprised"
+   ],
+   [
+    14,
+    "surprised"
+   ],
+   [
+    24,
+    "smile"
+   ],
+   [
+    86,
+    "smile"
+   ],
+   [
+    156,
+    "relieved"
+   ],
+   [
+    173,
+    "smile"
+   ]
+  ],
+  "work": [
+   [
+    0,
+    "focus"
+   ],
+   [
+    65,
+    "thinking"
+   ],
+   [
+    92,
+    "closed_smile"
+   ],
+   [
+    113,
+    "smile"
+   ]
+  ],
+  "stretch": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    22,
+    "effort"
+   ],
+   [
+    62,
+    "relieved"
+   ],
+   [
+    84,
+    "smile"
+   ]
+  ],
+  "read": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    149,
+    "closed_smile"
+   ],
+   [
+    178,
+    "smile"
+   ]
+  ],
+  "tap": [
+   [
+    0,
+    "surprised"
+   ],
+   [
+    6,
+    "happy"
+   ],
+   [
+    34,
+    "smile"
+   ]
+  ],
+  "watch": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    115,
+    "sparkle"
+   ],
+   [
+    168,
+    "smile"
+   ]
+  ],
+  "play": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    16,
+    "happy"
+   ],
+   [
+    36,
+    "smile"
+   ],
+   [
+    64,
+    "happy"
+   ],
+   [
+    84,
+    "smile"
+   ]
+  ],
+  "step_up": [
+   [
+    0,
+    "determined"
+   ],
+   [
+    17,
+    "effort"
+   ],
+   [
+    29,
+    "smile"
+   ]
+  ],
+  "step_down": [
+   [
+    0,
+    "focus"
+   ],
+   [
+    22,
+    "smile"
+   ]
+  ],
+  "floor_sit": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    12,
+    "focus"
+   ],
+   [
+    31,
+    "relieved"
+   ],
+   [
+    53,
+    "smile"
+   ]
+  ],
+  "floor_up": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    10,
+    "determined"
+   ],
+   [
+    23,
+    "effort"
+   ],
+   [
+    42,
+    "awkward"
+   ],
+   [
+    58,
+    "smile"
+   ]
+  ],
+  "wave": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    7,
+    "happy"
+   ],
+   [
+    58,
+    "smile"
+   ]
+  ],
+  "clap": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    8,
+    "beam"
+   ],
+   [
+    60,
+    "smile"
+   ]
+  ],
+  "nod": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    8,
+    "closed_smile"
+   ],
+   [
+    36,
+    "smile"
+   ]
+  ],
+  "shake_head": [
+   [
+    0,
+    "troubled"
+   ],
+   [
+    46,
+    "smile"
+   ]
+  ],
+  "look_around": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    12,
+    "thinking"
+   ],
+   [
+    73,
+    "confused"
+   ],
+   [
+    89,
+    "smile"
+   ]
+  ],
+  "laugh": [
+   [
+    0,
+    "happy"
+   ],
+   [
+    7,
+    "laugh"
+   ],
+   [
+    38,
+    "laugh_cry"
+   ],
+   [
+    62,
+    "happy"
+   ]
+  ],
+  "cheer": [
+   [
+    0,
+    "surprised"
+   ],
+   [
+    7,
+    "happy"
+   ],
+   [
+    36,
+    "laugh"
+   ],
+   [
+    55,
+    "happy"
+   ]
+  ],
+  "sulk": [
+   [
+    0,
+    "sulk"
+   ],
+   [
+    47,
+    "jito"
+   ],
+   [
+    62,
+    "sulk"
+   ],
+   [
+    80,
+    "disappointed"
+   ],
+   [
+    95,
+    "smile"
+   ]
+  ],
+  "cry": [
+   [
+    0,
+    "teary"
+   ],
+   [
+    11,
+    "cry"
+   ],
+   [
+    73,
+    "teary"
+   ],
+   [
+    91,
+    "sad"
+   ]
+  ],
+  "startled": [
+   [
+    0,
+    "shocked"
+   ],
+   [
+    29,
+    "panic"
+   ],
+   [
+    38,
+    "relieved"
+   ],
+   [
+    58,
+    "smile"
+   ]
+  ],
+  "pet_low": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    29,
+    "closed_smile"
+   ],
+   [
+    62,
+    "beam"
+   ],
+   [
+    125,
+    "smile"
+   ]
+  ],
+  "pet_mid": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    29,
+    "closed_smile"
+   ],
+   [
+    62,
+    "beam"
+   ],
+   [
+    125,
+    "smile"
+   ]
+  ],
+  "high_five": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    17,
+    "sparkle"
+   ],
+   [
+    48,
+    "happy"
+   ],
+   [
+    82,
+    "smile"
+   ]
+  ],
+  "water": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    29,
+    "closed_smile"
+   ],
+   [
+    89,
+    "happy"
+   ],
+   [
+    106,
+    "smile"
+   ]
+  ],
+  "yawn_stand": [
+   [
+    0,
+    "sleepy"
+   ],
+   [
+    18,
+    "yawn"
+   ],
+   [
+    54,
+    "sleepy"
+   ],
+   [
+    84,
+    "smile"
+   ]
+  ],
+  "stretch_stand": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    19,
+    "effort"
+   ],
+   [
+    70,
+    "relieved"
+   ],
+   [
+    94,
+    "smile"
+   ]
+  ],
+  "scratch_head": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    12,
+    "awkward"
+   ],
+   [
+    38,
+    "tehepero"
+   ],
+   [
+    65,
+    "smile"
+   ]
+  ],
+  "hum": [
+   [
+    0,
+    "closed_smile"
+   ]
+  ],
+  "look_back": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    5,
+    "surprised"
+   ],
+   [
+    30,
+    "thinking"
+   ],
+   [
+    56,
+    "closed_smile"
+   ],
+   [
+    74,
+    "smile"
+   ]
+  ],
+  "tiptoe": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    14,
+    "sparkle"
+   ],
+   [
+    38,
+    "panic"
+   ],
+   [
+    48,
+    "sparkle"
+   ],
+   [
+    74,
+    "happy"
+   ],
+   [
+    86,
+    "smile"
+   ]
+  ],
+  "belly_pat": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    11,
+    "yummy"
+   ],
+   [
+    53,
+    "relieved"
+   ],
+   [
+    70,
+    "smile"
+   ]
+  ],
+  "sneeze": [
+   [
+    0,
+    "confused"
+   ],
+   [
+    19,
+    "gaan"
+   ],
+   [
+    34,
+    "effort"
+   ],
+   [
+    46,
+    "dizzy"
+   ],
+   [
+    54,
+    "tehepero"
+   ],
+   [
+    77,
+    "smile"
+   ]
+  ],
+  "think": [
+   [
+    0,
+    "thinking"
+   ],
+   [
+    73,
+    "sparkle"
+   ],
+   [
+    94,
+    "smile"
+   ]
+  ],
+  "bow": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    12,
+    "closed_smile"
+   ],
+   [
+    43,
+    "smile"
+   ]
+  ],
+  "spin": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    7,
+    "happy"
+   ],
+   [
+    50,
+    "beam"
+   ]
+  ],
+  "idle_shift": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    127,
+    "closed_smile"
+   ],
+   [
+    163,
+    "smile"
+   ]
+  ],
+  "idle_rock": [
+   [
+    0,
+    "closed_smile"
+   ]
+  ],
+  "seat_yawn": [
+   [
+    0,
+    "sleepy"
+   ],
+   [
+    18,
+    "yawn"
+   ],
+   [
+    52,
+    "sleepy"
+   ],
+   [
+    79,
+    "smile"
+   ]
+  ],
+  "seat_doze": [
+   [
+    0,
+    "sleepy"
+   ],
+   [
+    48,
+    "doze"
+   ],
+   [
+    93,
+    "surprised"
+   ],
+   [
+    108,
+    "awkward"
+   ],
+   [
+    130,
+    "smile"
+   ]
+  ],
+  "seat_look": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    14,
+    "thinking"
+   ],
+   [
+    43,
+    "smile"
+   ],
+   [
+    70,
+    "closed_smile"
+   ],
+   [
+    89,
+    "smile"
+   ]
+  ],
+  "seat_laugh": [
+   [
+    0,
+    "happy"
+   ],
+   [
+    6,
+    "laugh"
+   ],
+   [
+    38,
+    "laugh_cry"
+   ],
+   [
+    62,
+    "happy"
+   ]
+  ],
+  "seat_shift": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    7,
+    "effort"
+   ],
+   [
+    42,
+    "relieved"
+   ],
+   [
+    58,
+    "smile"
+   ]
+  ],
+  "seat_swing": [
+   [
+    0,
+    "closed_smile"
+   ]
+  ],
+  "seat_cheer": [
+   [
+    0,
+    "surprised"
+   ],
+   [
+    6,
+    "happy"
+   ],
+   [
+    46,
+    "beam"
+   ]
+  ],
+  "seat_think": [
+   [
+    0,
+    "thinking"
+   ],
+   [
+    83,
+    "closed_smile"
+   ],
+   [
+    96,
+    "smile"
+   ]
+  ],
+  "treads_up": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    7,
+    "determined"
+   ],
+   [
+    22,
+    "effort"
+   ],
+   [
+    79,
+    "relieved"
+   ],
+   [
+    94,
+    "smile"
+   ]
+  ],
+  "treads_down": [
+   [
+    0,
+    "focus"
+   ],
+   [
+    79,
+    "relieved"
+   ],
+   [
+    94,
+    "smile"
+   ]
+  ],
+  "pick_low": [
+   [
+    0,
+    "surprised"
+   ],
+   [
+    12,
+    "smile"
+   ],
+   [
+    47,
+    "sparkle"
+   ],
+   [
+    84,
+    "happy"
+   ],
+   [
+    101,
+    "smile"
+   ]
+  ],
+  "listen": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    17,
+    "surprised"
+   ],
+   [
+    34,
+    "closed_smile"
+   ],
+   [
+    101,
+    "happy"
+   ],
+   [
+    115,
+    "smile"
+   ]
+  ],
+  "blow": [
+   [
+    0,
+    "smile"
+   ],
+   [
+    24,
+    "surprised"
+   ],
+   [
+    36,
+    "surprised"
+   ],
+   [
+    77,
+    "sparkle"
+   ],
+   [
+    106,
+    "happy"
+   ]
+  ]
+ },
+ "play_fish": "Muse ローカル three.js、u=2π*秒/4、位置=[.29*sin(u), .64+.105*cos(2*u), .435+.06*cos(u)^2]",
+ "morph_mesh": "face_parts",
+ "morphs": [
+  "blink",
+  "eyes_happy",
+  "eyes_closed",
+  "eyes_sleepy",
+  "eyes_wide",
+  "look_left",
+  "look_right",
+  "look_up",
+  "look_down",
+  "mouth_open",
+  "mouth_o",
+  "mouth_flat",
+  "mouth_frown",
+  "blush",
+  "cheeks_off",
+  "eyes_squeeze",
+  "eyes_dot",
+  "eyes_sparkle",
+  "eyes_heart",
+  "eyes_star",
+  "eyes_swirl",
+  "eyes_x",
+  "eyes_half",
+  "eyes_jito",
+  "eyes_angry",
+  "eyes_sad",
+  "wink_L",
+  "wink_R",
+  "brows_up",
+  "brows_worried",
+  "brows_angry",
+  "brows_flat",
+  "brows_quirk",
+  "mouth_smile_wide",
+  "mouth_wavy",
+  "mouth_cat",
+  "mouth_smirk",
+  "mouth_side",
+  "mouth_zigzag",
+  "mouth_tongue",
+  "mouth_laugh",
+  "mouth_cry",
+  "mouth_o_big",
+  "mouth_agape",
+  "blush_lines",
+  "tears",
+  "tear_drop",
+  "sweat",
+  "anger",
+  "gloom",
+  "bubble",
+  "drool"
+ ],
+ "morph_groups": {
+  "eyes": [
+   "blink",
+   "eyes_happy",
+   "eyes_closed",
+   "eyes_sleepy",
+   "eyes_wide",
+   "eyes_squeeze",
+   "eyes_dot",
+   "eyes_sparkle",
+   "eyes_heart",
+   "eyes_star",
+   "eyes_swirl",
+   "eyes_x",
+   "eyes_half",
+   "eyes_jito",
+   "eyes_angry",
+   "eyes_sad",
+   "wink_L",
+   "wink_R"
+  ],
+  "gaze": [
+   "look_left",
+   "look_right",
+   "look_up",
+   "look_down"
+  ],
+  "brows": [
+   "brows_up",
+   "brows_worried",
+   "brows_angry",
+   "brows_flat",
+   "brows_quirk"
+  ],
+  "mouth": [
+   "mouth_open",
+   "mouth_o",
+   "mouth_flat",
+   "mouth_frown",
+   "mouth_smile_wide",
+   "mouth_wavy",
+   "mouth_cat",
+   "mouth_smirk",
+   "mouth_side",
+   "mouth_zigzag",
+   "mouth_tongue",
+   "mouth_laugh",
+   "mouth_cry",
+   "mouth_o_big",
+   "mouth_agape"
+  ],
+  "cheeks": [
+   "blush",
+   "cheeks_off"
+  ],
+  "blush_lines": [
+   "blush_lines"
+  ],
+  "tears": [
+   "tears"
+  ],
+  "tear_drop": [
+   "tear_drop"
+  ],
+  "sweat": [
+   "sweat"
+  ],
+  "anger": [
+   "anger"
+  ],
+  "gloom": [
+   "gloom"
+  ],
+  "bubble": [
+   "bubble"
+  ],
+  "drool": [
+   "drool"
+  ]
+ },
+ "expression_morphs": [
+  "ex_smile",
+  "ex_closed_smile",
+  "ex_beam",
+  "ex_happy",
+  "ex_laugh",
+  "ex_laugh_cry",
+  "ex_sparkle",
+  "ex_heart",
+  "ex_star",
+  "ex_wink",
+  "ex_tongue",
+  "ex_tehepero",
+  "ex_yummy",
+  "ex_proud",
+  "ex_smug",
+  "ex_relieved",
+  "ex_dreamy",
+  "ex_shy",
+  "ex_shy_smile",
+  "ex_determined",
+  "ex_surprised",
+  "ex_shocked",
+  "ex_agape",
+  "ex_scream",
+  "ex_troubled",
+  "ex_awkward",
+  "ex_panic",
+  "ex_confused",
+  "ex_thinking",
+  "ex_focus",
+  "ex_angry",
+  "ex_sulk",
+  "ex_effort",
+  "ex_sad",
+  "ex_teary",
+  "ex_cry",
+  "ex_disappointed",
+  "ex_gaan",
+  "ex_half",
+  "ex_jito",
+  "ex_dizzy",
+  "ex_knocked_out",
+  "ex_sleepy",
+  "ex_yawn",
+  "ex_sleeping",
+  "ex_doze",
+  "ex_blink"
+ ],
+ "expressions": {
+  "smile": {},
+  "closed_smile": {
+   "eyes_happy": 1.0
+  },
+  "beam": {
+   "eyes_happy": 1.0,
+   "mouth_smile_wide": 1.0,
+   "blush": 0.5
+  },
+  "happy": {
+   "eyes_happy": 1.0,
+   "mouth_open": 1.0,
+   "blush": 0.6
+  },
+  "laugh": {
+   "eyes_squeeze": 1.0,
+   "mouth_laugh": 1.0,
+   "blush": 1.0
+  },
+  "laugh_cry": {
+   "eyes_squeeze": 1.0,
+   "mouth_laugh": 1.0,
+   "tear_drop": 1.0,
+   "blush": 0.8
+  },
+  "sparkle": {
+   "eyes_sparkle": 1.0,
+   "mouth_open": 1.0,
+   "blush": 0.6
+  },
+  "heart": {
+   "eyes_heart": 1.0,
+   "mouth_open": 1.0,
+   "blush": 1.0
+  },
+  "star": {
+   "eyes_star": 1.0,
+   "mouth_laugh": 1.0,
+   "blush": 0.6
+  },
+  "wink": {
+   "wink_L": 1.0,
+   "mouth_open": 1.0,
+   "blush": 0.5
+  },
+  "tongue": {
+   "mouth_tongue": 1.0
+  },
+  "tehepero": {
+   "wink_R": 1.0,
+   "mouth_tongue": 1.0,
+   "blush": 0.5
+  },
+  "yummy": {
+   "eyes_happy": 1.0,
+   "mouth_tongue": 1.0,
+   "blush": 0.8
+  },
+  "proud": {
+   "eyes_happy": 1.0,
+   "brows_up": 1.0,
+   "mouth_cat": 1.0
+  },
+  "smug": {
+   "eyes_half": 1.0,
+   "brows_quirk": 1.0,
+   "mouth_smirk": 1.0
+  },
+  "relieved": {
+   "eyes_closed": 1.0,
+   "mouth_smile_wide": 0.5,
+   "blush": 0.3
+  },
+  "dreamy": {
+   "eyes_sleepy": 1.0,
+   "mouth_cat": 1.0,
+   "blush": 1.0
+  },
+  "shy": {
+   "look_down": 1.0,
+   "look_right": 0.8,
+   "mouth_wavy": 1.0,
+   "blush": 1.0,
+   "blush_lines": 1.0
+  },
+  "shy_smile": {
+   "eyes_happy": 1.0,
+   "mouth_cat": 1.0,
+   "blush": 1.0,
+   "blush_lines": 1.0
+  },
+  "determined": {
+   "brows_angry": 1.0,
+   "mouth_cat": 1.0
+  },
+  "surprised": {
+   "eyes_wide": 1.0,
+   "mouth_o": 1.0
+  },
+  "shocked": {
+   "eyes_wide": 1.0,
+   "brows_up": 1.0,
+   "mouth_o_big": 1.0
+  },
+  "agape": {
+   "eyes_dot": 1.0,
+   "mouth_agape": 1.0
+  },
+  "scream": {
+   "eyes_wide": 1.0,
+   "brows_worried": 1.0,
+   "mouth_cry": 1.0,
+   "sweat": 1.0,
+   "cheeks_off": 1.0
+  },
+  "troubled": {
+   "brows_worried": 1.0,
+   "mouth_wavy": 1.0
+  },
+  "awkward": {
+   "eyes_happy": 1.0,
+   "brows_worried": 1.0,
+   "mouth_wavy": 1.0,
+   "sweat": 1.0
+  },
+  "panic": {
+   "eyes_dot": 1.0,
+   "brows_worried": 1.0,
+   "mouth_zigzag": 1.0,
+   "sweat": 1.0
+  },
+  "confused": {
+   "eyes_dot": 1.0,
+   "brows_quirk": 1.0,
+   "mouth_o": 1.0
+  },
+  "thinking": {
+   "look_up": 1.0,
+   "look_right": 1.0,
+   "brows_quirk": 1.0,
+   "mouth_side": 1.0
+  },
+  "focus": {
+   "eyes_half": 1.0,
+   "brows_flat": 1.0,
+   "mouth_flat": 1.0
+  },
+  "angry": {
+   "eyes_angry": 1.0,
+   "brows_angry": 1.0,
+   "mouth_frown": 1.0,
+   "anger": 1.0
+  },
+  "sulk": {
+   "eyes_jito": 1.0,
+   "mouth_frown": 1.0,
+   "blush": 0.6
+  },
+  "effort": {
+   "eyes_squeeze": 1.0,
+   "brows_angry": 1.0,
+   "mouth_zigzag": 1.0,
+   "sweat": 1.0
+  },
+  "sad": {
+   "brows_worried": 1.0,
+   "mouth_frown": 1.0,
+   "tear_drop": 1.0
+  },
+  "teary": {
+   "eyes_sparkle": 1.0,
+   "brows_worried": 1.0,
+   "mouth_wavy": 1.0,
+   "tear_drop": 1.0
+  },
+  "cry": {
+   "eyes_squeeze": 1.0,
+   "brows_worried": 1.0,
+   "mouth_cry": 1.0,
+   "tears": 1.0
+  },
+  "disappointed": {
+   "eyes_sad": 1.0,
+   "brows_worried": 1.0,
+   "mouth_frown": 1.0
+  },
+  "gaan": {
+   "eyes_dot": 1.0,
+   "mouth_agape": 1.0,
+   "gloom": 1.0,
+   "cheeks_off": 1.0
+  },
+  "half": {
+   "eyes_half": 1.0
+  },
+  "jito": {
+   "eyes_jito": 1.0,
+   "mouth_flat": 1.0
+  },
+  "dizzy": {
+   "eyes_swirl": 1.0,
+   "mouth_wavy": 1.0
+  },
+  "knocked_out": {
+   "eyes_x": 1.0,
+   "mouth_o": 1.0
+  },
+  "sleepy": {
+   "eyes_sleepy": 1.0,
+   "mouth_flat": 0.6
+  },
+  "yawn": {
+   "eyes_squeeze": 1.0,
+   "mouth_o_big": 1.0,
+   "tear_drop": 1.0
+  },
+  "sleeping": {
+   "eyes_closed": 1.0,
+   "mouth_flat": 0.4
+  },
+  "doze": {
+   "eyes_closed": 1.0,
+   "mouth_o": 1.0,
+   "bubble": 1.0,
+   "drool": 1.0
+  },
+  "blink": {
+   "blink": 1.0
+  }
+ },
+ "expressions_ja": {
+  "smile": "にっこり（基本）",
+  "closed_smile": "口を閉じてにっこり",
+  "beam": "にこにこ",
+  "happy": "うれしい",
+  "laugh": "大笑い",
+  "laugh_cry": "笑い泣き",
+  "sparkle": "目をキラキラ",
+  "heart": "ハート目",
+  "star": "星目",
+  "wink": "ウィンク",
+  "tongue": "舌出し",
+  "tehepero": "てへぺろ",
+  "yummy": "おいしい",
+  "proud": "えっへん",
+  "smug": "ドヤ顔",
+  "relieved": "ほっ",
+  "dreamy": "うっとり",
+  "shy": "照れ",
+  "shy_smile": "照れ笑い",
+  "determined": "キリッ",
+  "surprised": "びっくり",
+  "shocked": "驚き大",
+  "agape": "口ぽかん",
+  "scream": "ギャー",
+  "troubled": "困り顔",
+  "awkward": "苦笑い",
+  "panic": "あせあせ",
+  "confused": "はてな",
+  "thinking": "考え中",
+  "focus": "集中",
+  "angry": "怒り",
+  "sulk": "むすっ",
+  "effort": "ぐぬぬ",
+  "sad": "かなしい",
+  "teary": "うるうる",
+  "cry": "泣き",
+  "disappointed": "がっかり",
+  "gaan": "ガーン",
+  "half": "半目",
+  "jito": "ジト目",
+  "dizzy": "ぐるぐる目",
+  "knocked_out": "ばってん目",
+  "sleepy": "眠い",
+  "yawn": "あくび",
+  "sleeping": "寝顔",
+  "doze": "寝落ち",
+  "blink": "まばたき"
+ },
+ "expression_order": [
+  "smile",
+  "closed_smile",
+  "beam",
+  "happy",
+  "laugh",
+  "laugh_cry",
+  "sparkle",
+  "heart",
+  "star",
+  "wink",
+  "tongue",
+  "tehepero",
+  "yummy",
+  "proud",
+  "smug",
+  "relieved",
+  "dreamy",
+  "shy",
+  "shy_smile",
+  "determined",
+  "surprised",
+  "shocked",
+  "agape",
+  "scream",
+  "troubled",
+  "awkward",
+  "panic",
+  "confused",
+  "thinking",
+  "focus",
+  "angry",
+  "sulk",
+  "effort",
+  "sad",
+  "teary",
+  "cry",
+  "disappointed",
+  "gaan",
+  "half",
+  "jito",
+  "dizzy",
+  "knocked_out",
+  "sleepy",
+  "yawn",
+  "sleeping",
+  "doze",
+  "blink"
+ ],
+ "blinkable": [
+  "smile",
+  "tongue",
+  "shy",
+  "determined",
+  "troubled",
+  "thinking",
+  "sad"
+ ],
+ "clip_expression": {
+  "idle": "smile",
+  "walk": "smile",
+  "chair_idle": "smile",
+  "sit": "smile",
+  "sit_down": "smile",
+  "sofa_up": "smile",
+  "bed_up": "smile",
+  "sofa_idle": "smile",
+  "bed_idle": "sleepy",
+  "sofa_down": "smile",
+  "bed_down": "smile",
+  "sleep": "sleeping",
+  "bed_sleep": "sleeping",
+  "bedtime": "sleepy",
+  "sofa_lie": "sleepy",
+  "bed_wake": "sleepy",
+  "sofa_wake": "sleepy",
+  "bed_turn": "sleeping",
+  "tuck": "smile",
+  "dance": "happy",
+  "work": "smile",
+  "stretch": "happy",
+  "read": "smile",
+  "tap": "happy",
+  "watch": "smile",
+  "play": "happy",
+  "turn_L": "smile",
+  "turn_R": "smile",
+  "step_up": "determined",
+  "step_down": "smile",
+  "floor_sit": "smile",
+  "floor_idle": "smile",
+  "floor_up": "smile",
+  "wave": "happy",
+  "clap": "beam",
+  "nod": "closed_smile",
+  "shake_head": "troubled",
+  "look_around": "smile",
+  "laugh": "laugh",
+  "cheer": "happy",
+  "sulk": "sulk",
+  "cry": "cry",
+  "startled": "shocked",
+  "pet_low": "closed_smile",
+  "pet_mid": "closed_smile",
+  "high_five": "happy",
+  "water": "closed_smile",
+  "yawn_stand": "yawn",
+  "stretch_stand": "happy",
+  "scratch_head": "awkward",
+  "hum": "closed_smile",
+  "look_back": "surprised",
+  "tiptoe": "sparkle",
+  "belly_pat": "yummy",
+  "sneeze": "troubled",
+  "think": "thinking",
+  "bow": "closed_smile",
+  "spin": "happy",
+  "idle_shift": "smile",
+  "idle_rock": "closed_smile",
+  "walk_happy": "happy",
+  "walk_sleepy": "sleepy",
+  "seat_yawn": "yawn",
+  "seat_doze": "sleepy",
+  "seat_look": "smile",
+  "seat_laugh": "laugh",
+  "seat_shift": "smile",
+  "seat_swing": "closed_smile",
+  "seat_cheer": "happy",
+  "seat_think": "thinking",
+  "treads_up": "determined",
+  "treads_down": "focus",
+  "pick_low": "sparkle",
+  "listen": "closed_smile",
+  "blow": "smile"
+ },
+ "tips": "表情は face_parts の morphTargetInfluences（名前は morphTargetDictionary）。いちばん簡単なのは、表情の名前に ex_ を付けたモーフ（expression_morphs。例 ex_laugh）を 1 にして、ほかを全部 0 にすること（ex_ は expressions のレシピを足し合わせて焼き込んだ形）。expression_cues は [開始フレーム, 表情名]。撮影では8コマかけて補間し、目の差し替え時に瞬きを入れる。部品のキー（morphs）で組むときは、同じグループ（morph_groups）のキーは 1 つずつ（視線 look_* だけは重ねてよい）、パーツを出し入れするキーは 0 か 1 で使う。まばたき blink と視線 look_* は、目がふつうのビーズの表情（blinkable）の ex_ に重ねて使う。face_parts は材質ごとに 6 つのメッシュに分かれる（three.js では Group）ので、子メッシュ全部に同じ値を入れる。顔のパーツは顔の面から 1.2〜2.6mm 浮かせてあるので、遠景でちらつくときは face_parts の材質に polygonOffset を。",
+ "clips": [
+  {
+   "name": "idle",
+   "ja": "立つ",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16
+  },
+  {
+   "name": "walk",
+   "ja": "歩く",
+   "frames": 24,
+   "fps": 24,
+   "seconds": 1.0,
+   "loop": true,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "stride": 0.44,
+   "fade": 0.3
+  },
+  {
+   "name": "chair_idle",
+   "ja": "椅子に座っている",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": "stool",
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16
+  },
+  {
+   "name": "sit",
+   "ja": "椅子によじ登って座る",
+   "frames": 192,
+   "fps": 24,
+   "seconds": 8.0,
+   "loop": false,
+   "seat": "stool",
+   "expression": "smile",
+   "anchor": "work / meal",
+   "start": [
+    0.6,
+    -0.5512,
+    0.0,
+    -90.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.5,
+     "determined"
+    ],
+    [
+     1.45,
+     "effort"
+    ],
+    [
+     2.15,
+     "troubled"
+    ],
+    [
+     2.55,
+     "effort"
+    ],
+    [
+     5.6,
+     "determined"
+    ],
+    [
+     6.7,
+     "relieved"
+    ],
+    [
+     7.7,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "sit_down",
+   "ja": "椅子から降りる",
+   "frames": 90,
+   "fps": 24,
+   "seconds": 3.75,
+   "loop": false,
+   "seat": "stool",
+   "expression": "smile",
+   "anchor": "work / meal",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.6,
+    -0.5512,
+    0.0,
+    90.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.3,
+     "determined"
+    ],
+    [
+     1.95,
+     "surprised"
+    ],
+    [
+     2.55,
+     "closed_smile"
+    ],
+    [
+     3.3,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "sofa_up",
+   "ja": "ソファによじ登る",
+   "frames": 197,
+   "fps": 24,
+   "seconds": 8.208,
+   "loop": false,
+   "seat": "sofa",
+   "expression": "smile",
+   "anchor": "sofa",
+   "start": [
+    0.0,
+    -0.57,
+    0.73,
+    180
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "sofa",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.5,
+     "determined"
+    ],
+    [
+     1.45,
+     "effort"
+    ],
+    [
+     2.15,
+     "troubled"
+    ],
+    [
+     2.55,
+     "effort"
+    ],
+    [
+     5.6,
+     "determined"
+    ],
+    [
+     6.8,
+     "relieved"
+    ],
+    [
+     7.8,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "bed_up",
+   "ja": "ベッドによじ登る",
+   "frames": 250,
+   "fps": 24,
+   "seconds": 10.417,
+   "loop": false,
+   "seat": "bed",
+   "expression": "smile",
+   "anchor": "sleep",
+   "start": [
+    0.0,
+    -0.507,
+    1.41,
+    180
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "bed",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.5,
+     "determined"
+    ],
+    [
+     1.45,
+     "effort"
+    ],
+    [
+     2.15,
+     "troubled"
+    ],
+    [
+     2.55,
+     "effort"
+    ],
+    [
+     5.5,
+     "determined"
+    ],
+    [
+     8.55,
+     "relieved"
+    ],
+    [
+     10.0,
+     "sleepy"
+    ]
+   ]
+  },
+  {
+   "name": "sofa_idle",
+   "ja": "ソファでくつろぐ",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": "sofa",
+   "expression": "smile",
+   "anchor": "sofa",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "sofa",
+   "end_pose": "sofa",
+   "fade": 0.16
+  },
+  {
+   "name": "bed_idle",
+   "ja": "ベッドで うとうと",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": "bed",
+   "expression": "sleepy",
+   "anchor": "sleep",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "bed",
+   "end_pose": "bed",
+   "fade": 0.16
+  },
+  {
+   "name": "sofa_down",
+   "ja": "ソファから降りる",
+   "frames": 86,
+   "fps": 24,
+   "seconds": 3.583,
+   "loop": false,
+   "seat": "sofa",
+   "expression": "smile",
+   "anchor": "sofa",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    -0.57,
+    0.73,
+    0.0
+   ],
+   "start_pose": "sofa",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.3,
+     "determined"
+    ],
+    [
+     1.67,
+     "surprised"
+    ],
+    [
+     2.27,
+     "closed_smile"
+    ],
+    [
+     3.02,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "bed_down",
+   "ja": "ベッドから降りる",
+   "frames": 114,
+   "fps": 24,
+   "seconds": 4.75,
+   "loop": false,
+   "seat": "bed",
+   "expression": "smile",
+   "anchor": "sleep",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    -0.507,
+    1.41,
+    0.0
+   ],
+   "start_pose": "bed",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.3,
+     "determined"
+    ],
+    [
+     2.85,
+     "surprised"
+    ],
+    [
+     3.45,
+     "closed_smile"
+    ],
+    [
+     4.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "sleep",
+   "ja": "ソファで眠る",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": "sofa",
+   "expression": "sleeping",
+   "anchor": "sofa",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "lie",
+   "end_pose": "lie",
+   "fade": 0.16
+  },
+  {
+   "name": "bed_sleep",
+   "ja": "ベッドで眠る",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": "bed",
+   "expression": "sleeping",
+   "anchor": "sleep",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "lie",
+   "end_pose": "lie",
+   "fade": 0.16
+  },
+  {
+   "name": "bedtime",
+   "ja": "あくびして横になる",
+   "frames": 144,
+   "fps": 24,
+   "seconds": 6.0,
+   "loop": false,
+   "seat": "bed",
+   "expression": "sleepy",
+   "anchor": "sleep",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "bed",
+   "end_pose": "lie",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleepy"
+    ],
+    [
+     0.55,
+     "yawn"
+    ],
+    [
+     1.75,
+     "sleepy"
+    ],
+    [
+     3.9,
+     "relieved"
+    ],
+    [
+     4.7,
+     "sleeping"
+    ]
+   ]
+  },
+  {
+   "name": "sofa_lie",
+   "ja": "ソファで横になる",
+   "frames": 144,
+   "fps": 24,
+   "seconds": 6.0,
+   "loop": false,
+   "seat": "sofa",
+   "expression": "sleepy",
+   "anchor": "sofa",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "sofa",
+   "end_pose": "lie",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleepy"
+    ],
+    [
+     0.55,
+     "yawn"
+    ],
+    [
+     1.75,
+     "sleepy"
+    ],
+    [
+     3.9,
+     "relieved"
+    ],
+    [
+     4.7,
+     "sleeping"
+    ]
+   ]
+  },
+  {
+   "name": "bed_wake",
+   "ja": "ベッドで目をさます",
+   "frames": 154,
+   "fps": 24,
+   "seconds": 6.417,
+   "loop": false,
+   "seat": "bed",
+   "expression": "sleepy",
+   "anchor": "sleep",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "lie",
+   "end_pose": "bed",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleeping"
+    ],
+    [
+     0.45,
+     "sleepy"
+    ],
+    [
+     3.95,
+     "yawn"
+    ],
+    [
+     5.35,
+     "sleepy"
+    ],
+    [
+     5.8,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "sofa_wake",
+   "ja": "ソファで目をさます",
+   "frames": 154,
+   "fps": 24,
+   "seconds": 6.417,
+   "loop": false,
+   "seat": "sofa",
+   "expression": "sleepy",
+   "anchor": "sofa",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "lie",
+   "end_pose": "sofa",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleeping"
+    ],
+    [
+     0.45,
+     "sleepy"
+    ],
+    [
+     3.95,
+     "yawn"
+    ],
+    [
+     5.35,
+     "sleepy"
+    ],
+    [
+     5.8,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "bed_turn",
+   "ja": "寝返り",
+   "frames": 106,
+   "fps": 24,
+   "seconds": 4.417,
+   "loop": false,
+   "seat": "bed",
+   "expression": "sleeping",
+   "anchor": "sleep",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "lie",
+   "end_pose": "lie",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleeping"
+    ],
+    [
+     0.9,
+     "sleepy"
+    ],
+    [
+     1.6,
+     "doze"
+    ],
+    [
+     2.9,
+     "sleeping"
+    ]
+   ]
+  },
+  {
+   "name": "tuck",
+   "ja": "甲羅にかくれる",
+   "frames": 186,
+   "fps": 24,
+   "seconds": 7.75,
+   "loop": false,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "hidden": 1.0,
+    "peep": [
+     1.05,
+     3.05
+    ],
+    "out": 4.0,
+    "standing": 6.4
+   },
+   "blinks": [
+    2.3,
+    4.55,
+    7.0
+   ],
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "surprised"
+    ],
+    [
+     0.6,
+     "surprised"
+    ],
+    [
+     1.0,
+     "smile"
+    ],
+    [
+     3.6,
+     "smile"
+    ],
+    [
+     6.5,
+     "relieved"
+    ],
+    [
+     7.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "dance",
+   "ja": "ダンス",
+   "frames": 192,
+   "fps": 24,
+   "seconds": 8.0,
+   "loop": true,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.45
+  },
+  {
+   "name": "work",
+   "ja": "パソコンで仕事",
+   "frames": 144,
+   "fps": 24,
+   "seconds": 6.0,
+   "loop": true,
+   "seat": "stool",
+   "expression": "smile",
+   "anchor": "work",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "blinks": [
+    1.3,
+    5.2
+   ],
+   "fade": 0.37,
+   "cues": [
+    [
+     0.0,
+     "focus"
+    ],
+    [
+     2.7,
+     "thinking"
+    ],
+    [
+     3.85,
+     "closed_smile"
+    ],
+    [
+     4.7,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "stretch",
+   "ja": "座って伸び",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": false,
+   "seat": "stool",
+   "expression": "happy",
+   "anchor": "work / meal",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.9,
+     "effort"
+    ],
+    [
+     2.6,
+     "relieved"
+    ],
+    [
+     3.5,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "read",
+   "ja": "読書",
+   "frames": 192,
+   "fps": 24,
+   "seconds": 8.0,
+   "loop": true,
+   "seat": "sofa",
+   "expression": "smile",
+   "anchor": "sofa",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "sofa",
+   "end_pose": "sofa",
+   "page_turn": [
+    4.95,
+    5.6
+   ],
+   "blinks": [
+    2.2,
+    4.4
+   ],
+   "fade": 0.45,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     6.2,
+     "closed_smile"
+    ],
+    [
+     7.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "tap",
+   "ja": "タップでジャンプ",
+   "frames": 41,
+   "fps": 24,
+   "seconds": 1.708,
+   "loop": false,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "surprised"
+    ],
+    [
+     0.25,
+     "happy"
+    ],
+    [
+     1.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "watch",
+   "ja": "水槽を見る",
+   "frames": 192,
+   "fps": 24,
+   "seconds": 8.0,
+   "loop": true,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "blinks": [
+    2.0,
+    3.9
+   ],
+   "fade": 0.45,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     4.8,
+     "sparkle"
+    ],
+    [
+     7.0,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "play",
+   "ja": "小魚と遊ぶ",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.27,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.65,
+     "happy"
+    ],
+    [
+     1.5,
+     "smile"
+    ],
+    [
+     2.65,
+     "happy"
+    ],
+    [
+     3.5,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "turn_L",
+   "ja": "左へ向き直る",
+   "frames": 22,
+   "fps": 24,
+   "seconds": 0.917,
+   "loop": true,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "turn_deg": 60.0,
+   "fade": 0.21
+  },
+  {
+   "name": "turn_R",
+   "ja": "右へ向き直る",
+   "frames": 22,
+   "fps": 24,
+   "seconds": 0.917,
+   "loop": true,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "turn_deg": -60.0,
+   "fade": 0.25
+  },
+  {
+   "name": "step_up",
+   "ja": "段を上がる",
+   "frames": 46,
+   "fps": 24,
+   "seconds": 1.917,
+   "loop": false,
+   "seat": null,
+   "expression": "determined",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.2,
+    0.4,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "determined"
+    ],
+    [
+     0.7,
+     "effort"
+    ],
+    [
+     1.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "step_down",
+   "ja": "段を下りる",
+   "frames": 41,
+   "fps": 24,
+   "seconds": 1.708,
+   "loop": false,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    -0.2,
+    0.46,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "focus"
+    ],
+    [
+     0.9,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "floor_sit",
+   "ja": "床にすわる",
+   "frames": 62,
+   "fps": 24,
+   "seconds": 2.583,
+   "loop": false,
+   "seat": "floor",
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.12,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "floor",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.5,
+     "focus"
+    ],
+    [
+     1.3,
+     "relieved"
+    ],
+    [
+     2.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "floor_idle",
+   "ja": "床に座っている",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": "floor",
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "floor",
+   "end_pose": "floor",
+   "fade": 0.16
+  },
+  {
+   "name": "floor_up",
+   "ja": "床から立つ",
+   "frames": 70,
+   "fps": 24,
+   "seconds": 2.917,
+   "loop": false,
+   "seat": "floor",
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.12,
+    0.0
+   ],
+   "start_pose": "floor",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.4,
+     "determined"
+    ],
+    [
+     0.95,
+     "effort"
+    ],
+    [
+     1.75,
+     "awkward"
+    ],
+    [
+     2.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "wave",
+   "ja": "手を振る",
+   "frames": 67,
+   "fps": 24,
+   "seconds": 2.792,
+   "loop": false,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.3,
+     "happy"
+    ],
+    [
+     2.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "clap",
+   "ja": "拍手",
+   "frames": 67,
+   "fps": 24,
+   "seconds": 2.792,
+   "loop": false,
+   "seat": null,
+   "expression": "beam",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.35,
+     "beam"
+    ],
+    [
+     2.5,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "nod",
+   "ja": "うなずく",
+   "frames": 43,
+   "fps": 24,
+   "seconds": 1.792,
+   "loop": false,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.35,
+     "closed_smile"
+    ],
+    [
+     1.5,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "shake_head",
+   "ja": "首を横に振る",
+   "frames": 53,
+   "fps": 24,
+   "seconds": 2.208,
+   "loop": false,
+   "seat": null,
+   "expression": "troubled",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "troubled"
+    ],
+    [
+     1.9,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "look_around",
+   "ja": "きょろきょろ",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": false,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.5,
+     "thinking"
+    ],
+    [
+     3.05,
+     "confused"
+    ],
+    [
+     3.7,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "laugh",
+   "ja": "大笑い",
+   "frames": 72,
+   "fps": 24,
+   "seconds": 3.0,
+   "loop": false,
+   "seat": null,
+   "expression": "laugh",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "happy"
+    ],
+    [
+     0.3,
+     "laugh"
+    ],
+    [
+     1.6,
+     "laugh_cry"
+    ],
+    [
+     2.6,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "name": "cheer",
+   "ja": "やったー",
+   "frames": 65,
+   "fps": 24,
+   "seconds": 2.708,
+   "loop": false,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "surprised"
+    ],
+    [
+     0.3,
+     "happy"
+    ],
+    [
+     1.5,
+     "laugh"
+    ],
+    [
+     2.3,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "name": "sulk",
+   "ja": "すねる",
+   "frames": 101,
+   "fps": 24,
+   "seconds": 4.208,
+   "loop": false,
+   "seat": null,
+   "expression": "sulk",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sulk"
+    ],
+    [
+     1.95,
+     "jito"
+    ],
+    [
+     2.6,
+     "sulk"
+    ],
+    [
+     3.35,
+     "disappointed"
+    ],
+    [
+     3.95,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "cry",
+   "ja": "泣く",
+   "frames": 101,
+   "fps": 24,
+   "seconds": 4.208,
+   "loop": false,
+   "seat": null,
+   "expression": "cry",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "teary"
+    ],
+    [
+     0.45,
+     "cry"
+    ],
+    [
+     3.05,
+     "teary"
+    ],
+    [
+     3.8,
+     "sad"
+    ]
+   ]
+  },
+  {
+   "name": "startled",
+   "ja": "びっくり",
+   "frames": 67,
+   "fps": 24,
+   "seconds": 2.792,
+   "loop": false,
+   "seat": null,
+   "expression": "shocked",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "shocked"
+    ],
+    [
+     1.2,
+     "panic"
+    ],
+    [
+     1.6,
+     "relieved"
+    ],
+    [
+     2.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "pet_low",
+   "ja": "しゃがんで なでる",
+   "frames": 156,
+   "fps": 24,
+   "seconds": 6.5,
+   "loop": false,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "touch": 1.5,
+    "leave": 5.0
+   },
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     1.2,
+     "closed_smile"
+    ],
+    [
+     2.6,
+     "beam"
+    ],
+    [
+     5.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "pet_mid",
+   "ja": "立って なでる",
+   "frames": 156,
+   "fps": 24,
+   "seconds": 6.5,
+   "loop": false,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "touch": 1.5,
+    "leave": 5.0
+   },
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     1.2,
+     "closed_smile"
+    ],
+    [
+     2.6,
+     "beam"
+    ],
+    [
+     5.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "high_five",
+   "ja": "ハイタッチ",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": false,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "hit": 2.0
+   },
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.7,
+     "sparkle"
+    ],
+    [
+     2.0,
+     "happy"
+    ],
+    [
+     3.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "water",
+   "ja": "水やり",
+   "frames": 115,
+   "fps": 24,
+   "seconds": 4.792,
+   "loop": false,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "pour": [
+     1.35,
+     3.45
+    ]
+   },
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     1.2,
+     "closed_smile"
+    ],
+    [
+     3.7,
+     "happy"
+    ],
+    [
+     4.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "yawn_stand",
+   "ja": "立ってあくび",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": false,
+   "seat": null,
+   "expression": "yawn",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleepy"
+    ],
+    [
+     0.75,
+     "yawn"
+    ],
+    [
+     2.25,
+     "sleepy"
+    ],
+    [
+     3.5,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "stretch_stand",
+   "ja": "立って伸び",
+   "frames": 106,
+   "fps": 24,
+   "seconds": 4.417,
+   "loop": false,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.8,
+     "effort"
+    ],
+    [
+     2.9,
+     "relieved"
+    ],
+    [
+     3.9,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "scratch_head",
+   "ja": "頭をぽりぽり",
+   "frames": 77,
+   "fps": 24,
+   "seconds": 3.208,
+   "loop": false,
+   "seat": null,
+   "expression": "awkward",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.5,
+     "awkward"
+    ],
+    [
+     1.6,
+     "tehepero"
+    ],
+    [
+     2.7,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "hum",
+   "ja": "鼻歌でゆらゆら",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "blinks": [],
+   "fade": 0.24,
+   "cues": [
+    [
+     0.0,
+     "closed_smile"
+    ]
+   ]
+  },
+  {
+   "name": "look_back",
+   "ja": "ふり返る",
+   "frames": 86,
+   "fps": 24,
+   "seconds": 3.583,
+   "loop": false,
+   "seat": null,
+   "expression": "surprised",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.2,
+     "surprised"
+    ],
+    [
+     1.25,
+     "thinking"
+    ],
+    [
+     2.35,
+     "closed_smile"
+    ],
+    [
+     3.1,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "tiptoe",
+   "ja": "背伸びしてのぞく",
+   "frames": 91,
+   "fps": 24,
+   "seconds": 3.792,
+   "loop": false,
+   "seat": null,
+   "expression": "sparkle",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.6,
+     "sparkle"
+    ],
+    [
+     1.6,
+     "panic"
+    ],
+    [
+     2.0,
+     "sparkle"
+    ],
+    [
+     3.1,
+     "happy"
+    ],
+    [
+     3.6,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "belly_pat",
+   "ja": "おなかぽんぽん",
+   "frames": 77,
+   "fps": 24,
+   "seconds": 3.208,
+   "loop": false,
+   "seat": null,
+   "expression": "yummy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.45,
+     "yummy"
+    ],
+    [
+     2.2,
+     "relieved"
+    ],
+    [
+     2.9,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "sneeze",
+   "ja": "くしゃみ",
+   "frames": 86,
+   "fps": 24,
+   "seconds": 3.583,
+   "loop": false,
+   "seat": null,
+   "expression": "troubled",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "confused"
+    ],
+    [
+     0.8,
+     "gaan"
+    ],
+    [
+     1.42,
+     "effort"
+    ],
+    [
+     1.9,
+     "dizzy"
+    ],
+    [
+     2.25,
+     "tehepero"
+    ],
+    [
+     3.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "think",
+   "ja": "考えて ひらめく",
+   "frames": 101,
+   "fps": 24,
+   "seconds": 4.208,
+   "loop": false,
+   "seat": null,
+   "expression": "thinking",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "thinking"
+    ],
+    [
+     3.05,
+     "sparkle"
+    ],
+    [
+     3.9,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "bow",
+   "ja": "おじぎ",
+   "frames": 58,
+   "fps": 24,
+   "seconds": 2.417,
+   "loop": false,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.5,
+     "closed_smile"
+    ],
+    [
+     1.8,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "spin",
+   "ja": "くるりん",
+   "frames": 62,
+   "fps": 24,
+   "seconds": 2.583,
+   "loop": false,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.3,
+     "happy"
+    ],
+    [
+     2.1,
+     "beam"
+    ]
+   ]
+  },
+  {
+   "name": "idle_shift",
+   "ja": "重心を移して見まわす",
+   "frames": 192,
+   "fps": 24,
+   "seconds": 8.0,
+   "loop": true,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "blinks": [
+    1.0,
+    3.3,
+    7.2
+   ],
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     5.3,
+     "closed_smile"
+    ],
+    [
+     6.8,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "idle_rock",
+   "ja": "かかとで ゆらゆら",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.24,
+   "cues": [
+    [
+     0.0,
+     "closed_smile"
+    ]
+   ]
+  },
+  {
+   "name": "walk_happy",
+   "ja": "るんるん歩き",
+   "frames": 21,
+   "fps": 24,
+   "seconds": 0.875,
+   "loop": true,
+   "seat": null,
+   "expression": "happy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "stride": 0.46,
+   "fade": 0.34
+  },
+  {
+   "name": "walk_sleepy",
+   "ja": "ねむい歩き",
+   "frames": 36,
+   "fps": 24,
+   "seconds": 1.5,
+   "loop": true,
+   "seat": null,
+   "expression": "sleepy",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "stride": 0.34,
+   "fade": 0.26
+  },
+  {
+   "name": "seat_yawn",
+   "ja": "座ってあくび",
+   "frames": 91,
+   "fps": 24,
+   "seconds": 3.792,
+   "loop": false,
+   "seat": "stool",
+   "expression": "yawn",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleepy"
+    ],
+    [
+     0.75,
+     "yawn"
+    ],
+    [
+     2.15,
+     "sleepy"
+    ],
+    [
+     3.3,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "seat_doze",
+   "ja": "居眠り",
+   "frames": 144,
+   "fps": 24,
+   "seconds": 6.0,
+   "loop": false,
+   "seat": "stool",
+   "expression": "sleepy",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "sleepy"
+    ],
+    [
+     2.0,
+     "doze"
+    ],
+    [
+     3.86,
+     "surprised"
+    ],
+    [
+     4.5,
+     "awkward"
+    ],
+    [
+     5.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "seat_look",
+   "ja": "座って見まわす",
+   "frames": 101,
+   "fps": 24,
+   "seconds": 4.208,
+   "loop": false,
+   "seat": "stool",
+   "expression": "smile",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "blinks": [
+    1.65
+   ],
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.6,
+     "thinking"
+    ],
+    [
+     1.8,
+     "smile"
+    ],
+    [
+     2.9,
+     "closed_smile"
+    ],
+    [
+     3.7,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "seat_laugh",
+   "ja": "座って笑う",
+   "frames": 72,
+   "fps": 24,
+   "seconds": 3.0,
+   "loop": false,
+   "seat": "stool",
+   "expression": "laugh",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "happy"
+    ],
+    [
+     0.25,
+     "laugh"
+    ],
+    [
+     1.6,
+     "laugh_cry"
+    ],
+    [
+     2.6,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "name": "seat_shift",
+   "ja": "座り直す",
+   "frames": 67,
+   "fps": 24,
+   "seconds": 2.792,
+   "loop": false,
+   "seat": "stool",
+   "expression": "smile",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.3,
+     "effort"
+    ],
+    [
+     1.75,
+     "relieved"
+    ],
+    [
+     2.4,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "seat_swing",
+   "ja": "足をぶらぶら",
+   "frames": 96,
+   "fps": 24,
+   "seconds": 4.0,
+   "loop": true,
+   "seat": "stool",
+   "expression": "closed_smile",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.33,
+   "cues": [
+    [
+     0.0,
+     "closed_smile"
+    ]
+   ]
+  },
+  {
+   "name": "seat_cheer",
+   "ja": "座って わーい",
+   "frames": 58,
+   "fps": 24,
+   "seconds": 2.417,
+   "loop": false,
+   "seat": "stool",
+   "expression": "happy",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "surprised"
+    ],
+    [
+     0.25,
+     "happy"
+    ],
+    [
+     1.9,
+     "beam"
+    ]
+   ]
+  },
+  {
+   "name": "seat_think",
+   "ja": "座って考える",
+   "frames": 106,
+   "fps": 24,
+   "seconds": 4.417,
+   "loop": false,
+   "seat": "stool",
+   "expression": "thinking",
+   "anchor": "work / meal / floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "chair",
+   "end_pose": "chair",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "thinking"
+    ],
+    [
+     3.45,
+     "closed_smile"
+    ],
+    [
+     4.0,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "treads_up",
+   "ja": "踏み台を上がる",
+   "frames": 103,
+   "fps": 24,
+   "seconds": 4.292,
+   "loop": false,
+   "seat": null,
+   "expression": "determined",
+   "anchor": "kitchen (floor before the step stool)",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.6,
+    1.08,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.3,
+     "determined"
+    ],
+    [
+     0.9,
+     "effort"
+    ],
+    [
+     3.3,
+     "relieved"
+    ],
+    [
+     3.9,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "treads_down",
+   "ja": "踏み台を下りる",
+   "frames": 103,
+   "fps": 24,
+   "seconds": 4.292,
+   "loop": false,
+   "seat": null,
+   "expression": "focus",
+   "anchor": "kitchen (floor before the step stool)",
+   "start": [
+    0.0,
+    0.6,
+    1.08,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "focus"
+    ],
+    [
+     3.3,
+     "relieved"
+    ],
+    [
+     3.9,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "pick_low",
+   "ja": "拾って ながめる",
+   "frames": 110,
+   "fps": 24,
+   "seconds": 4.583,
+   "loop": false,
+   "seat": null,
+   "expression": "sparkle",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "pick": 1.3,
+    "look": [
+     2.0,
+     3.6
+    ]
+   },
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "surprised"
+    ],
+    [
+     0.5,
+     "smile"
+    ],
+    [
+     1.95,
+     "sparkle"
+    ],
+    [
+     3.5,
+     "happy"
+    ],
+    [
+     4.2,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "listen",
+   "ja": "貝がらで波の音を聞く",
+   "frames": 120,
+   "fps": 24,
+   "seconds": 5.0,
+   "loop": false,
+   "seat": null,
+   "expression": "closed_smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "at_ear": [
+     0.9,
+     4.2
+    ]
+   },
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     0.7,
+     "surprised"
+    ],
+    [
+     1.4,
+     "closed_smile"
+    ],
+    [
+     4.2,
+     "happy"
+    ],
+    [
+     4.8,
+     "smile"
+    ]
+   ]
+  },
+  {
+   "name": "blow",
+   "ja": "しゃぼん玉を吹く",
+   "frames": 120,
+   "fps": 24,
+   "seconds": 5.0,
+   "loop": false,
+   "seat": null,
+   "expression": "smile",
+   "anchor": "floor",
+   "start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_pose": "stand",
+   "end_pose": "stand",
+   "times": {
+    "blow": [
+     1.5,
+     3.0
+    ]
+   },
+   "fade": 0.16,
+   "cues": [
+    [
+     0.0,
+     "smile"
+    ],
+    [
+     1.0,
+     "surprised"
+    ],
+    [
+     1.5,
+     "surprised"
+    ],
+    [
+     3.2,
+     "sparkle"
+    ],
+    [
+     4.4,
+     "happy"
+    ]
+   ]
+  }
+ ],
+ "clip_note": "start / end は、anchor（座面のまん中、または立ち位置）から見た Muse の場所と向き [x, y, z, 度]（three.js）。座るもの・登るものは移動もクリップの中に入っているので、Object は anchor に置いたまま再生する。start_pose と end_pose が同じ名前どうしは、ぴったりつながる（stand = idle、chair・floor = chair_idle、sofa = sofa_idle、bed = bed_idle、lie = sleep / bed_sleep の 0 秒）。fade は入るときのつなぎの秒数。cues は [秒, 表情]。stride は 1 周で進む距離、turn_deg は 1 周で回る角度（足が床ですべらない速さ）。",
+ "attach": {
+  "book_or_props": [
+   "grip_L",
+   "grip_R"
+  ],
+  "shell": "shell",
+  "head": "head",
+  "grip_axes": "手のひらのまん中。three.js で +Z が手のひらの外、+Y が親指のほう"
+ },
+ "hidden_bones": [
+  "veil_1",
+  "veil_2",
+  "veil_3",
+  "veil_4",
+  "cave",
+  "bowl"
+ ],
+ "hidden_note": "veil_1〜4（顔にかかる陰）と cave（甲羅の口の暗がり）は tuck のあいだだけ大きさ 1 になる。ふだんは 0.001。eyes は目だけの骨で、tuck で目の丸さを保つ。",
+ "fur_note": "メッシュ fur（材質 FurLayers、頂点の属性 _FUR）は毛の土台の面。muse_fur.js の createFur(THREE, mesh) に渡すと、層を重ねた毛になる。そのまま出すと毛のない緑の体に見える。影は体が落とすので castShadow は切ってよい。",
+ "seat_note": "sit / work / chair_idle は座面の高さ 0.5512、sofa_* / read / sleep は 0.57、bed_* は寝台の基準 0.907（段の床から 0.507、掛け布団の上はその 0.02 上、手前の縁は基準の 1.10 前）。step_up / step_down は高さ 0.2 の段（角は立ち位置の 0.20 前）を 0.40 進む。treads_up / treads_down は台所の 3 段の踏み台。",
+ "scale_note": "tuck は頭・目・首・背甲・腕・脚・腰の骨の位置と倍率も動かす（おわりで元に戻る）。ほかのクリップは root と背甲だけが、息や弾みでわずかに伸び縮みする。"
+}

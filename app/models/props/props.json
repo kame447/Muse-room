@@ -1,0 +1,804 @@
+{
+ "pan": {
+  "ja": "貝がらパン",
+  "how": "bite",
+  "bites": 7,
+  "stages": 8,
+  "nodes": [
+   "pan_0",
+   "pan_1",
+   "pan_2",
+   "pan_3",
+   "pan_4",
+   "pan_5",
+   "pan_6",
+   "pan_7"
+  ],
+  "tris": [
+   3016,
+   3094,
+   3048,
+   2937,
+   2604,
+   2464,
+   1785,
+   1026
+  ],
+  "size": [
+   0.1727,
+   0.1324,
+   0.0681
+  ],
+  "crumb": "pan_crumb",
+  "crumb_tris": 40,
+  "volume": [
+   1.0,
+   0.921,
+   0.776,
+   0.619,
+   0.473,
+   0.319,
+   0.205,
+   0.086
+  ],
+  "lastPop": true,
+  "bytes": 570844,
+  "verts": [
+   1614,
+   1788,
+   1811,
+   1790,
+   1627,
+   1625,
+   1215,
+   751
+  ]
+ },
+ "cookie": {
+  "ja": "ヒトデのクッキー",
+  "how": "bite",
+  "bites": 5,
+  "stages": 6,
+  "nodes": [
+   "cookie_0",
+   "cookie_1",
+   "cookie_2",
+   "cookie_3",
+   "cookie_4",
+   "cookie_5"
+  ],
+  "tris": [
+   3266,
+   2980,
+   2550,
+   2195,
+   1770,
+   1329
+  ],
+  "size": [
+   0.1314,
+   0.1246,
+   0.027
+  ],
+  "crumb": "cookie_crumb",
+  "crumb_tris": 40,
+  "volume": [
+   1.0,
+   0.864,
+   0.701,
+   0.538,
+   0.361,
+   0.215
+  ],
+  "lastPop": true,
+  "bytes": 411972,
+  "verts": [
+   1875,
+   1771,
+   1574,
+   1435,
+   1223,
+   967
+  ]
+ },
+ "onigiri": {
+  "ja": "おにぎり",
+  "how": "bite",
+  "bites": 6,
+  "stages": 7,
+  "nodes": [
+   "onigiri_0",
+   "onigiri_1",
+   "onigiri_2",
+   "onigiri_3",
+   "onigiri_4",
+   "onigiri_5",
+   "onigiri_6"
+  ],
+  "tris": [
+   2690,
+   2632,
+   2468,
+   2316,
+   2122,
+   1272,
+   804
+  ],
+  "size": [
+   0.1601,
+   0.1463,
+   0.0665
+  ],
+  "crumb": "onigiri_crumb",
+  "crumb_tris": 16,
+  "volume": [
+   1.0,
+   0.931,
+   0.792,
+   0.588,
+   0.398,
+   0.242,
+   0.081
+  ],
+  "lastPop": true,
+  "bytes": 535672,
+  "verts": [
+   2295,
+   2255,
+   2119,
+   1975,
+   1796,
+   1081,
+   703
+  ]
+ },
+ "suika": {
+  "ja": "スイカ",
+  "how": "bite",
+  "bites": 7,
+  "stages": 8,
+  "nodes": [
+   "suika_0",
+   "suika_1",
+   "suika_2",
+   "suika_3",
+   "suika_4",
+   "suika_5",
+   "suika_6",
+   "suika_7"
+  ],
+  "tris": [
+   2444,
+   2428,
+   2370,
+   2304,
+   2207,
+   2130,
+   1938,
+   1802
+  ],
+  "size": [
+   0.1949,
+   0.14,
+   0.0414
+  ],
+  "crumb": "suika_crumb",
+  "crumb_tris": 40,
+  "volume": [
+   1.0,
+   0.879,
+   0.771,
+   0.665,
+   0.56,
+   0.451,
+   0.346,
+   0.286
+  ],
+  "leftover": true,
+  "lastPop": false,
+  "bytes": 615668,
+  "verts": [
+   1702,
+   1825,
+   1806,
+   1791,
+   1791,
+   1749,
+   1646,
+   1548
+  ]
+ },
+ "corn": {
+  "ja": "とうもろこし",
+  "how": "bite",
+  "bites": 6,
+  "stages": 7,
+  "nodes": [
+   "corn_0",
+   "corn_1",
+   "corn_2",
+   "corn_3",
+   "corn_4",
+   "corn_5",
+   "corn_6"
+  ],
+  "tris": [
+   3696,
+   3632,
+   3388,
+   3144,
+   2934,
+   2718,
+   2304
+  ],
+  "size": [
+   0.209,
+   0.0656,
+   0.0656
+  ],
+  "crumb": "corn_crumb",
+  "crumb_tris": 28,
+  "volume": [
+   1.0,
+   0.962,
+   0.908,
+   0.843,
+   0.774,
+   0.706,
+   0.664
+  ],
+  "leftover": true,
+  "lastPop": false,
+  "hold": "horizontal",
+  "order": "from +X (Muse left) to -X; slide the corn so that <k>_bite meets the mouth",
+  "bytes": 696512,
+  "verts": [
+   3040,
+   2848,
+   2536,
+   2224,
+   1924,
+   1636,
+   1264
+  ]
+ },
+ "dango": {
+  "ja": "おだんご",
+  "how": "skewer",
+  "bites": 6,
+  "stages": 7,
+  "nodes": [
+   "dango_0",
+   "dango_1",
+   "dango_2",
+   "dango_3",
+   "dango_4",
+   "dango_5",
+   "dango_6"
+  ],
+  "tris": [
+   3870,
+   3774,
+   2634,
+   2537,
+   1398,
+   1299,
+   162
+  ],
+  "size": [
+   0.0625,
+   0.229,
+   0.0624
+  ],
+  "crumb": "dango_crumb",
+  "crumb_tris": 40,
+  "volume": [
+   1.0,
+   0.878,
+   0.673,
+   0.551,
+   0.346,
+   0.224,
+   0.019
+  ],
+  "leftover": true,
+  "lastPop": false,
+  "stick": "upright along Y, right hand at grip_R",
+  "balls": [
+   "pink",
+   "white",
+   "green"
+  ],
+  "bytes": 401856,
+  "verts": [
+   1943,
+   2002,
+   1341,
+   1402,
+   721,
+   782,
+   101
+  ]
+ },
+ "softcream": {
+  "ja": "ソフトクリーム",
+  "how": "lick",
+  "bites": 7,
+  "stages": 8,
+  "nodes": [
+   "softcream_0",
+   "softcream_1",
+   "softcream_2",
+   "softcream_3",
+   "softcream_4",
+   "softcream_5",
+   "softcream_6",
+   "softcream_7"
+  ],
+  "tris": [
+   4080,
+   3930,
+   4043,
+   3999,
+   3688,
+   2180,
+   1384,
+   919
+  ],
+  "size": [
+   0.086,
+   0.1991,
+   0.0864
+  ],
+  "crumb": "softcream_crumb",
+  "crumb_tris": 40,
+  "volume": [
+   1.0,
+   0.973,
+   0.816,
+   0.629,
+   0.414,
+   0.209,
+   0.057,
+   0.014
+  ],
+  "leftover": false,
+  "lastPop": true,
+  "lickStages": [
+   1,
+   2,
+   3
+  ],
+  "biteStages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "steps": [
+   "lick",
+   "lick",
+   "lick",
+   "bite",
+   "bite",
+   "bite",
+   "bite"
+  ],
+  "bytes": 719976,
+  "verts": [
+   2450,
+   2466,
+   2672,
+   2586,
+   2604,
+   1345,
+   879,
+   647
+  ]
+ },
+ "soup": {
+  "ja": "わかめと貝のスープ",
+  "how": "spoon",
+  "nodes": [
+   "soup_bowl",
+   "soup_0",
+   "soup_1",
+   "soup_2",
+   "soup_3",
+   "soup_4",
+   "soup_5",
+   "soup_6"
+  ],
+  "tris": {
+   "soup_bowl": 1760,
+   "soup_0": 2532,
+   "soup_1": 2572,
+   "soup_2": 2434,
+   "soup_3": 1978,
+   "soup_4": 1568,
+   "soup_5": 1302,
+   "soup_6": 892
+  },
+  "size": [
+   0.171,
+   0.0702,
+   0.171
+  ],
+  "empties": [
+   "soup_0_dip",
+   "soup_1_dip",
+   "soup_2_dip",
+   "soup_3_dip",
+   "soup_4_dip",
+   "soup_5_dip",
+   "soup_6_dip",
+   "soup_dip"
+  ],
+  "bites": 7,
+  "stages": 7,
+  "bowl": "soup_bowl",
+  "levels": [
+   0.057,
+   0.05,
+   0.0425,
+   0.035,
+   0.0275,
+   0.0205,
+   0.0126
+  ],
+  "note": "soup_0..soup_6 = content, 7th spoonful empties soup_6; soup_<k>_dip = dip point at that level",
+  "bytes": 471452
+ },
+ "pancake": {
+  "ja": "パンケーキ",
+  "how": "fork",
+  "nodes": [
+   "pancake_plate",
+   "pancake_0",
+   "pancake_1",
+   "pancake_2",
+   "pancake_3",
+   "pancake_4",
+   "pancake_5",
+   "pancake_6",
+   "pancake_7",
+   "pancake_piece"
+  ],
+  "tris": {
+   "pancake_plate": 3456,
+   "pancake_0": 3484,
+   "pancake_1": 4258,
+   "pancake_2": 3906,
+   "pancake_3": 3580,
+   "pancake_4": 3264,
+   "pancake_5": 2938,
+   "pancake_6": 2720,
+   "pancake_7": 1380,
+   "pancake_piece": 580
+  },
+  "size": [
+   0.2,
+   0.0498,
+   0.2
+  ],
+  "empties": [
+   "pancake_0_cut",
+   "pancake_1_cut",
+   "pancake_2_cut",
+   "pancake_3_cut",
+   "pancake_4_cut",
+   "pancake_5_cut",
+   "pancake_6_cut",
+   "pancake_7_cut"
+  ],
+  "bites": 7,
+  "stages": 8,
+  "volume": [
+   1.0,
+   0.857,
+   0.714,
+   0.571,
+   0.429,
+   0.286,
+   0.143,
+   0.0
+  ],
+  "leftover": true,
+  "wedgeDeg": 51.4,
+  "note": "pancake_<k>_cut = where the fork goes for bite k+1; pancake_7 = crumbs and syrup; pancake_piece origin = fork tip, tines along +Z",
+  "bytes": 824052
+ },
+ "cocoa": {
+  "ja": "ココア",
+  "how": "drink",
+  "nodes": [
+   "cocoa_mug",
+   "cocoa_drink",
+   "cocoa_marshmallow"
+  ],
+  "tris": {
+   "cocoa_mug": 3298,
+   "cocoa_drink": 540,
+   "cocoa_marshmallow": 592
+  },
+  "size": [
+   0.1192,
+   0.085,
+   0.0954
+  ],
+  "empties": [
+   "cocoa_grip_L",
+   "cocoa_grip_R",
+   "cocoa_lip"
+  ],
+  "fullY": 0.07,
+  "bottomY": 0.0085,
+  "innerRadius": [
+   [
+    0.0085,
+    0.022
+   ],
+   [
+    0.011,
+    0.034
+   ],
+   [
+    0.02,
+    0.0385
+   ],
+   [
+    0.05,
+    0.0392
+   ],
+   [
+    0.079,
+    0.0396
+   ]
+  ],
+  "note": "lower cocoa_drink and cocoa_marshmallow together from fullY to bottomY and scale the drink in X/Z by innerRadius(y)/0.0394; handle at +X, grip_L sits on its outside",
+  "bytes": 124764
+ },
+ "plate": {
+  "ja": "お皿",
+  "how": "dish",
+  "nodes": [
+   "plate_body"
+  ],
+  "tris": {
+   "plate_body": 1440
+  },
+  "size": [
+   0.1704,
+   0.013,
+   0.1704
+  ],
+  "empties": [
+   "plate_top"
+  ],
+  "topY": 0.0054,
+  "bytes": 49692
+ },
+ "spoon": {
+  "ja": "スプーン",
+  "how": "tool",
+  "nodes": [
+   "spoon_body",
+   "spoon_fill"
+  ],
+  "tris": {
+   "spoon_body": 776,
+   "spoon_fill": 320
+  },
+  "size": [
+   0.0309,
+   0.0129,
+   0.1315
+  ],
+  "empties": [
+   "spoon_tip",
+   "spoon_bowl"
+  ],
+  "note": "origin = grip, tip along +Z, bowl opens +Y; spoon_fill = soup, hide it when empty; spoon_bowl = middle of the soup",
+  "bytes": 33792
+ },
+ "fork": {
+  "ja": "フォーク",
+  "how": "tool",
+  "nodes": [
+   "fork_body"
+  ],
+  "tris": {
+   "fork_body": 676
+  },
+  "size": [
+   0.0236,
+   0.0118,
+   0.1304
+  ],
+  "empties": [
+   "fork_tip"
+  ],
+  "note": "origin = grip, tines along +Z, curving up; put pancake_piece at fork_tip",
+  "bytes": 20044
+ },
+ "book": {
+  "ja": "海の絵本",
+  "how": "read",
+  "nodes": [
+   "book_spine",
+   "book_cover_L",
+   "book_block_L",
+   "book_cover_R",
+   "book_block_R",
+   "book_ribbon",
+   "book_page"
+  ],
+  "tris": {
+   "book_spine": 687,
+   "book_cover_L": 805,
+   "book_block_L": 568,
+   "book_cover_R": 238,
+   "book_block_R": 568,
+   "book_ribbon": 72,
+   "book_page": 576
+  },
+  "size": [
+   0.17,
+   0.21,
+   0.035
+  ],
+  "empties": [
+   "book_grip_L",
+   "book_grip_R"
+  ],
+  "closedPose": {
+   "note": "book_cover_L.rotation.y=+PI/2, book_cover_R.rotation.y=-PI/2, morph \"closed\"=1 on both blocks (use 1-cos of the angle in between), hide book_page",
+   "rotL": 1.5708,
+   "rotR": -1.5708,
+   "thickness": 0.035
+  },
+  "openPose": "rotation.y = 0 on both covers is flat open, about +0.2 / -0.2 looks natural in the hands",
+  "pageTurn": "book_page: base = lying on the right half as Muse sees it (-X), morphs turn_1..turn_8 in order (blend two neighbours), turn_8 = lying on the left half (+X). The node loads as a group of two meshes: material book_page_front is the side seen before turning, book_page_back the side seen after; set morphTargetInfluences on both",
+  "morphs": [
+   "turn_1",
+   "turn_2",
+   "turn_3",
+   "turn_4",
+   "turn_5",
+   "turn_6",
+   "turn_7",
+   "turn_8"
+  ],
+  "atlas": {
+   "size": [
+    1024,
+    512
+   ],
+   "columns": 4,
+   "rows": 2,
+   "cell": [
+    0.25,
+    0.5
+   ],
+   "order": "row by row from the top left",
+   "pages": [
+    "くじら",
+    "うみがめ",
+    "くらげ",
+    "ヨット",
+    "さんごと魚",
+    "月夜の海",
+    "かに",
+    "文字のページ"
+   ],
+   "note": "all UVs sit in cell 0. For page n: map.offset.set((n%4)*0.25, Math.floor(n/4)*0.5). The four materials book_print_L, book_print_R, book_page_front, book_page_back share one texture: give each material its own map.clone() before moving the offset"
+  },
+  "printedMaterials": [
+   "book_print_L",
+   "book_print_R",
+   "book_page_front",
+   "book_page_back"
+  ],
+  "bytes": 390436
+ },
+ "conch": {
+  "ja": "巻き貝",
+  "how": "listen",
+  "nodes": [
+   "conch_shell"
+  ],
+  "tris": {
+   "conch_shell": 4424
+  },
+  "size": [
+   0.054,
+   0.13,
+   0.0725
+  ],
+  "empties": [
+   "conch_ear"
+  ],
+  "note": "origin = palm on the outside of the big whorl, opening faces +X (towards the head when held in the right hand), spire up; for the left hand turn it 180 degrees about Y",
+  "bytes": 108996
+ },
+ "watering_can": {
+  "ja": "ジョウロ",
+  "how": "pour",
+  "nodes": [
+   "watering_can_body"
+  ],
+  "tris": {
+   "watering_can_body": 3076
+  },
+  "size": [
+   0.0767,
+   0.0959,
+   0.1404
+  ],
+  "empties": [
+   "watering_can_spout",
+   "watering_can_base"
+  ],
+  "note": "origin = middle of the wooden grip on top, spout towards +Z; tip it forward about X (rotation.x positive) to pour; watering_can_base = centre of the bottom, for standing it on the floor",
+  "bytes": 94696
+ },
+ "bubble_wand": {
+  "ja": "しゃぼん玉のわっか",
+  "how": "blow",
+  "nodes": [
+   "bubble_wand_body"
+  ],
+  "tris": {
+   "bubble_wand_body": 1224
+  },
+  "size": [
+   0.0394,
+   0.1115,
+   0.0091
+  ],
+  "empties": [
+   "bubble_wand_ring"
+  ],
+  "ringRadius": 0.0135,
+  "note": "origin = grip, ring up +Y, ring plane faces Z",
+  "bytes": 30800
+ },
+ "bubble_pot": {
+  "ja": "しゃぼん液のびん",
+  "how": "pot",
+  "nodes": [
+   "bubble_pot_body"
+  ],
+  "tris": {
+   "bubble_pot_body": 2600
+  },
+  "size": [
+   0.0604,
+   0.0446,
+   0.06
+  ],
+  "empties": [
+   "bubble_pot_dip"
+  ],
+  "note": "origin = bottom centre; dip the ring at bubble_pot_dip (mouth radius 0.0215, ring outer radius 0.0195, so the ring fits in edge first or flat)",
+  "bytes": 76052
+ },
+ "ball": {
+  "ja": "ビーチボール",
+  "how": "toss",
+  "nodes": [
+   "ball_body"
+  ],
+  "tris": {
+   "ball_body": 2652
+  },
+  "size": [
+   0.1407,
+   0.1403,
+   0.14
+  ],
+  "radius": 0.07,
+  "note": "origin = centre",
+  "bytes": 85680
+ }
+}

@@ -1,0 +1,2 @@
+// Museの吹き出し「さんごのガラス」の寸法。長さは画面のpx、絵はその3倍。work/panels/tools/voice_kinds.mjs が書いた。
+export default {"glass":{"q":30,"pad":30,"head":30,"margin":26,"tile":18,"drop":27,"ornaments":{"coral":{"corner":"bl","dx":4,"dy":20,"r":66,"behind":true},"sprig":{"corner":"bl","dx":9,"dy":-3,"r":36,"behind":false},"weed":{"corner":"tr","dx":-20,"dy":-20,"r":62,"behind":true},"drops":{"corner":"br","dx":-18,"dy":10,"r":20,"behind":false}},"tail":{"w":54,"h":83},"side":[42,24]}};
