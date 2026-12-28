@@ -3,7 +3,7 @@
 import { createData, names, order, long, hm } from './data.js';
 import { createViews, esc } from './views.js';
 import { createSay } from './say.js';
-import { weather } from './weather.js';
+import { weather, CREDIT } from './weather.js';
 const here = new URL('./', import.meta.url).href, ACTS = [['talk', '話す'], ['call', '呼ぶ'], ['meal', 'ごはん'], ['bubbles', '泡'], ['startle', 'おどかす']];
 const FOODS = [['', 'おまかせ'], ['pan', 'パン'], ['onigiri', 'おにぎり'], ['suika', 'すいか'], ['cookie', 'クッキー'], ['corn', 'とうもろこし'], ['dango', 'だんご'], ['softcream', 'ソフトクリーム'], ['soup', 'スープ'], ['pancake', 'ホットケーキ'], ['cocoa', 'ココア']];
 const TITLE = { ...names, letters: 'とどいた手紙' }, KIND = { github: 'github', news: 'news', updates: 'updates', todo: 'todo', done: 'letters', memo: 'letters' };
@@ -15,7 +15,7 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   const heard = {}, tell = (w, ...x) => (heard[w] ?? []).forEach((f) => f(...x)), pic = (n) => `${base}thing_${n}.webp`;
   const thing = (n, cls = '') => `<i class="thing ${n} ${cls}"><img src="${pic(n)}" alt="" width="108" height="96">${n === 'routine' ? '<u class="h"></u><u class="m"></u>' : ''}</i>`;
   const el = document.createElement('div'); el.className = 'mp'; el.dataset.state = 'watch'; el.style.setProperty('--base', `url("${base}")`);
-  el.innerHTML = `<header class="sky"><p class="clock"><b></b><span></span></p><button type="button" class="weather" data-do="weather" aria-expanded="false"></button></header>
+  el.innerHTML = `<header class="sky"><p class="clock"><b></b><span></span></p><div class="air"><button type="button" class="weather" data-do="weather" aria-expanded="false"></button>${CREDIT}</div></header>
 <section class="tide" aria-label="えらぶ"><p class="doing"><span></span><button type="button" class="post" data-do="post"></button></p>${WAVE}<ul></ul><div class="acts"></div></section>
 <button type="button" class="drift" data-do="answer" hidden></button>
 <section class="home" aria-label="パソコンの画面" hidden></section>
@@ -54,7 +54,7 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   }
   function clock() {
     const d = at(), h = d.getHours() + d.getMinutes() / 60; $('.clock b').textContent = hm(h); $('.clock span').textContent = long(d); el.style.setProperty('--hour', `${h * 30}deg`); el.style.setProperty('--minute', `${d.getMinutes() * 6}deg`);
-    const w = data.room?.weather, b = $('.weather'); b.hidden = !w; if (!w) b.setAttribute('aria-expanded', 'false'); if (w) b.innerHTML = `<b>${w.now}°</b><span>${esc(w.place)} ${esc(w.text)}</span>${b.ariaExpanded === 'true' ? `<small>今日 ${w.high}° / ${w.low}°</small>${(w.next ?? []).map((x) => `<small>${esc(x.day)} ${esc(x.text)} ${x.high}° / ${x.low}°</small>`).join('')}` : ''}`;
+    const w = data.room?.weather, b = $('.weather'); b.hidden = !w; $('.air .by').hidden = !w || data.given; if (!w) b.setAttribute('aria-expanded', 'false'); if (w) b.innerHTML = `<b>${w.now}°</b><span>${esc(w.place)} ${esc(w.text)}</span>${b.ariaExpanded === 'true' ? `<small>今日 ${w.high}° / ${w.low}°</small>${(w.next ?? []).map((x) => `<small>${esc(x.day)} ${esc(x.text)} ${x.high}° / ${x.low}°</small>`).join('')}` : ''}`;
     const t = homeEl.querySelector('.hours'); if (t) t.textContent = hm(h);
   }
 
@@ -88,7 +88,7 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   // ---------------------------------------------------------------- パソコンの画面
   function home({ from } = {}) {
     if (!data.room) return; const [W, H] = size(), w = data.room.weather, d = at(); el.dataset.from = 'laptop'; el.style.setProperty('--fx', `${from?.x ?? W / 2}px`); el.style.setProperty('--fy', `${from?.y ?? H / 2}px`);
-    homeEl.innerHTML = `<header><b class="hours">${hm(d.getHours() + d.getMinutes() / 60)}</b><span>${long(d)}${w ? `　${esc(w.place)} ${esc(w.text)} ${w.now}°` : ''}</span>${data.sample ? '<em class="sample">見本</em>' : ''}</header><ul>${order.map((n) => `<li><button type="button" data-do="open" data-open="${n}">${thing(n)}<b>${names[n]}</b><span class="${red(n) ? 'hot' : ''}">${esc(data.fact[n]())}</span></button></li>`).join('')}</ul><div class="ends"><img src="${base}muse_wave.webp" width="116" height="150" style="width:116px;height:150px" alt=""><button type="button" class="post" data-do="post">手紙${data.waiting.letters ? `<b>${data.waiting.letters}</b>` : ''}</button><button type="button" data-do="shut">部屋へもどる</button></div>`;
+    homeEl.innerHTML = `<header><b class="hours">${hm(d.getHours() + d.getMinutes() / 60)}</b><span>${long(d)}${w ? `　${esc(w.place)} ${esc(w.text)} ${w.now}°` : ''}</span>${data.sample ? '<em class="sample">見本</em>' : ''}${w && !data.given ? CREDIT : ''}</header><ul>${order.map((n) => `<li><button type="button" data-do="open" data-open="${n}">${thing(n)}<b>${names[n]}</b><span class="${red(n) ? 'hot' : ''}">${esc(data.fact[n]())}</span></button></li>`).join('')}</ul><div class="ends"><img src="${base}muse_wave.webp" width="116" height="150" style="width:116px;height:150px" alt=""><button type="button" class="post" data-do="post">手紙${data.waiting.letters ? `<b>${data.waiting.letters}</b>` : ''}</button><button type="button" data-do="shut">部屋へもどる</button></div>`;
     clock(); homeEl.hidden = false; void homeEl.offsetWidth; homeEl.classList.add('lit'); set('laptop');
   }
 

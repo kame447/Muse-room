@@ -220,7 +220,7 @@ export async function start(params) {
   if (ui?.letters && !movie) { post = createPost({ life, ui, scene, room, fx }); devices.push(['letter', post.nodes]); roomApi.post = post; }
 
   // ---------------------------------------------------------------- how sharp: more pixels when the picture is close and quiet, fewer when the phone gets slow
-  let stillDirty = true, slow = 0, calm = 0, covered = false, owed = 0;
+  let stillDirty = true, slow = 0, calm = 0, covered = false, under = false, across = false, owed = 0;      // across: the sheet reaches from edge to edge. On a wide screen the room shows beside it, down to the ground, so all of it is drawn
   // Muse's fur: up to 28 thin layers and a soft edge; a device that draws slowly gets fewer layers, then no edge, taking turns with a coarser picture
   /** Muse and the creatures have a ball around them, wide enough for every pose: outside the picture (and outside a lamp's reach) they are not drawn. */
   const HER = 0.85, chest = new T.Vector3(), back = new T.Matrix4();
@@ -286,7 +286,7 @@ export async function start(params) {
   // ---- The canvas is empty from the moment its size changes, or something small is drawn on it, until the whole picture is drawn. A browser shows whatever is there after each turn.
   // So nobody but frame() touches it: sizes and rehearsals are only asked for, and are done right before the whole picture, in the same go.
   const asked = { w: 0, h: 0 }, onCanvas = { w: 0, h: 0, ratio: 0 }, corner = [];
-  function resize() { const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight; if (!w || !h || (w === asked.w && h === asked.h)) return; Object.assign(asked, { w, h }); view.resize(w, h); redraw = true; }
+  function resize() { const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight; if (!w || !h || (w === asked.w && h === asked.h)) return; Object.assign(asked, { w, h }); view.resize(w, h); under = false; redraw = true; }
   function fitCanvas() {
     const { w, h } = asked, r = ratio.value; if (!w || (w === onCanvas.w && h === onCanvas.h && r === onCanvas.ratio)) return;
     watch.did('細かさの切りかえ', () => { renderer.setDrawingBufferSize(w, h, r); });      // both at once: every change of the size makes the canvas anew
@@ -306,6 +306,7 @@ export async function start(params) {
     her.time += dt; if (her.wait > 0) her.wait -= dt; const was = her.k; if (her.wait <= 0 || her.away) her.k = T.MathUtils.clamp(her.k + (her.away ? dt / 0.3 : -dt / 0.6), 0, 1);
     if (was !== her.k) { her.own.value = her.k * her.k * (3 - 2 * her.k); hero.visible = her.k < 1; if ((was > 0.5) !== (her.k > 0.5)) for (const o of herShadows) o.castShadow = her.k <= 0.5; }
     covered = her.away && her.time > 0.7 && view.mode !== 'laptop' && view.under > 0.3 && view.settled;      // the sheet lies still over the lower part of the room
+    if (covered && !under) across = (ui?.el?.querySelector('.surface')?.offsetWidth ?? 0) >= (stage.clientWidth || innerWidth) - 2; under = covered;
   }
   /** Only the part of the room above the sheet: the same picture, cut out of the whole one. What lies outside is not even looked at. */
   function strip() {
@@ -335,7 +336,7 @@ export async function start(params) {
     shade.update({ agents: life.friends?._world?.agents, letters: post?.flat?.(), her: 1 - her.own.value });
     plate?.draw();
     lights.live.shadow.needsUpdate = tick++ % 2 === 0 || dt === 0 || movie;
-    ballWithHer(); if (covered) strip(); else renderer.render(scene, camera); redraw = false;
+    ballWithHer(); if (covered && across) strip(); else renderer.render(scene, camera); redraw = false;
     watch.did('続きの保存', () => stay.tick(dt));
   }
   // ---------------------------------------------------------------- getting ready behind the cover, and what follows

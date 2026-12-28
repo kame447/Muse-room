@@ -1,8 +1,10 @@
 // 窓の外の天気。どこの天気かは、index.html の隣の muse-place.json に書く（プログラムには書かない）。
 //   { "name": "東京", "latitude": 35.68, "longitude": 139.77, "timezone": "Asia/Tokyo" }   timezone は "" なら、緯度と経度から決まる
 //   まだ空の時、ファイルがない時、こわれている時は、どこにも問い合わせずに null を返す。天気は出ない（うその天気も出さない）。
-//   使っているのは Open-Meteo（登録いらず、送るのは緯度と経度と timezone だけ。name は送らない）
+//   使っているのは Open-Meteo（登録いらず、送るのは緯度と経度と timezone だけ。name は送らない）。無料で使えるのは、商用でない時だけ
+//   天気を出す所のそばに CREDIT を出すのは、Open-Meteo の決まり（https://open-meteo.com/en/licence）。消さない
 const FILE = 'muse-place.json';
+export const CREDIT = '<a class="by" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data by Open-Meteo.com</a>';
 const WORD = (c) => (c === 0 ? '快晴' : c <= 2 ? '晴れ' : c === 3 ? 'くもり' : c <= 48 ? 'きり' : c <= 57 ? '霧雨' : c <= 67 || (c >= 80 && c <= 82) ? '雨' : c <= 77 || c === 85 || c === 86 ? '雪' : '雷雨');
 const blank = (v) => v === undefined || v === null || v === '';
 const number = (v, most) => typeof v === 'number' && Math.abs(v) <= most;

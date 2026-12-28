@@ -47,7 +47,7 @@ export async function loadProps(T, files, { all = false } = {}) {
     me.last = stages.length - 1;
     me.stage = k => { me.at = k; stages.forEach((n, i) => { n.visible = i === k; }); };
     if (stages.length) me.stage(0);
-    if (id === 'pancake') { me.piece = find(root, 'pancake_piece'); me.piece.removeFromParent(); }
+    if (id === 'pancake') { me.piece = new T.Group(); me.piece.name = 'pancake_piece_at'; me.piece.add(find(root, 'pancake_piece')); }      // in a holder: the size that packing gave the mesh stays its own
     if (id === 'cocoa') {
       const drink = carrier(find(root, 'cocoa_drink')), sweets = carrier(find(root, 'cocoa_marshmallow'));
       const r = info.innerRadius, wide = y => { for (let i = 1; i < r.length; i++) if (y <= r[i][0]) return T.MathUtils.lerp(r[i - 1][1], r[i][1], (y - r[i - 1][0]) / (r[i][0] - r[i - 1][0])); return r[r.length - 1][1]; };
