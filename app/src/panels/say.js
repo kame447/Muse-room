@@ -48,9 +48,11 @@ export function createSay(root, { kind = 'glass', at, area, base = here, load } 
     ctx.drawImage(end, 0, 0, k.tail.w * S, k.tail.h * S, c + tail * t, under ? 0 : c + rise * t, k.tail.w, k.tail.h);
     if (now.crown) { now.crown[0].style.top = `${now.crown[under ? 2 : 1]}px`; now.crown[0].style.scale = under ? '1 -1' : ''; }
   }
+  /** Which half she is in. In the middle, where she mostly is, the bubble stays on its side: a tremble must not throw it to and fro. */
+  const half = (off) => (now.half = now.half === undefined || Math.abs(off) > 36 ? off < 0 : now.half);
   function place(dt = 0) {
     if (!now) return; const p = at(), a = area(), { w, h, run, k } = now, { q, tile: t, drop: L } = k; el.classList.toggle('lost', !p); if (!p) return;
-    const [mx, my, unit = 0] = p, above = my - h - L - 5 - a.top - k.head, below = a.height - a.bottom - 12 - (my + .95 * unit + L + h), under = (now.under ? above < 16 : above < 0) && below > above, x = Math.max(14, Math.min(a.width - 14, mx)), lo = k.side[0], hi = Math.max(lo, a.width - k.side[1] - w), wish = Math.max(lo, Math.min(hi, x - w * (x < a.width / 2 ? .36 : .64)));
+    const [mx, my, unit = 0] = p, above = my - h - L - 5 - a.top - k.head, below = a.height - a.bottom - 12 - (my + .95 * unit + L + h), under = (now.under ? above < 16 : above < 0) && below > above, x = Math.max(14, Math.min(a.width - 14, mx)), lo = k.side[0], hi = Math.max(lo, a.width - k.side[1] - w), wish = Math.max(lo, Math.min(hi, x - w * (half(x - a.width / 2) ? .36 : .64)));
     let best = null; for (let i = 0; i <= run - 3; i++) for (const side of [-1, 1]) { const tip = q + i * t + 27 + side * 17, left = Math.max(lo, Math.min(hi, x - tip)), cost = Math.abs(left + tip - x) * 4 + Math.abs(left - wish) + (i === now.tail && side === now.side ? -14 : 0); if (!best || cost < best.cost) best = { cost, i, side, left, tip }; }
     const goal = [best.left, under ? Math.max(a.top + L, my + .95 * unit + L) : Math.max(a.top + k.head, Math.min(a.height - a.bottom - h - L, my - h - L - 5))]; const s = spot && dt ? 1 - Math.exp(-16 * dt) : 1; spot = spot ? goal.map((g, i) => spot[i] + (g - spot[i]) * s) : goal;
     if (best.i !== now.tail || best.side !== now.side || under !== now.under) { if (under !== now.under) spot = goal; Object.assign(now, { tail: best.i, side: best.side, under }); draw(); }
