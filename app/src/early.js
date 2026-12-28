@@ -1,6 +1,6 @@
 // いちばん先に動く小さな所。形と絵のファイルが届くまでの間に、描く部品（WebGL）へ、使うと分かっているプログラムを先に渡しておく。
 // three.js があとで同じ文のプログラムを作ろうとした時は、できあがっている物を渡す。文が 1 字でも違えば、ふつうどおりに作る。
-//   models/programs.bin … プログラムの文（tools の shaders.mjs が、動いている部屋から書き出す）。無ければ何もしない
+//   models/programs.bin … プログラムの文（もとデータ/軽くする道具/ の bake_shaders.mjs が、動いている部屋から書き出す）。無ければ何もしない
 const NAME = globalThis.MUSE_FILES?.['programs.glb'] ? 'programs.glb' : 'programs.bin', OFF = 'muse.early', params = new URLSearchParams(location.search);
 const NAMED = /^#define SHADER_NAME .*\n/m;      // the name of whichever material asked first: it changes nothing
 async function open() {

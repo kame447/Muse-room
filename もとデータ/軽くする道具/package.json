@@ -1,19 +1,14 @@
 {
-  "name": "opt",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
+  "name": "muse-room-tools",
+  "private": true,
   "license": "Apache-2.0",
   "dependencies": {
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
     "meshoptimizer": "^1.3.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "playwright": "^1.63.0",
+    "three": "0.170.0"
   }
 }

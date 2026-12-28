@@ -1,0 +1,7 @@
+// node bake_gull.mjs : カモメの形を計算して app/models/gull.bin に書く。friends.js の gullMade を変えた時に動かす。ブラウザーは要らない。
+import * as T from 'three'; import fs, { existsSync } from 'node:fs'; import zlib from 'node:zlib'; import { fileURLToPath } from 'node:url';
+const APP = ['../../app/', '../../'].map(d => new URL(d, import.meta.url)).find(d => existsSync(new URL('src/friends.js', d))), { gullMade, GULL_PARTS, keepGull } = await import(new URL('src/friends.js', APP).href);
+const { geometry: g, bones } = gullMade(T), count=g.attributes.position.count, parts=[], pad=b=>Buffer.concat([b,Buffer.alloc((4-b.length%4)%4)]);
+const head=JSON.stringify({ count, index:g.index.count, groups:g.groups, bones }), h=Buffer.from(head), n=Buffer.alloc(4); n.writeUInt32LE(h.length); parts.push(n,pad(h));
+for(const [name,k,A,scale] of GULL_PARTS){ const a=g.attributes[name].array, o=new A(count*k); for(let i=0;i<o.length;i++){ o[i]=scale?Math.round(a[i]*scale):a[i]; } if(name==='skinWeight') for(let i=0;i<count;i++){ let s=0,b=0; for(let j=0;j<4;j++){ s+=o[4*i+j]; if(o[4*i+j]>o[4*i+b]) b=j; } o[4*i+b]+=255-s; } parts.push(pad(Buffer.from(o.buffer))); }
+parts.push(pad(Buffer.from(Uint16Array.from(g.index.array).buffer))); const all=Buffer.concat(parts), z=zlib.gzipSync(all,{level:9}); keepGull(all.buffer.slice(all.byteOffset,all.byteOffset+all.length)); fs.writeFileSync(fileURLToPath(new URL('models/gull.bin', APP)),z); console.log('gull.bin',count,'点',z.length,'バイト');
