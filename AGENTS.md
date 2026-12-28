@@ -43,7 +43,7 @@
    node 設計/道具/days.mjs --do read     # 1つの行動だけを40回。半分は途中で止める
    node 設計/道具/ways.mjs               # 家具の間を歩けるか。モデルと配置表が合っているか
    ```
-2. **開くかを調べる。** `python3 -m http.server 8010 --directory app` で配り、`node check/check.mjs http://127.0.0.1:8010/ app`。Playwright と Chromium が要る（入れ方は README の「うまくいかない時」）。最後に `ぜんぶ大丈夫です` と出る。
+2. **開くかを調べる。** `python3 -m http.server 8010 --bind 127.0.0.1 --directory app` で配り、`node check/check.mjs http://127.0.0.1:8010/ app`。Playwright と Chromium が要る（入れ方は README の「うまくいかない時」）。最後に `ぜんぶ大丈夫です` と出る。
 3. **絵を自分の目で見る。** 1 と 2 は、浮き、めり込み、動きのつながり、色を調べない。撮り方と見る順番は [詰める所](設計/詰める所.md) の「絵の見方」。
 4. **スマホの大きさ（390×844）で、部屋の中で見る。** 拡大した絵だけで決めない。
 

@@ -1,4 +1,6 @@
 // 入れたあとの部屋が、ちゃんと開くかを調べる。
+//   すること: 書いたアドレスを、画面を出さない Chromium で開く。家具、Muse、生き物、6つの画面が出るかを見て、いまいるフォルダーに絵（muse-room-check.png）を1枚残す。
+//   しないこと: 部屋のファイルを書きかえない。何かを取り込んだり、動かしたままにしたりしない。外とのやりとりは、開いた部屋がいつもする物（three.js、場所を決めてある時の天気、つないである時の本物のデータ）だけ。
 //   node check/check.mjs http://127.0.0.1:8010/ <部屋のフォルダー>
 // Playwright は <部屋のフォルダー>/tools/node_modules/playwright-core を使う（src/record.mjs と同じ）。ほかの所にある時は PLAYWRIGHT に index.mjs の場所、CHROMIUM_PATH に Chromium の場所を書く。
 import { existsSync } from 'node:fs';
@@ -11,7 +13,14 @@ const place = [process.env.PLAYWRIGHT, resolve(app, 'tools/node_modules/playwrig
 if (!place) { console.error('playwright-core が見つかりません。PLAYWRIGHT=<index.mjs の場所> を付けて、もう一度動かしてください。'); process.exit(2); }
 const { chromium } = await import(pathToFileURL(resolve(place)).href);
 const cached = homedir() + '/.cache/ms-playwright/chromium-1148/chrome-linux/chrome';
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (existsSync(cached) ? cached : undefined), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
+// Chromium は、開いたページをサンドボックスの中で動かす。root では Chromium がそれを使えないので、その時だけ外す。ほかの時に外すのは、CHROMIUM_SANDBOX=0 と書いた時だけ
+const root = process.getuid?.() === 0, chromiumSandbox = !root && process.env.CHROMIUM_SANDBOX !== '0';
+if (!chromiumSandbox) console.log(`知らせ: ${root ? 'root で動いているので' : 'CHROMIUM_SANDBOX=0 なので'}、Chromium をサンドボックスなしで開きます`);
+// args は、GPUのない機械でも3Dを描けるように、CPUで描かせる
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (existsSync(cached) ? cached : undefined), chromiumSandbox, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] }).catch(e => {
+  if (!chromiumSandbox || !/sandbox/i.test(e.message.split('Call log')[0])) throw e;
+  console.error('この機械では、Chromium のサンドボックスを使えません。開くのが自分で配っている部屋だけなら、CHROMIUM_SANDBOX=0 を前に付けると、サンドボックスなしで調べられます。'); process.exit(2);
+});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad++; console.log((ok ? 'OK   ' : 'だめ ') + text); };
 const SLOWER = /models\/(room_ways|programs|gull)\.bin/;        // 先に計算しておいた物。なくても動く
