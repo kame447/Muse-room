@@ -25,4 +25,6 @@
 @keyframes sway { from { transform: translate3d(-9%, 0, 0); opacity: .55; } to { transform: translate3d(9%, 0, 0); opacity: 1; } }
 #loading.gone u, #loading.gone b { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { #loading .sea u { display: none; } #loading .sea b, #loading .sea s, #loading .tide { animation: none; } }
+/* GPUのない機械（early.js）では、動く物を止めて、部屋を作る方に力を回す */
+#loading.bare .sea u { display: none; } #loading.bare .sea b, #loading.bare .sea s, #loading.bare .tide { animation: none; }
 #loading.failed p { white-space: normal; width: min(20em, 86vw); text-align: center; }

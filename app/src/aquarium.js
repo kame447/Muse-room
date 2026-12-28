@@ -107,9 +107,15 @@ function memoryWatch(KEY, mark) {
   return me;
 }
 
+// No graphics part in the machine (an agent's browser, a server): the picture is reckoned by the processor and takes seconds. The browser names whoever draws; phones and ordinary computers never have one of these names.
+const noGPU = gl => { const e = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? ''); };
+
 export async function start(params) {
   const still = params.get('still') === '1', movie = params.has('movie'), quietUI = params.get('ui') === '0' || movie;
-  const stage = document.querySelector('#stage'), headstart = globalThis.MUSE_GL, renderer = new T.WebGLRenderer({ ...(headstart && { canvas: headstart.canvas, context: headstart.gl }), antialias: params.get('aa') !== '0', preserveDrawingBuffer: movie || still, powerPreference: 'high-performance' });
+  const stage = document.querySelector('#stage'), headstart = globalThis.MUSE_GL, brush = o => new T.WebGLRenderer({ ...o, preserveDrawingBuffer: movie || still, powerPreference: 'high-performance' });
+  let renderer = brush({ ...(headstart && { canvas: headstart.canvas, context: headstart.gl }), antialias: params.get('aa') !== '0' });
+  const bare = !still && !movie && (params.has('gpu') ? params.get('gpu') === '0' : globalThis.MUSE_SOFT ?? noGPU(renderer.getContext()));      // then: one picture at the start, and later only now and then, so that the page and its sheets stay quick
+  if (bare && renderer.getContext().getContextAttributes().antialias) { renderer.dispose(); renderer.forceContextLoss(); renderer = brush({ antialias: false }); }      // smooth edges are dear here
   whiteByDefault(renderer.getContext());
   renderer.debug.checkShaderErrors = params.has('check');      // asking each program for its errors would wait for each in turn
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = params.get('soft') === '1' ? T.PCFSoftShadowMap : T.PCFShadowMap; renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1;
@@ -148,7 +154,7 @@ export async function start(params) {
   mark('fx'); const peep = createPeep(T, room); peep.add(room, 'room');
   const shade = createShade(T, { scene, camera, floor: p => life.kit.nav.floor(p) }); shade.add(room);
   // All of the room is drawn once now, in a corner of a few pixels: its points and pictures go to the drawing part while Muse and the creatures are still being fetched.
-  if (!still && !movie) { await new Promise(r => setTimeout(r, 0)); try {
+  if (!still && !movie && !bare) { await new Promise(r => setTimeout(r, 0)); try {
     fx.update(0, 0); const loose = [], away = []; room.traverse(o => { if (!o.visible) { o.visible = true; away.push(o); } if (o.frustumCulled) { o.frustumCulled = false; loose.push(o); } }); renderer.setSize(6, 6, false); lights.still.shadow.needsUpdate = lights.live.shadow.needsUpdate = true; renderer.render(scene, camera); for (const o of loose) o.frustumCulled = true; for (const o of away) o.visible = false;
   } catch (e) { console.warn('部屋の準備', e); } mark('room drawn'); }
   Object.assign(models, Object.fromEntries((await soon.her).map((x, i) => [['rig', 'muse'][i], x]))); mark('muse here');
@@ -165,7 +171,7 @@ export async function start(params) {
 
   // The still room is drawn once and kept (plate.js, 30 to 60 MB). Not on a device that turned out not to keep it, until the room's programs change; and not for a day where the memory seems to have run out.
   const plateMark = globalThis.MUSE_FILES?.['programs.glb'] ?? '1', memory = memoryWatch('muse.plate', plateMark), noPlate = !still && !movie && memory.no;
-  const plate = params.get('plate') === '0' || noPlate ? null : createPlate(T, { renderer, scene, camera, room, lights, peep }); if (plate && params.has('trust')) plate.tested = 2;      // trust: for tools that leave the drawing out
+  const plate = params.get('plate') === '0' || noPlate ? null : createPlate(T, { renderer, scene, camera, room, lights, peep }); if (plate && (bare || params.has('trust'))) plate.tested = 2;      // trust: for tools that leave the drawing out
 
   // ---------------------------------------------------------------- things in the room that open something
   const nodes = re => { const out = []; room.traverse(o => { if (re.test(o.name) && !re.test(o.parent?.name ?? '')) out.push(o); }); return out; };
@@ -203,9 +209,9 @@ export async function start(params) {
     frame: f => view.frame(f),
     act(name) { ({ call: life.call, meal: () => life.meal(), bubbles: () => { fx.bubbles?.(); life.react.look(() => hero.position.clone().add(V(0.5, 1.8, 0.5)), 3); }, startle: life.startle, camera: () => view.toggle() })[name]?.(); },
     mood(what) { if (what === 'heard') life.react.look(life.kit.eyeOfViewer, 3); },
-    away(on) { if (her.away === !!on) return; her.away = !!on; her.time = 0; her.wait = on ? 0 : 0.18; covered = false; stay.covered = her.away; redraw = true; },
+    away(on) { if (her.away === !!on) return; her.away = !!on; her.time = 0; her.wait = on ? 0 : 0.18; covered = false; stay.covered = her.away; redraw ||= !bare; },
     leaveLaptop() { laptopOpen = 0; view.laptop(null); if (fx.screen && !life.desk) { life.desk = fx; if (life.action === 'work') fx.screen('code'); else fx.screen('idle'); } },
-    locate(name) { if (name === 'muse' || !name) return view.locate(life.body.headPoint(0, 1.0, 0)); const n = device[name]?.[0]; return n ? screenPoint(n) : null; },
+    locate(name) { if (name === 'muse' || !name) return view.locate(headSeen ?? life.body.headPoint(0, 1.0, 0)); const n = device[name]?.[0]; return n ? screenPoint(n) : null; },
     hear: text => link.hear(text), link: null, life, view,
   };
   const link = createLink({ life, say: (t, s) => life.speak(t, s), notice: k => ui?.notice?.(k) }); roomApi.link = link; life.link = link;
@@ -244,9 +250,9 @@ export async function start(params) {
   const ratio = {
     value: 0, rung: 0, sharp: 1, capped: false, every: 1, tried: [], calls: 0, get pace() { return slow; }, get power() { return RUNGS[ratio.rung][0]; },
     set(r) { r = Math.round(r * 20) / 20; if (Math.abs(r - ratio.value) < 0.04) return; ratio.value = r; redraw = true; },      // fitCanvas does it
-    base: () => Math.min(devicePixelRatio, 2) * ratio.power,
+    slim: 1, base: () => (bare ? Math.min(devicePixelRatio, 1) * ratio.slim : Math.min(devicePixelRatio, 2) * ratio.power),
     /** The extra sharpness of a still close picture, only where there is time for it. */
-    now() { ratio.set(ratio.rung || !ratio.sharp ? ratio.base() : Math.max(ratio.base(), Math.min(2.5, Math.max(devicePixelRatio, 2)))); },
+    now() { ratio.set(bare || ratio.rung || !ratio.sharp ? ratio.base() : Math.max(ratio.base(), Math.min(2.5, Math.max(devicePixelRatio, 2)))); },
     go(rung, slowly) { ratio.rung = T.MathUtils.clamp(rung, 0, RUNGS.length - 1); coat.level = RUNGS[ratio.rung][1]; coat.dress(slowly); ratio.set(ratio.base()); if (fx.settings?.wear) fx.settings.wear.strength = ratio.rung === RUNGS.length - 1 ? 0 : ratio.wear ??= fx.settings.wear.strength; },
     keep() { try { localStorage.setItem(KEPT, JSON.stringify({ v: 2, mark: plateMark, shape: shape(), rung: ratio.rung, every: ratio.every, capped: ratio.capped })); } catch { /* not kept, then found again */ } },
     recall() { try { const k = JSON.parse(localStorage.getItem(KEPT)); if (k?.v === 2 && k.shape === shape() && k.mark === plateMark) { Object.assign(ratio, { every: k.every, capped: k.capped, known: true }); return k.rung; } } catch { /* the first visit */ } return 0; },
@@ -254,7 +260,7 @@ export async function start(params) {
     /** Held at an even 30, though every picture is finished in time for 60? Then 60 is tried. */
     raise(gap) { ratio.calm = gap < 0.0195 ? ratio.calm + gap : Math.max(0, ratio.calm - 1); if (ratio.calm > 6 && ratio.tries && watch.age > 5) { ratio.calm = 0; ratio.tries--; ratio.every = 1; ratio.capped = false; slow = 0.0167; ratio.bad = 0; } },
     update(dt) {
-      if (still || movie || !loaded.first) return;
+      if (still || movie || bare || !loaded.first) return;
       if (coat.now !== COAT[coat.level][0] && tick % 3 === 0) coat.dress(true);
       if (view.held) { calm = 0; return; }              // nothing changes under the fingers
       slow = T.MathUtils.lerp(slow, Math.min(dt, 0.12), 0.04); calm = view.moving < 0.03 ? calm + dt : 0;
@@ -295,11 +301,11 @@ export async function start(params) {
   /** A small drawing in the corner, with the next whole picture. Resolves when it has been done. */
   const inCorner = (job, calm = false) => new Promise(done => { corner.push(() => { try { job(); } finally { done(); } }); if (!calm) redraw = true; if (!looping) frame(0); });      // calm: with the next picture that comes anyway
   let redraw = false, looping = false;
-  if (still || movie) ratio.set(+(params.get('dpr') ?? 1)); else ratio.go(params.has('hair') ? 0 : ratio.recall()); if (params.has('hair')) coat.level = Math.min(3, +params.get('hair')); resize(); addEventListener('resize', resize); view.jump(); if (stay.was) { life.update(0.01); if (stay.was.view) view.recall(stay.was.view); }      // she is at her place first
+  if (still || movie) ratio.set(+(params.get('dpr') ?? 1)); else ratio.go(bare ? RUNGS.length - 1 : params.has('hair') ? 0 : ratio.recall()); if (params.has('hair')) coat.level = Math.min(3, +params.get('hair')); resize(); addEventListener('resize', resize); view.jump(); if (stay.was) { life.update(0.01); if (stay.was.view) view.recall(stay.was.view); }      // she is at her place first
 
   life.camera = { get position() { return camera.position; }, get target() { return view.now.at; } };
   const heroMeshes = [], moves = o => o.traverse(m => { if (m.isMesh && m.castShadow) heroMeshes.push(m); }); moves(hero);
-  let tick = 0, hourShown = -9, skyWord = null;
+  let tick = 0, hourShown = -9, skyWord = null, headSeen = null;
   const dark = new T.WebGLRenderTarget(4, 4), blind = new T.OrthographicCamera(-0.01, 0.01, 0.01, -0.01, 0.1, 0.2); blind.position.set(0, 90, 0); blind.lookAt(0, 200, 0); blind.updateMatrixWorld(true); blind.layers.enable(1);      // looks at nothing: only the shadows are drawn
   const herShadows = her.meshes.filter(o => o.castShadow);
   function withdraw(dt) {
@@ -317,11 +323,11 @@ export async function start(params) {
   }
   function frame(dt) {
     const all = dt + owed; owed = 0; if (!covered) ratio.update(dt);                                  // before drawing: a canvas that changes its size is empty until the next picture
-    life.update(dt); post?.update(all); view.update(all); fx.update(all, view.time); withdraw(all);
+    life.update(dt); for (let left = all, step = bare ? 0.1 : all; ; left -= step) { const d = Math.min(left, step); post?.update(d); view.update(d); if (left <= step) break; } fx.update(all, view.time); withdraw(all);
     const d = now(), h = d.getHours() + d.getMinutes() / 60;
     if (Math.abs(h - hourShown) > 0.03) { hourShown = h; lights.day(h); if (!still && !movie) stage.style.backgroundColor = document.body.style.backgroundColor = '#' + scene.background.getHexString(); const word = skyWord ?? ui?.sky?.text ?? null; life.weather = word; fx.sky?.(word ?? '晴れ', h); if (hands[0]) hands[0].rotation.x = -(h / 12) * Math.PI * 2; if (hands[1]) hands[1].rotation.x = -(h % 1) * Math.PI * 2; }
     if (laptopOpen === 1 && view.laptopness > 0.9 && view.moving < 0.5) { laptopOpen = 2; openedAt = performance.now(); const c = view.locate(view.now.at); ui?.home?.({ from: c }); if (!ui?.home) setTimeout(roomApi.leaveLaptop, 1500); }
-    if (lights.fit(view.now.at, view.now.size, view.held)) stillDirty = true;
+    if (!(bare && loaded.first) && lights.fit(view.now.at, view.now.size, view.held)) stillDirty = true;
     const p = view.mode === 'follow' && view.who !== 'Muse' ? view.now.at : hero.position; lights.with(p);
     fitCanvas(); const small = corner.shift(); if (small) small(); plate?.aim();
     if (stillDirty) watch.did('影の描き直し', () => { // the furniture's shadows: drawn alone, once
@@ -336,7 +342,7 @@ export async function start(params) {
     shade.update({ agents: life.friends?._world?.agents, letters: post?.flat?.(), her: 1 - her.own.value });
     plate?.draw();
     lights.live.shadow.needsUpdate = tick++ % 2 === 0 || dt === 0 || movie;
-    ballWithHer(); if (covered && across) strip(); else renderer.render(scene, camera); redraw = false;
+    ballWithHer(); if (covered && across) strip(); else renderer.render(scene, camera); redraw = false; if (bare) headSeen = life.body.headPoint(0, 1.0, 0).clone();
     watch.did('続きの保存', () => stay.tick(dt));
   }
   // ---------------------------------------------------------------- getting ready behind the cover, and what follows
@@ -370,8 +376,9 @@ export async function start(params) {
   async function pay() { while (owing.length) await inCorner(() => watch.did('描く準備', () => { const end = performance.now() + 3.5; do rehearse(owing.splice(0, 3)); while (owing.length && performance.now() < end); }), true); }
   const until = (ms, p) => Promise.race([p, new Promise(r => setTimeout(r, ms, 'late'))]), pause = () => new Promise(r => setTimeout(r, 0));
   /** Later on, a small piece of work at a time: right after a picture, while nobody moves the view and Muse stands still, or after two seconds at the latest. */
-  const quietly = async () => { if (still || movie) return; const end = performance.now() + 2000, at = hero.position.clone(); for (let n = 0; n < 3 || performance.now() < end; n++) { await new Promise(r => (document.hidden ? setTimeout(r, 200) : requestAnimationFrame(() => setTimeout(r, 0)))); const moved = at.distanceToSquared(hero.position) > 1e-7; at.copy(hero.position); if (n > 1 && !moved && view.moving < 0.02 && !view.held && !covered) return; } };
+  const quietly = async () => { if (still || movie) return; if (bare) return void await new Promise(r => setTimeout(r, 200)); const end = performance.now() + 2000, at = hero.position.clone(); for (let n = 0; n < 3 || performance.now() < end; n++) { await new Promise(r => (document.hidden ? setTimeout(r, 200) : requestAnimationFrame(() => setTimeout(r, 0)))); const moved = at.distanceToSquared(hero.position) > 1e-7; at.copy(hero.position); if (n > 1 && !moved && view.moving < 0.02 && !view.held && !covered) return; } };
   async function warm(list) {
+    if (bare) return;
     const maps = new Set(), seen = new Set(), had = renderer.info.programs.length; for (const o of list) for (const m of [o.material].flat()) if (!seen.has(m)) { seen.add(m); for (const v of Object.values(m)) if (v?.isTexture && v.image) maps.add(v); }
     for (const t of maps) { await quietly(); watch.did('絵を画面へ送る', () => renderer.initTexture(t)); }
     await quietly(); watch.did('描く準備', () => ask(list)); if (renderer.info.programs.length > had) await until(4000, renderer.compileAsync(onlyThese(list), camera, scene).catch(() => {}));
@@ -422,13 +429,15 @@ export async function start(params) {
 
   bounds(hero, new T.Vector3(0, 0.45, 0), HER);
   mark('view'); lights.day(12);
-  Object.assign(window, { MUSE: { life, view, fx, ui, link, stay, scene, camera, renderer, frame, ballWithHer, lights, ratio, coat, shade, plate, T, layout, peep, room: roomApi, device, rig: models.rig, loaded, watch, early: headstart, setSky: w => { skyWord = w; hourShown = -9; }, setClock: iso => { shift = Date.parse(iso) - Date.now(); hourShown = -9; } } });
-  ask(parts(scene)); const kept = plate?.prepare(); progress(); mark('asked');                                   // the room's programs are being made while the others arrive
+  Object.assign(window, { MUSE: { life, view, fx, ui, link, stay, scene, camera, renderer, bare, frame, ballWithHer, lights, ratio, coat, shade, plate, T, layout, peep, room: roomApi, device, rig: models.rig, loaded, watch, early: headstart, setSky: w => { skyWord = w; hourShown = -9; }, setClock: iso => { shift = Date.parse(iso) - Date.now(); hourShown = -9; } } });
+  const seenNow = () => { const l = []; scene.traverseVisible(o => { if ((o.isMesh || o.isPoints || o.isSprite) && !plate?.has(o)) l.push(o); }); return l; };
+  if (!bare) ask(parts(scene)); const kept = plate?.prepare(); progress(); mark('asked');                                   // the room's programs are being made while the others arrive
   let waiting = Promise.all([motions(), dressed(), cast().catch(e => console.warn('生き物', e))].map(p => p.catch(e => console.warn(e))));
   if (await until(still || movie ? 60000 : 9000, waiting) === 'late') late = true;      // a very slow line: the room opens without those who are still on their way
-  life.friends && post && [...post.prepare()].forEach(spare); const everything = parts(scene); ask(everything); progress(); await until(12000, Promise.all([kept, renderer.compileAsync(onlyThese(everything), camera, scene).catch(() => {})])); mark('shaders'); progress();
+  life.friends && post && [...post.prepare()].forEach(spare); const everything = bare ? seenNow() : parts(scene); ask(everything); progress(); await until(bare ? 120000 : 12000, Promise.all([kept, renderer.compileAsync(onlyThese(everything), camera, scene).catch(() => {})])); mark('shaders'); progress();
   stage.append(canvas);      // under the cover
-  if (!still && !movie) {
+  if (bare) { frame(0); await settled(60000); mark('first picture'); }      // nothing is rehearsed: that would be several more pictures
+  else if (!still && !movie) {
     frame(0); await pause();      // what stands in the picture; then all that is hidden or outside of it, and one of each kind that throws a shadow
     const eye = new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)), drawnNow = new Set(), kinds = new Map();
     scene.traverseVisible(o => { if ((o.isMesh || o.isPoints || o.isSprite) && (o.frustumCulled === false || o.isSprite || eye.intersectsObject(o))) drawnNow.add(o); });
@@ -441,14 +450,23 @@ export async function start(params) {
   if ((still || movie) && !params.has('quick')) { fx.update(0, 0); await later(); }
   let drawn = performance.now(), seen = drawn;
   if (!movie && !still) stay.watch({ life, view, canvas, hour: () => { const d = now(); return d.getHours() + d.getMinutes() / 60; }, draw: () => frame(0), wake: () => { drawn = performance.now(); slow = ratio.every === 2 ? 0.033 : 0.017; } });
-  frame(0); if (!movie && !still && !params.has('trust')) await until(700, stay.first?.()); mark('frame'); loaded.first = Math.round(performance.now()); window.__ready = true;
+  if (!bare) frame(0); if (!movie && !still && !params.has('trust')) await until(700, stay.first?.()); mark('frame'); loaded.first = Math.round(performance.now()); window.__ready = true;
   if (movie || still) { window.advance = dt => { frame(dt); return { time: life.time, action: life.action, position: hero.position.toArray() }; }; return; }
   if (plate?.on) memory.begin(canvas, () => plate.renew());
   watch.begin(); drawn = seen = performance.now();
   stay.busy = p => watch.during('続きの絵を写す', p).catch(() => {});
   stay.renew = () => { whiteByDefault(renderer.getContext()); if (plate?.on && memory.taken) { memory.pause(); plate.switch(false); } plate?.renew(); fx.renew?.(); lights.sheen(); stillDirty = true; hourShown = -9; if (hair) coat.dress(); frame(0); };       // everything that had been drawn once and kept in the drawing part
+  /** Without a graphics part: life goes on ten times a second, but a new picture is drawn only when something has to be seen (the view, the size), or after a while, and none behind an open sheet. Between two pictures the machine always gets time for the page. */
+  let busy = false, took = 2000, heavy = 0, shown = performance.now();
+  const wanted = () => redraw || view.held || view.goal.at.distanceTo(view.now.at) > view.now.size * 0.04 || Math.abs(Math.log(view.goal.size / view.now.size)) > 0.03 || Math.abs(view.goal.yaw - view.now.yaw) + Math.abs(view.goal.pitch - view.now.pitch) > 0.04;
+  const rarely = t => {
+    if (t - drawn < 95) return; const dt = Math.min(0.1, (t - drawn) / 1000); drawn = t; view.update(0); if (busy || t - shown < (her.away && !redraw ? Infinity : wanted() ? Math.min(10000, took * 1.5) : Math.max(12000, took * 10))) { life.update(dt); owed += dt; return; }
+    busy = true; const a = performance.now(); frame(dt); settled(60000).then(() => { shown = performance.now(); took = Math.round(shown - a); ratio.tried.push([ratio.rung, took]); if (ratio.tried.length > 40) ratio.tried.shift(); busy = false;
+      if (took < 6000) heavy = 0; else if (++heavy > 1 && ratio.slim > 0.6) { heavy = 0; ratio.slim -= 0.25; ratio.set(ratio.base()); }      // a very slow machine: fewer pixels
+    });
+  };
   const loop = t => {
-    if (document.hidden || stay.lost || MUSE.paused) { drawn = t; watch.skip(); return; }
+    if (document.hidden || stay.lost || MUSE.paused) { drawn = t; watch.skip(); return; } if (bare) return rarely(t);
     watch.beat(t); if (ratio.every === 2) { ratio.raise((t - seen) / 1000); seen = t; if (t - drawn < 25 && !redraw) return; }  const dt = Math.min(0.1, (t - drawn) / 1000); drawn = t;
     const rest = covered ? owed + dt < 0.048 : laptopOpen === 2 && (t - openedAt > 1600 || (tick % 4 && dt < 0.09));      // under a sheet 20 pictures a second are plenty; behind the laptop's open screen nothing of the room is seen at all
     const a = performance.now(); if (!rest || redraw) { frame(dt); watch.drew(performance.now() - a); } else { life.update(dt); if (covered) owed += dt; else tick++; }

@@ -11,7 +11,9 @@ function begin() {
   if (params.get('early') === '0' || params.has('still') || params.has('movie') || params.has('check') || params.has('aa')) return null;
   const mark = globalThis.MUSE_FILES?.[NAME] ?? '1'; try { if (localStorage.getItem(OFF) === mark) return null; } catch { /* then without this knowledge */ }
   const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', { alpha: true, depth: true, stencil: false, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false });
-  if (!gl) return null; gl.getExtension('KHR_parallel_shader_compile');
+  if (!gl) return null; const who = gl.getExtension('WEBGL_debug_renderer_info'); globalThis.MUSE_SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(who ? who.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+  if (globalThis.MUSE_SOFT && params.get('gpu') !== '1') { gl.getExtension('WEBGL_lose_context')?.loseContext(); document.querySelector('#loading')?.classList.add('bare'); return null; }      // the processor draws (aquarium.js: bare): what is made here could not be used
+  gl.getExtension('KHR_parallel_shader_compile');
   const ready = [], todo = [], same = (l, v, f, name) => l.findIndex(r => r.v.length === v.length && r.f.length === f.length && r.name === name && r.f === f && r.v === v), text = new WeakMap(), parts = new WeakMap(), names = new WeakMap(); const me = { canvas, gl, asked: 0, hits: 0, misses: 0, at: 0, over: false };
   const plain = {}; for (const k of ['shaderSource', 'compileShader', 'attachShader', 'bindAttribLocation', 'linkProgram', 'createShader', 'createProgram', 'deleteShader', 'deleteProgram']) plain[k] = gl[k].bind(gl);
   const make = (v, f, name, p = plain.createProgram()) => { for (const [kind, t] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = plain.createShader(kind); plain.shaderSource(s, t); plain.compileShader(s); plain.attachShader(p, s); plain.deleteShader(s); } if (name) plain.bindAttribLocation(p, 0, name); plain.linkProgram(p); return p; };
