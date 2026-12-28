@@ -54,7 +54,7 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   }
   function clock() {
     const d = at(), h = d.getHours() + d.getMinutes() / 60; $('.clock b').textContent = hm(h); $('.clock span').textContent = long(d); el.style.setProperty('--hour', `${h * 30}deg`); el.style.setProperty('--minute', `${d.getMinutes() * 6}deg`);
-    const w = data.room?.weather, b = $('.weather'); b.hidden = !w; if (w) b.innerHTML = `<b>${w.now}°</b><span>${esc(w.place)} ${esc(w.text)}</span>${b.ariaExpanded === 'true' ? `<small>今日 ${w.high}° / ${w.low}°</small>${(w.next ?? []).map((x) => `<small>${esc(x.day)} ${esc(x.text)} ${x.high}° / ${x.low}°</small>`).join('')}${w.sample ? '<small>見本の天気です</small>' : ''}` : ''}`;
+    const w = data.room?.weather, b = $('.weather'); b.hidden = !w; if (!w) b.setAttribute('aria-expanded', 'false'); if (w) b.innerHTML = `<b>${w.now}°</b><span>${esc(w.place)} ${esc(w.text)}</span>${b.ariaExpanded === 'true' ? `<small>今日 ${w.high}° / ${w.low}°</small>${(w.next ?? []).map((x) => `<small>${esc(x.day)} ${esc(x.text)} ${x.high}° / ${x.low}°</small>`).join('')}` : ''}`;
     const t = homeEl.querySelector('.hours'); if (t) t.textContent = hm(h);
   }
 
@@ -131,14 +131,14 @@ export function createPanels({ root = document.body, store = null, room = {}, sa
   vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit); addEventListener('resize', fit); if (globalThis.ResizeObserver) new ResizeObserver(() => frame()).observe(tide);
   document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); else { data.load(); sky(); } }); addEventListener('pagehide', settle);
   const letters = () => tell('letters', data.letters());
-  data.on((w) => { if (w === 'failed') return toast('うまく残せませんでした。もう一度ためしてください。'); if (state === 'choose') fill(); if (w === 'change') render(); if (state === 'laptop' && !name) home(); api.sky = data.room?.weather?.sample ? null : data.room?.weather ?? null; tell('change'); letters(); });
-  const sky = async () => { const w = await fetchWeather().catch(() => null); if (w && data.room) { data.room.weather = w; api.sky = w; clock(); tell('change'); } };
+  data.on((w) => { if (w === 'failed') return toast('うまく残せませんでした。もう一度ためしてください。'); if (state === 'choose') fill(); if (w === 'change') render(); if (state === 'laptop' && !name) home(); api.sky = data.room?.weather ?? null; tell('change'); letters(); });
+  const sky = async () => { if (data.given) return; const w = await fetchWeather().catch(() => null); if (!w) return; data.outside = w; if (data.room && !data.given) { data.room.weather = w; api.sky = w; clock(); tell('change'); } };
   data.load().then(sky); setInterval(() => { clock(); if (at().getMinutes() % 20 === 0) sky(); }, 30000);
 
   const feet = () => room.view?.locate?.(room.life?.body?.root?.position), voice = createSay(el, { base, at: () => { const p = room.locate?.('muse'); if (!p || state === 'laptop' || el.dataset.from) return null; const f = feet(); return [p.x, p.y, p.unit ?? (f ? Math.max(0, (f.y - p.y) / .95) : 0)]; }, area: () => { const [width, height] = size(); return { width, height, top: state === 'choose' ? 52 : 14, bottom: state === 'choose' ? tide.offsetHeight : state === 'open' ? Math.max(0, size()[1] - 104) : 10 }; }, ...sayOptions });
   const api = {
     tap() { if (!talk.hidden) { talk.hidden = true; return arm(); } if (state === 'open') return close(); set(state === 'choose' ? 'watch' : 'choose'); },
-    touching() { if (state === 'choose') arm(); }, open, close, home, notice, quiet, weather() { if (state === 'watch') set('choose'); if ($('.weather').ariaExpanded !== 'true') acts.weather(); }, letters: () => (data.room ? data.letters() : []),
+    touching() { if (state === 'choose') arm(); }, open, close, home, notice, quiet, weather() { if (state === 'watch') set('choose'); if (data.room?.weather && $('.weather').ariaExpanded !== 'true') acts.weather(); }, letters: () => (data.room ? data.letters() : []),
     say: (t, s) => voice.say(t, s), hush: () => voice.hush(), log(t) { log = String(t ?? ''); const s = tide.querySelector('.doing span'); if (s) s.textContent = log; }, talk: speak,
     get state() { return state; }, get waiting() { return data.room ? data.waiting : null; }, sky: null, on: (w, f) => { (heard[w] ??= new Set()).add(f); return () => heard[w].delete(f); }, data, views, voice, el, set,
   };

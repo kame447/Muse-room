@@ -23,12 +23,12 @@ export function createData(store = null, { now = () => new Date(), box = globalT
   const heard = new Set(), tell = (what = 'change') => heard.forEach((f) => f(what));
   let saved = { drafts: {}, seen: {} }; try { saved = { ...saved, ...JSON.parse(box?.getItem(KEY) ?? '{}') }; } catch { /* 読めなければ初めから */ }
   const keep = () => { try { box?.setItem(KEY, JSON.stringify(saved)); } catch { /* 残せない場所でも動く */ } };
-  const base = sample(), me = { room: null, sample: true, ready: false, trouble: '' };
-  const pretend = () => { me.sample = true; me.room = { ...base, ...(saved.mine ?? {}), candidates: base.candidates.map((c) => ({ ...c, ...(saved.states?.[c.id] ? { state: saved.states[c.id] } : {}) })) }; };
+  const base = sample(), me = { room: null, sample: true, ready: false, trouble: '', given: false, outside: null }; // given: 天気が getroom の返事に入っていた。outside: weather.js が調べた天気。given の時は使わない
+  const pretend = () => { me.sample = true; me.given = false; me.room = { ...base, weather: me.outside, ...(saved.mine ?? {}), candidates: base.candidates.map((c) => ({ ...c, ...(saved.states?.[c.id] ? { state: saved.states[c.id] } : {}) })) }; };
   const mine = () => { if (me.sample) { saved.mine = { todos: me.room.todos, memos: me.room.memos }; keep(); } };
   me.on = (f) => { heard.add(f); return () => heard.delete(f); };
   me.load = async () => {
-    try { const r = await store?.load?.(); if (r) { const memos = r.memos ?? list(await store.act('listmemos', {}).catch(() => null), 'memos'); me.room = { ...r, memos: memos ?? [], weather: r.weather ?? me.room?.weather ?? null, jobs: null }; me.sample = false; me.trouble = ''; } else pretend(); }
+    try { const r = await store?.load?.(); if (r) { const memos = r.memos ?? list(await store.act('listmemos', {}).catch(() => null), 'memos'); me.room = { ...r, memos: memos ?? [], weather: r.weather ?? me.outside, jobs: null }; me.given = !!r.weather; me.sample = false; me.trouble = ''; } else pretend(); }
     catch { if (!me.room) pretend(); me.trouble = 'いまはMuseの記録を読めません。前に見たものを出しています。'; }
     me.ready = true; tell(); return me;
   };

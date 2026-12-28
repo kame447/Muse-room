@@ -1,4 +1,5 @@
 // 見本。本物のMuseとつながっていない時だけ出す。形は getroom の返事と同じで、中身はすべて作り話。
+//   天気だけは見本がない。場所を muse-place.json に書くと本物が出て、書くまでは出ない（weather.js）。
 const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
 const pad = (n) => String(n).padStart(2, '0'), W = '日月火水木金土';
 export const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -35,7 +36,6 @@ const older = {
 const old = ['予定表の色をMuseと合わせる', '写真の重複を見つける道具', '論文のPDFに見出しを付ける', '通知を夜だけまとめて受け取る', '音声の読み上げを自然にする', '調べものの出典を自動で控える', '画面の文字を選んで翻訳する', 'ファイル名の付け方をそろえる', '終わったTODOを週ごとに振り返る', '図の番号のずれを見つける'];
 
 export const sample = () => ({
-  weather: { sample: true, place: '浜松', text: 'くもり', now: 8, high: 11, low: 3, next: [{ day: '明日', text: '晴れ', high: 12, low: 2 }, { day: 'あさって', text: '晴れ', high: 13, low: 4 }] },
   newspaper: { ...today, dateLabel: label(day(0)) },
   newspaperIssues: [[0, today], [-1, before], [-2, older]].map(([n, p]) => ({ id: n + 9, dateKey: key(day(n)), dateLabel: label(day(n)), newspaper: { ...p, dateLabel: label(day(n)) } })),
   todos: [

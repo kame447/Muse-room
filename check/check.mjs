@@ -14,7 +14,7 @@ const cached = homedir() + '/.cache/ms-playwright/chromium-1148/chrome-linux/chr
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || (existsSync(cached) ? cached : undefined), args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'] });
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad++; console.log((ok ? 'OK   ' : 'だめ ') + text); };
-const OPTIONAL = /muse-status\.json|vendor\/three\/three\.module\.js|api\.open-meteo\.com|favicon/;
+const OPTIONAL = /muse-status\.json|muse-place\.json|vendor\/three\/three\.module\.js|api\.open-meteo\.com|favicon/;
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true }), errors = [], missing = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -55,6 +55,11 @@ try {
     }
     await page.evaluate(() => { window.MUSE.view.whole(); for (let i = 0; i < 60; i++) window.MUSE.view.update(0.1); window.MUSE.frame(0.02); window.MUSE.frame(0.02); });
     await page.screenshot({ path: 'muse-room-check.png', timeout: 120000 }); console.log('絵:', resolve('muse-room-check.png'));
+    const spot = await page.evaluate(async () => { const p = await (await import(new URL('src/panels/weather.js', location.href).href)).place(), s = window.MUSE.ui.sky; return { ...p, sky: s ? `${s.place}（${s.text} ${s.now}°）` : '', given: !!s && s.place !== p.name }; });
+    if (spot.given) console.log(`天気: ${spot.sky} getroom の返事の天気です。muse-place.json は使っていません`);
+    else if (spot.ok) console.log(spot.sky ? `天気の場所: ${spot.sky}` : `天気の場所: ${spot.name}（書き方は合っていますが、天気がまだ届きません。api.open-meteo.com につながるかを見てください）`);
+    else if (spot.empty) console.log(`天気の場所: まだ決めていません（${spot.why}。決めるまで天気は出ません）`);
+    else say(false, `天気の場所: ${spot.why}`);
     console.log('本物のデータ:', r.link ? 'つながっています' : 'まだです（見本が出ます。2段目でつなぎます）');
   }
   say(!errors.length, 'プログラムの間違いがない' + (errors.length ? ':\n     ' + [...new Set(errors)].slice(0, 8).join('\n     ') : ''));
