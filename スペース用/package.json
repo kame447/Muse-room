@@ -1,0 +1,1 @@
+{ "name": "muse-room-one-file", "private": true, "type": "module", "license": "Apache-2.0", "devDependencies": { "esbuild": "^0.28.0", "three": "0.170.0" } }

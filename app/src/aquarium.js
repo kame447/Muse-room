@@ -13,11 +13,11 @@ import { createStay } from './stay.js';
 import { createPlate } from './plate.js';
 import { createLink } from './link.js';
 import { createWatch } from './watch.js';
+import { weather, place } from './panels/weather.js';
 import { whiteByDefault, painted, likeMuse, likeCreatures } from './kinds.js';
 
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
-const base = globalThis.MUSE_FILES ?? {};                      // the page can hand over other addresses for the models
-const file = name => base[name] ?? 'models/' + name;
+const at = globalThis.MUSE_ROOM?.files;                        // where the files lie when the room is opened inside another page (space.js); otherwise beside the page
 
 // The room is shown once, finished: room, Muse with her fur and all her motions, the creatures. The room's own files come first, and while the others are still on their way
 // it is built and drawn once behind the cover. Food, book and the like follow later, a little at a time.
@@ -214,10 +214,11 @@ export async function start(params) {
     locate(name) { if (name === 'muse' || !name) return view.locate(headSeen ?? life.body.headPoint(0, 1.0, 0)); const n = device[name]?.[0]; return n ? screenPoint(n) : null; },
     hear: text => link.hear(text), link: null, life, view,
   };
-  const link = createLink({ life, say: (t, s) => life.speak(t, s), notice: k => ui?.notice?.(k) }); roomApi.link = link; life.link = link;
+  const seek = (url, o) => fetch(/^https:/.test(url) ? url : (at ?? '') + url, o);      // muse-place.json lies with the other files
+  const link = createLink({ ...(at && { statusFile: at + 'muse-status.json' }), life, say: (t, s) => life.speak(t, s), notice: k => ui?.notice?.(k) }); roomApi.link = link; life.link = link;
   if (!quietUI) {
     const panels = await import('./panels/panels.js').catch(e => (console.warn(e), import('./plain_ui.js')));
-    ui = panels.createPanels({ root: document.body, store: link.store, room: roomApi });
+    ui = panels.createPanels({ root: document.querySelector('#muse-room') ?? document.body, store: link.store, room: roomApi, ...(at && { base: at + 'src/panels/', say: { styles: false }, fetchWeather: () => weather(seek) }) });
     ui.on?.('change', () => { showWaiting(); hourShown = -9; });
     for (const t of early.splice(0)) ui.say?.(t);
   }
@@ -429,7 +430,7 @@ export async function start(params) {
 
   bounds(hero, new T.Vector3(0, 0.45, 0), HER);
   mark('view'); lights.day(12);
-  Object.assign(window, { MUSE: { life, view, fx, ui, link, stay, scene, camera, renderer, bare, frame, ballWithHer, lights, ratio, coat, shade, plate, T, layout, peep, room: roomApi, device, rig: models.rig, loaded, watch, early: headstart, setSky: w => { skyWord = w; hourShown = -9; }, setClock: iso => { shift = Date.parse(iso) - Date.now(); hourShown = -9; } } });
+  Object.assign(window, { MUSE: { place: () => place(seek), life, view, fx, ui, link, stay, scene, camera, renderer, bare, frame, ballWithHer, lights, ratio, coat, shade, plate, T, layout, peep, room: roomApi, device, rig: models.rig, loaded, watch, early: headstart, setSky: w => { skyWord = w; hourShown = -9; }, setClock: iso => { shift = Date.parse(iso) - Date.now(); hourShown = -9; } } });
   const seenNow = () => { const l = []; scene.traverseVisible(o => { if ((o.isMesh || o.isPoints || o.isSprite) && !plate?.has(o)) l.push(o); }); return l; };
   if (!bare) ask(parts(scene)); const kept = plate?.prepare(); progress(); mark('asked');                                   // the room's programs are being made while the others arrive
   let waiting = Promise.all([motions(), dressed(), cast().catch(e => console.warn('生き物', e))].map(p => p.catch(e => console.warn(e))));

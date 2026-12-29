@@ -12,7 +12,7 @@ async function widen(buffer) {
   return out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength);
 }
 
-export function createFiles({ base = 'models/' } = {}) {
+export function createFiles({ base = (globalThis.MUSE_ROOM?.files ?? '') + 'models/' } = {}) {      // MUSE_ROOM.files: ほかのページの中で開く時の、ファイルの置き場（space.js）
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const count = { bytes: 0, kept: 0, files: 0 }, sizes = {};
   // index.html may have begun to fetch before this module arrived (window.MUSE_GET); otherwise a plain fetch

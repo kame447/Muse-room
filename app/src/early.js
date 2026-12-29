@@ -4,7 +4,7 @@
 const NAME = globalThis.MUSE_FILES?.['programs.glb'] ? 'programs.glb' : 'programs.bin', OFF = 'muse.early', params = new URLSearchParams(location.search);
 const NAMED = /^#define SHADER_NAME .*\n/m;      // the name of whichever material asked first: it changes nothing
 async function open() {
-  const get = globalThis.MUSE_GET, b = get ? (await get(NAME)).data : await fetch('models/' + NAME).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))));
+  const get = globalThis.MUSE_GET, b = get ? (await get(NAME)).data : await fetch((globalThis.MUSE_ROOM?.files ?? '') + 'models/' + NAME).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))));
   return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
 }
 function begin() {
