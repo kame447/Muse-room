@@ -1,4 +1,5 @@
 room.js には、次のプログラムが入っています。どれも MIT License です。
+app/models/programs.bin（描く準備を早くするファイル）にも、three.js の描くためのプログラムの文が入っています。
 
 - three.js 0.170.0: Copyright © 2010-2024 three.js authors
 - meshoptimizer（meshopt_decoder）: Copyright (C) 2016-2022, by Arseny Kapoulkine
