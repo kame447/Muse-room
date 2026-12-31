@@ -113,6 +113,8 @@ export function createLink({ life, say, notice = () => {}, space = globalThis.MU
     /** addtodo, toggletodo, addmemo, setcandidatestate ...: the names of the space. Without a connection it returns null and the panel keeps the change itself. */
     async act(action, input = {}) { if (!online()) return null; const r = await space.call(action, input); tell('room', action); return r?.data ?? r; },
     jobs: me.jobs, unread: me.unread, read: me.read, forget: me.forget, hear: me.hear,
+    /** roomTalk / roomTurns など、部屋の記録を読み直す必要のないアクションをそのまま呼ぶ */
+    async call(action, input = {}) { if (!online()) return null; const r = await space.call(action, input); return r?.data ?? r; },
     on: (what, f) => { heard[what]?.add(f); return () => heard[what]?.delete(f); },
   };
   me.on = me.store.on;

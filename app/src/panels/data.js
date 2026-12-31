@@ -79,6 +79,40 @@ export function createData(store = null, { now = () => new Date(), box = globalT
     // 相談：候補ごと。返事はMuseが後から書く
     async thread(id) { if (me.sample || !store?.act) return saved.talks?.[id] ?? []; const r = await store.act('getthread', { candidateId: own('candidates', id) }).catch(() => null); return (list(r, 'messages') ?? []).map((m) => ({ who: /muse|assistant|agent/i.test(m.role ?? m.author ?? m.from ?? '') ? 'muse' : 'me', text: m.text ?? m.body ?? m.message ?? '', at: m.createdAt ?? m.at ?? '' })); },
     async consult(id, text) { const c = me.room.candidates.find((x) => String(x.id) === String(id)); if (c && c.state === '未確認') me.setState(id, '相談中'); if (me.sample || !store?.act) { ((saved.talks ??= {})[id] ??= []).push({ who: 'me', text, at: new Date().toISOString() }); keep(); tell(); return true; } try { await store.act('postconsultmessage', { candidateId: own('candidates', id), text }); quiet(); return true; } catch { tell('failed'); return false; } },
+    // 論文の質問：論文ごとに履歴をこの端末に残し、roomTalkで本物のMuseに聞く。返事はroomTurnsで受け取る
+    paperTalks: (id) => saved.paperTalks?.[id] ?? [],
+    async paperAsk(id, title, text, quote = '') {
+      const entry = { q: text, quote: quote.trim(), at: new Date().toISOString(), server: null, reply: '', state: 'waiting' };
+      ((saved.paperTalks ??= {})[id] ??= []).push(entry); keep(); tell();
+      const call = store?.call ?? store?.act;
+      if (me.sample || !call) { entry.state = 'done'; entry.reply = 'いまは本物のMuseとつながっていないので、質問はここに残しておくね。つながったら、もう一度送ってみて。'; keep(); tell(); return entry; }
+      const past = (saved.paperTalks[id] ?? []).filter((x) => x !== entry && x.reply).slice(-6).map((x) => ({ user: x.q, muse: x.reply }));
+      const body = `【論文の質問】「${title}」を読んでいます。${entry.quote ? `\n気になった文章：「${entry.quote}」` : ''}\n質問：${text}\n（部屋の論文置き場から聞いています。回答はこの画面に表示されるので、論文の文脈で簡潔に答えてください）`;
+      try {
+        const r = await call.call(store, 'roomTalk', { text: body, clientId: `paper-${id}-${Date.now().toString(36)}`, doing: '論文を読んでいます', mood: '', history: past });
+        entry.server = r?.id ?? r?.data?.id ?? null; entry.state = entry.server != null ? 'sent' : 'waiting';
+      } catch { entry.state = 'failed'; entry.reply = 'うまく送れませんでした。もう一度ためしてみて。'; }
+      keep(); tell(); return entry;
+    },
+    /** 返事待ちの質問をroomTurnsで確かめる。まだ待っているものが残ればtrue */
+    async paperPoll(id) {
+      const call = store?.call ?? store?.act, rows = (saved.paperTalks?.[id] ?? []).filter((x) => x.server != null && (x.state === 'sent' || x.state === 'waiting'));
+      if (!rows.length || !call) return false;
+      try {
+        const r = await call.call(store, 'roomTurns', { ids: rows.map((x) => x.server) }), turns = r?.turns ?? r?.data?.turns ?? [];
+        let changed = false;
+        for (const row of turns) {
+          const e = rows.find((x) => String(x.server) === String(row.id)); if (!e) continue;
+          const seg = (row.segments ?? []).map((x) => x.text).join('');
+          if (seg && seg !== e.reply) { e.reply = seg; changed = true; }
+          if (row.result?.body && row.result.body !== e.reply) { e.reply = row.result.body; changed = true; }
+          if (row.state === 'failed') { e.state = 'failed'; e.reply ||= row.error || 'うまくできませんでした。もう一度聞いてみて。'; changed = true; }
+          else if (row.state === 'done' || (seg && !row.job)) { if (e.state !== 'done') { e.state = 'done'; changed = true; } }
+        }
+        if (changed) { keep(); tell(); }
+      } catch { /* 次の確認でまた見る */ }
+      return (saved.paperTalks?.[id] ?? []).some((x) => x.server != null && (x.state === 'sent' || x.state === 'waiting'));
+    },
     readJob(id) { if (store?.jobs?.().some((j) => j.id === id)) store.read(id); else { saved.jobs = (saved.jobs ?? base.jobs).map((j) => (j.id === id ? { ...j, read: true } : j)); keep(); tell('seen'); } },
     dropJob(id) { if (store?.jobs?.().some((j) => j.id === id)) store.forget(id); else { saved.jobs = (saved.jobs ?? base.jobs).filter((j) => j.id !== id); keep(); tell(); } },
     askJob(text) { saved.jobs = [{ id: `a${Date.now()}`, text, state: 'waiting', at: new Date().toISOString(), read: true, result: null }, ...(saved.jobs ?? base.jobs)]; keep(); tell(); },
