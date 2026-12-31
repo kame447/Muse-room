@@ -2,6 +2,7 @@
 // どれも data.js だけを見て、{ stage: 役と一言, mast: 動かない見出し, list: 上下に動く中身, over: 手前に重なる手, aim: 横の列で選んでいるもの } を返す。
 // 押した時にすることは acts に名前で並ぶ。
 import { due, when, cite, clockOf, hm, long, states } from './data.js';
+import { isPaper, loadPaper } from './paper.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // 題は言葉の切れ目でだけ折り返す（最後の1字だけが次の行に落ちないように）
 const cut = globalThis.Intl?.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
@@ -16,19 +17,22 @@ const PALS = ['crab', 'hermit', 'fish', 'jelly', 'seahorse'], SIZE = { crab: [82
 const said = { 返信: '返信があります', merge: '取りこまれました', クローズ: '閉じられました' };
 
 export function createViews(data, { again, toast, undo, open, talk, base = '', thing = () => '' }) {
-  const v = { issue: null, story: null, mail: null, filter: 'all', rest: false, todo: null, task: null, memo: null, shelf: new Set(), more: new Set(), talk: null, thread: {}, item: null, who: {} };
+  const v = { issue: null, story: null, paper: false, paperHtml: null, mail: null, filter: 'all', rest: false, todo: null, task: null, memo: null, shelf: new Set(), more: new Set(), talk: null, thread: {}, item: null, who: {} };
   const now = () => data.now(), art = (n, w, h = w, cls = '') => `<img class="${cls}" src="${base}${n}.webp" width="${w}" height="${h}" style="width:${w}px;height:${h}px" alt="" draggable="false">`;
   const tag = () => (data.sample ? '<em class="sample">見本</em>' : ''), trouble = () => (data.trouble ? `<p class="note">${data.trouble}</p>` : '');
   const head = (small, n, unit, more = '') => `<h1 tabindex="-1"><small>${small}</small>${n === null ? '' : `<b>${n}</b>${unit}`}</h1>${more}`;
   const pal = (by) => { if (!v.who[by]) v.who[by] = PALS[Object.keys(v.who).length % PALS.length]; return v.who[by]; };
 
   // ---------------------------------------------------------------- 新聞：Museが両手で広げている
-  const story = (n, key, first) => { const [a, ...b] = String(n.headline ?? '').split('　'), s = cite(n.source), on = v.story === key, size = first ? 116 : 50; return `<li class="${first ? 'first' : ''}${on ? ' open' : ''}">${btn('story', `${art(`icon_${about(n.headline, key[0] === 'a' ? 'phone' : 'shell')}`, size, size, 'ic')}<span class="t"><b>${soft(a)}</b>${b.length ? `<small>${soft(b.join('　'))}</small>` : ''}</span>`, { id: key }).replace('<button', `<button aria-expanded="${on}"`)}${on ? `<div class="more"><p>${esc(n.lead)}</p>${s.name ? `<p class="src">${s.url ? link(data.sample ? '' : s.url, `${esc(s.name)}で読む`) : esc(s.name)}</p>` : ''}</div>` : ''}</li>`; };
+  const story = (n, key, first) => { const [a, ...b] = String(n.headline ?? '').split('　'), s = cite(n.source), on = v.story === key, size = first ? 116 : 50; return `<li class="${first ? 'first' : ''}${on ? ' open' : ''}">${btn('story', `${art(`icon_${about(n.headline, key[0] === 'a' ? 'phone' : 'shell')}`, size, size, 'ic')}<span class="t"><b>${soft(a)}</b>${b.length ? `<small>${soft(b.join('　'))}</small>` : ''}</span>`, { id: key }).replace('<button', `<button aria-expanded="${on}"`)}${on ? `<div class="more"><p>${esc(n.lead)}</p>${isPaper(n) ? `<p>${btn('paper', '全文直訳を読む（図・表つき）', {}, 'main')}</p>` : ''}${s.name ? `<p class="src">${s.url ? link(data.sample ? '' : s.url, `${esc(s.name)}で読む`) : esc(s.name)}</p>` : ''}</div>` : ''}</li>`; };
   function news() {
     const all = data.issues(), stage = art('muse_hold', 260, 187, 'muse'), over = art('muse_paws', 260, 187, 'muse');
     if (!all.length) return { stage, over, mast: `<h1 tabindex="-1">Muse新聞</h1>`, list: '<p class="none">新聞はまだ届いていません。毎朝7時ごろにできます。</p>' };
     // 号は日付で覚える。新しい号が増えても、読んでいた号のまま
     const ids = all.map((i, k) => (all.findIndex((x) => x.dateKey === i.dateKey) === k ? String(i.dateKey) : `${i.dateKey}#${k}`)), at = Math.max(0, ids.indexOf(v.issue)), { newspaper: n } = all[at], d = (i) => /(\d+)月(\d+)日/.exec(i.dateLabel ?? '')?.slice(1).join('/') ?? i.dateKey;
+    // 論文の全文直訳は、新聞の前画面として二段組で出す
+    if (v.paper) return { stage, over, mast: `<h1 tabindex="-1">今日の論文${tag()}</h1><nav class="days" aria-label="論文">${btn('paper-back', '新聞へもどる')}</nav>`, aim: ids[at],
+      list: `${v.paperHtml ?? '<p class="none">論文を読んでいます…</p>'}<p class="turn">${btn('paper-back', '新聞へもどる')}</p>` };
     return { stage, over, mast: `<h1 tabindex="-1">Muse新聞${tag()}</h1><nav class="days" aria-label="号を選ぶ">${all.map((i, k) => btn('issue', d(i), { id: ids[k] })).join('')}</nav>`, aim: ids[at],
       list: `${trouble()}<ul class="rows">${n.general?.[0] ? story(n.general[0], 'top', true) : ''}${(n.general ?? []).slice(1).map((x, i) => story(x, `g${i}`)).join('')}</ul>${n.ai?.length ? `<h2>AIのこと</h2><ul class="rows">${n.ai.map((x, i) => story(x, `a${i}`)).join('')}</ul>` : ''}${n.yesterday?.length ? `<h2>昨日やったこと</h2><ul class="did">${n.yesterday.map((y) => `<li>${esc(y)}</li>`).join('')}</ul>` : ''}
 <p class="turn">${at < all.length - 1 ? btn('issue', `前の号 ${d(all[at + 1])}`, { id: ids[at + 1] }) : '<span></span>'}${at > 0 ? btn('issue', `次の号 ${d(all[at - 1])}`, { id: ids[at - 1] }) : ''}</p>` };
@@ -104,7 +108,9 @@ ${all.length ? `<div class="slips"><div>${half[0].join('')}</div><div>${half[1].
   // ---------------------------------------------------------------- 押した時
   const load = async (id) => { v.thread[id] = await data.thread(id); again(); }, flip = (k, id) => { v[k] = v[k] === id ? null : id; again(); };
   const acts = {
-    issue: ({ id }) => { if (id === v.issue) return again({ aim: true }); v.issue = id; v.story = null; again({ top: true }); }, story: ({ id }) => flip('story', id), mail: ({ id }) => flip('mail', id), task: ({ id }) => flip('task', id), rest: () => { v.rest = true; again(); }, filter: ({ id }) => { v.filter = id; again({ top: true }); }, nowhere: () => toast(data.sample ? '見本なので行き先はありません。' : '行き先が書かれていません。'),
+    issue: ({ id }) => { if (id === v.issue && !v.paper) return again({ aim: true }); v.issue = id; v.story = null; v.paper = false; again({ top: true }); }, story: ({ id }) => flip('story', id),
+    paper: () => { v.paper = true; again({ top: true }); if (!v.paperHtml) loadPaper(base).then((html) => { v.paperHtml = html ?? '<p class="none">論文の全文が読めませんでした。</p>'; if (v.paper) again(); }); },
+    'paper-back': () => { v.paper = false; again({ top: true }); }, mail: ({ id }) => flip('mail', id), task: ({ id }) => flip('task', id), rest: () => { v.rest = true; again(); }, filter: ({ id }) => { v.filter = id; again({ top: true }); }, nowhere: () => toast(data.sample ? '見本なので行き先はありません。' : '行き先が書かれていません。'),
     // はんこが押されるのを見てから、終わったほうへ移す
     tick: ({ id }, b) => { const t = data.room.todos.find((x) => String(x.id) === id); if (!t || b?.dataset.busy) return; const to = !t.done; if (!b) return data.tick(id, to); b.dataset.busy = 1; b.setAttribute('aria-checked', String(to)); b.closest('li')?.classList.toggle('done', to); setTimeout(() => data.tick(id, to), to ? 520 : 200); },
     'todo-edit': ({ id }) => { v.todo = v.todo === id ? null : id; again({ focus: 'todo-edit' }); }, due: ({ id, due: d }) => { const f = document.getElementById('todo-edit'); data.editTodo(id, { due: d, ...(f?.value.trim() ? { text: f.value.trim() } : {}) }); },
@@ -124,5 +130,5 @@ ${all.length ? `<div class="slips"><div>${half[0].join('')}</div><div>${half[1].
   return { v, show: { news, todo, github, routine, updates, memo, letters }, acts, forms,
     date: (id, value) => { const m = /^\d+-(\d+)-(\d+)$/.exec(value); data.editTodo(id, { due: m ? `${+m[1]}/${+m[2]}` : '' }); },
     /** 開く直前。手紙の中身が決まっていれば、その1つを上に置いて開いておく */
-    enter(name, item) { v.item = item ?? null; v.todo = v.memo = v.talk = v.story = v.task = null; v.rest = false; v.more.clear(); v.mail = name === 'github' ? v.item : null; if (name === 'updates' && item !== undefined && item !== null) v.more.add(String(item)); if (name === 'news') { const l = data.issues(); v.issue = String((l.find((i) => i.dateKey === item) ?? l[0])?.dateKey ?? ''); } if (name === 'github') v.filter = 'all'; see[name]?.(); } };
+    enter(name, item) { v.item = item ?? null; v.todo = v.memo = v.talk = v.story = v.task = null; v.paper = false; v.rest = false; v.more.clear(); v.mail = name === 'github' ? v.item : null; if (name === 'updates' && item !== undefined && item !== null) v.more.add(String(item)); if (name === 'news') { const l = data.issues(); v.issue = String((l.find((i) => i.dateKey === item) ?? l[0])?.dateKey ?? ''); } if (name === 'github') v.filter = 'all'; see[name]?.(); } };
 }
