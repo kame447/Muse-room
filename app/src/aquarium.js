@@ -171,7 +171,10 @@ export async function start(params) {
 
   // The still room is drawn once and kept (plate.js, 30 to 60 MB). Not on a device that turned out not to keep it, until the room's programs change; and not for a day where the memory seems to have run out.
   const plateMark = globalThis.MUSE_FILES?.['programs.glb'] ?? '1', memory = memoryWatch('muse.plate', plateMark), noPlate = !still && !movie && memory.no;
-  const plate = params.get('plate') === '0' || noPlate ? null : createPlate(T, { renderer, scene, camera, room, lights, peep }); if (plate && (bare || params.has('trust'))) plate.tested = 2;      // trust: for tools that leave the drawing out
+  // On iPhone and iPad the kept drawing (plate.js, MRT) drops textured faces to black
+  // (walls and floor go black while the furniture stays lit), so draw every frame there.
+  const ios = /iPhone|iPad|iPod/.test(globalThis.navigator?.userAgent ?? '') || (globalThis.navigator?.platform === 'MacIntel' && globalThis.navigator?.maxTouchPoints > 1);
+  const plate = params.get('plate') === '0' || noPlate || ios ? null : createPlate(T, { renderer, scene, camera, room, lights, peep }); if (plate && (bare || params.has('trust'))) plate.tested = 2;      // trust: for tools that leave the drawing out
 
   // ---------------------------------------------------------------- things in the room that open something
   const nodes = re => { const out = []; room.traverse(o => { if (re.test(o.name) && !re.test(o.parent?.name ?? '')) out.push(o); }); return out; };
