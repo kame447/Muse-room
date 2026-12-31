@@ -30,7 +30,7 @@ export function createViews(data, { again, toast, undo, open, talk, base = '', t
     if (!all.length) return { stage, over, mast: `<h1 tabindex="-1">Muse新聞</h1>`, list: '<p class="none">新聞はまだ届いていません。毎朝7時ごろにできます。</p>' };
     // 号は日付で覚える。新しい号が増えても、読んでいた号のまま
     const ids = all.map((i, k) => (all.findIndex((x) => x.dateKey === i.dateKey) === k ? String(i.dateKey) : `${i.dateKey}#${k}`)), at = Math.max(0, ids.indexOf(v.issue)), { newspaper: n } = all[at], d = (i) => /(\d+)月(\d+)日/.exec(i.dateLabel ?? '')?.slice(1).join('/') ?? i.dateKey;
-    // 論文の全文直訳は、新聞の前画面として二段組で出す
+    // 論文の全文直訳は、新聞の前画面として一段組で出す
     if (v.paper) return { stage, over, mast: `<h1 tabindex="-1">今日の論文${tag()}</h1><nav class="days" aria-label="論文">${btn('paper-back', '新聞へもどる')}</nav>`, aim: ids[at],
       list: `${v.paperHtml ?? '<p class="none">論文を読んでいます…</p>'}<p class="turn">${btn('paper-back', '新聞へもどる')}</p>` };
     return { stage, over, mast: `<h1 tabindex="-1">Muse新聞${tag()}</h1><nav class="days" aria-label="号を選ぶ">${all.map((i, k) => btn('issue', d(i), { id: ids[k] })).join('')}</nav>`, aim: ids[at],
@@ -87,7 +87,7 @@ ${v.talk === String(c.id) ? `<div class="thread">${(t ?? []).map((m) => `<p clas
       list: `${trouble()}${first.length ? `<ul class="pick">${first.map((c) => row(c, true)).join('')}</ul>` : ''}<h2>しまってあるもの</h2>${shelf.map(([s, l]) => `<details data-shelf="${s}" ${v.shelf.has(s) ? 'open' : ''}><summary>${s === '未確認' ? '前からの未確認' : s} <b>${l.length}</b></summary><ul>${v.shelf.has(s) ? l.map((c) => row(c)).join('') : ''}</ul></details>`).join('') || '<p class="none">空です。</p>'}` };
   }
 
-  // ---------------------------------------------------------------- 論文置き場：全文直訳を図・表つき二段組で読む（内部の名前は memo のまま）
+  // ---------------------------------------------------------------- 論文置き場：全文直訳を図・表つき一段組で読む（内部の名前は memo のまま）
   function memo() {
     const one = PAPERS.find((x) => x.id === v.paperId);
     if (one) return { stage: `${art('crab_pencil', 128, 100, 'crab')}${head(`論文置き場${tag()}`, null, '')}`,

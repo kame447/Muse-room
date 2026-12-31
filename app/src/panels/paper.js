@@ -2,14 +2,14 @@
 export const PAPERS = [
   { id: 'firefly', dir: 'paper', title: '蛍効果：マルチエージェントLLMにおける時間的同期の創発', sub: 'arXiv:2612.46851v1（2026年12月29日）・全文直訳・図18点', note: 'LLMエージェントが「いつ行動するか」で同期してしまう現象を、蛍の自発的同期になぞらえて調べた論文。' },
 ];
-// 新聞の前画面として二段組で出す。題名・出典・見出しは全幅、
-// 図・表は段内に収まるものは段内、大きいものは全幅（column-span: all）。
+// 一段組で出す（スマホで二段組は読みにくいため）。
+// 大きい図・表は全幅、小さい図は自然な幅で中央に置く。
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // この論文の記事かどうか（新聞の実データの見出しと出典で見分ける）
 export const isPaper = (n) => /今日の論文/.test(n?.headline ?? '') && /2612\.46851/.test(n?.source ?? '');
 
-// 全幅で出す図（横に長いもの）。それ以外は段の中に置く
+// 全幅で出す図（横に長いもの）。それ以外は自然な幅で置く
 const WIDE = /teaser|pop_ridges|flash_fireflies|crowd_grid|pop_daily|pop_mixed|crowd_tasks|figs\/fig\d+\.png/;
 
 const inline = (s) => esc(s)
@@ -19,7 +19,7 @@ const inline = (s) => esc(s)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\$([^$]+)\$/g, '<i class="math">$1</i>');
 
-/** 直訳の markdown を、二段組の紙面の HTML にする。base は panels/ の場所 */
+/** 直訳の markdown を、一段組の紙面の HTML にする。base は panels/ の場所 */
 export function paperHtml(md, base = '', dir = 'paper') {
   const out = [];
   const lines = String(md).split('\n');

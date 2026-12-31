@@ -106,25 +106,25 @@ body > .mp { position: fixed; }
 @media (min-width: 700px) { .surface, .tide, .word, .talk, .sheet .gap { max-width: 560px; margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) { .mp *, .mp *::before { animation: none !important; transition-duration: .01s !important; } }
 
-/* 今日の論文の全文直訳：新聞の前画面として二段組で読む */
-.paper-full { columns: 2; column-gap: 26px; column-rule: 1px solid var(--hair, #17384a26); font-size: 13.5px; line-height: 1.85; text-align: justify; overflow-wrap: anywhere; }
+/* 論文の全文直訳：スマホで読みやすい一段組で読む */
+.paper-full { columns: 1; max-width: 42em; margin-inline: auto; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: 15px; line-height: 1.95; text-align: justify; overflow-wrap: anywhere; }
 .paper-full p { margin: 0 0 .9em; }
 .paper-full ul { margin: 0 0 .9em; padding-left: 1.2em; list-style: disc; }
 .paper-full li { margin-bottom: .35em; }
-.paper-full .ph { column-span: all; break-after: avoid; font-weight: 700; line-height: 1.45; }
+.paper-full .ph { break-after: avoid; font-weight: 700; line-height: 1.45; }
 .paper-full h2.ph { font-size: 20px; margin: 4px 0 10px; }
 .paper-full h3.ph { font-size: 16.5px; margin: 22px 0 8px; padding-top: 12px; border-top: 2px solid var(--ink, #17384a); }
 .paper-full h4.ph { font-size: 14.5px; margin: 18px 0 6px; }
 .paper-full h5.ph { font-size: 13.5px; margin: 14px 0 5px; }
-.paper-full hr { column-span: all; border: 0; border-top: 1px solid var(--hair, #17384a26); margin: 14px 0; }
+.paper-full hr { border: 0; border-top: 1px solid var(--hair, #17384a26); margin: 14px 0; }
 .paper-full a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
 .paper-full code { font-size: .92em; word-break: break-all; }
 .paper-full .math { font-style: italic; }
-.paper-full figure { margin: 10px 0 14px; break-inside: avoid; }
-.paper-full figure.wide { column-span: all; }
-.paper-full figure img { width: 100%; height: auto; border-radius: 6px; background: #fff; }
-.paper-full figcaption { margin-top: 6px; font-size: 11.5px; line-height: 1.65; color: var(--soft); text-align: left; }
+.paper-full figure { margin: 14px 0 18px; break-inside: avoid; text-align: center; }
+.paper-full figure.wide img { width: 100%; }
+.paper-full figure img { display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto; border-radius: 6px; background: #fff; }
+.paper-full figcaption { margin-top: 6px; font-size: 12px; line-height: 1.65; color: var(--soft); text-align: left; }
 .paper-full .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.paper-full table { border-collapse: collapse; width: 100%; font-size: 11.5px; line-height: 1.55; }
+.paper-full table { border-collapse: collapse; width: 100%; font-size: 12.5px; line-height: 1.55; }
 .paper-full th, .paper-full td { border: 1px solid var(--hair, #17384a26); padding: 4px 6px; text-align: left; vertical-align: top; }
 .paper-full th { font-weight: 700; background: #17384a0d; }
