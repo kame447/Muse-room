@@ -54,7 +54,7 @@ try {
     say(r.tones > 40, `絵が描けている（色の数 ${r.tones}）`);
     await page.waitForFunction(() => !document.querySelector('#loading'), null, { timeout: 20000 }).catch(() => {});
     say(await page.evaluate(() => !document.querySelector('#loading')), '待つ間の絵が消えた');
-    const names = { news: 'Muse新聞', todo: 'TODO', github: 'GitHub通知', routine: '定期タスク', updates: 'アップデート管理室', memo: 'メモ' };
+    const names = { news: 'Muse新聞', todo: 'TODO', github: 'GitHub通知', routine: '定期タスク', updates: 'アップデート管理室', memo: '論文置き場' };
     await page.evaluate(() => window.MUSE.ui.tap()); await page.waitForTimeout(900);
     const buttons = await page.evaluate(() => [...new Set([...document.querySelectorAll('.tide [data-open]')].map(b => b.dataset.open))]);
     say(Object.keys(names).every(n => buttons.includes(n)), `6つのボタンが出る（${buttons.map(n => names[n] ?? n).join('、')}）`);

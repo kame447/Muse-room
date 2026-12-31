@@ -8,7 +8,7 @@ const here = new URL('./', import.meta.url).href, ACTS = [['talk', '話す'], ['
 const FOODS = [['', 'おまかせ'], ['pan', 'パン'], ['onigiri', 'おにぎり'], ['suika', 'すいか'], ['cookie', 'クッキー'], ['corn', 'とうもろこし'], ['dango', 'だんご'], ['softcream', 'ソフトクリーム'], ['soup', 'スープ'], ['pancake', 'ホットケーキ'], ['cocoa', 'ココア']];
 const TITLE = { ...names, letters: 'とどいた手紙' }, KIND = { github: 'github', news: 'news', updates: 'updates', todo: 'todo', done: 'letters', memo: 'letters' };
 const css = (href) => { if (![...document.querySelectorAll('link[rel=stylesheet]')].some((l) => l.href === href)) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href })); };
-const WAVE = '<div class="wave" aria-hidden="true"><i></i><i></i></div>', DOCK = { news: 'Muse新聞', todo: 'TODO', github: 'GitHub', routine: '定期', updates: '管理室', memo: 'メモ' };
+const WAVE = '<div class="wave" aria-hidden="true"><i></i><i></i></div>', DOCK = { news: 'Muse新聞', todo: 'TODO', github: 'GitHub', routine: '定期', updates: '管理室', memo: '論文' };
 
 export function createPanels({ root = document.body, store = null, room = {}, say: sayOptions = {}, base = here, fetchWeather = weather, idle = 5000 } = {}) {
   if (sayOptions.styles !== false) { css(`${here}fonts.css`); css(`${here}say.css`); css(`${here}panels.css`); }

@@ -2,7 +2,7 @@
 // どれも data.js だけを見て、{ stage: 役と一言, mast: 動かない見出し, list: 上下に動く中身, over: 手前に重なる手, aim: 横の列で選んでいるもの } を返す。
 // 押した時にすることは acts に名前で並ぶ。
 import { due, when, cite, clockOf, hm, long, states } from './data.js';
-import { isPaper, loadPaper } from './paper.js';
+import { isPaper, loadPaper, PAPERS } from './paper.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // 題は言葉の切れ目でだけ折り返す（最後の1字だけが次の行に落ちないように）
 const cut = globalThis.Intl?.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
@@ -17,7 +17,7 @@ const PALS = ['crab', 'hermit', 'fish', 'jelly', 'seahorse'], SIZE = { crab: [82
 const said = { 返信: '返信があります', merge: '取りこまれました', クローズ: '閉じられました' };
 
 export function createViews(data, { again, toast, undo, open, talk, base = '', thing = () => '' }) {
-  const v = { issue: null, story: null, paper: false, paperHtml: null, mail: null, filter: 'all', rest: false, todo: null, task: null, memo: null, shelf: new Set(), more: new Set(), talk: null, thread: {}, item: null, who: {} };
+  const v = { issue: null, story: null, paper: false, paperHtml: null, paperId: null, paperFrom: null, mail: null, filter: 'all', rest: false, todo: null, task: null, memo: null, shelf: new Set(), more: new Set(), talk: null, thread: {}, item: null, who: {} };
   const now = () => data.now(), art = (n, w, h = w, cls = '') => `<img class="${cls}" src="${base}${n}.webp" width="${w}" height="${h}" style="width:${w}px;height:${h}px" alt="" draggable="false">`;
   const tag = () => (data.sample ? '<em class="sample">見本</em>' : ''), trouble = () => (data.trouble ? `<p class="note">${data.trouble}</p>` : '');
   const head = (small, n, unit, more = '') => `<h1 tabindex="-1"><small>${small}</small>${n === null ? '' : `<b>${n}</b>${unit}`}</h1>${more}`;
@@ -87,14 +87,14 @@ ${v.talk === String(c.id) ? `<div class="thread">${(t ?? []).map((m) => `<p clas
       list: `${trouble()}${first.length ? `<ul class="pick">${first.map((c) => row(c, true)).join('')}</ul>` : ''}<h2>しまってあるもの</h2>${shelf.map(([s, l]) => `<details data-shelf="${s}" ${v.shelf.has(s) ? 'open' : ''}><summary>${s === '未確認' ? '前からの未確認' : s} <b>${l.length}</b></summary><ul>${v.shelf.has(s) ? l.map((c) => row(c)).join('') : ''}</ul></details>`).join('') || '<p class="none">空です。</p>'}` };
   }
 
-  // ---------------------------------------------------------------- メモ：カニがえんぴつを持って待っている
-  const COLORS = ['yellow', 'pink', 'aqua'];
+  // ---------------------------------------------------------------- 論文置き場：全文直訳を図・表つき二段組で読む（内部の名前は memo のまま）
   function memo() {
-    const all = data.room.memos, one = all.find((m) => v.memo === String(m.id)), color = (m) => COLORS[Math.abs([...String(m.id)].reduce((s, c) => s * 7 + c.charCodeAt(0), 3)) % 3];
-    const note = (m, i) => `<button type="button" class="slip ${COLORS[i % 3]}" data-do="memo-edit" data-id="${esc(m.id)}"><span>${String(m.text ?? '').split('\n').map(soft).join('<br>')}</span><small>${data.draft(`memo-${m.id}`) ? '直しかけ' : when(m.updatedAt ?? m.createdAt)}</small></button>`, left = all.filter((m) => m !== one), half = [[], []], len = (m) => 3 + String(m.text).split('\n').reduce((s, l) => s + Math.max(1, Math.ceil(l.length / 9)), 0), tall = [0, 0]; left.forEach((m) => { const k = tall[1] < tall[0] ? 1 : 0; half[k].push(note(m, all.indexOf(m))); tall[k] += len(m); });
-    return { stage: `${art('crab_pencil', 128, 100, 'crab')}${head(`メモ${tag()}`, all.length || null, 'まい')}`, mast: '',
-      list: `${trouble()}${one ? `<form class="slip wide ${COLORS[all.indexOf(one) % 3]}" data-form="memo-edit" data-id="${esc(one.id)}"><textarea id="memo-edit" name="text" rows="4" data-draft="memo-${esc(one.id)}" aria-label="メモを直す">${esc(data.draft(`memo-${one.id}`) || one.text)}</textarea><p class="ends">${btn('memo-drop', '捨てる', { id: one.id }, 'red')}<button class="go">これでよし</button></p></form>` : `<form class="slip wide new" data-form="memo"><textarea id="memo-new" name="text" rows="3" data-draft="memo" placeholder="ここに書く" aria-label="新しいメモ">${esc(data.draft('memo'))}</textarea><p class="ends"><span></span><button class="go">残す</button></p></form>`}
-${all.length ? `<div class="slips"><div>${half[0].join('')}</div><div>${half[1].join('')}</div></div>` : '<p class="none">まだ1枚もありません。</p>'}` };
+    const one = PAPERS.find((x) => x.id === v.paperId);
+    if (one) return { stage: `${art('crab_pencil', 128, 100, 'crab')}${head(`論文置き場${tag()}`, null, '')}`,
+      mast: `<h1 tabindex="-1">論文${tag()}</h1><nav class="days" aria-label="論文">${btn('paper-back', '論文置き場へもどる')}</nav>`,
+      list: `${v.paperHtml ?? '<p class="none">論文を読んでいます…</p>'}<p class="turn">${btn('paper-back', '論文置き場へもどる')}</p>` };
+    return { stage: `${art('crab_pencil', 128, 100, 'crab')}${head(`論文置き場${tag()}`, PAPERS.length, '本')}`, mast: '',
+      list: `${trouble()}<ul class="rows">${PAPERS.map((x) => `<li>${btn('open-paper', `${art('icon_book', 50, 50, 'ic')}<span class="t"><b>${soft(x.title)}</b><small>${esc(x.sub)}</small></span>`, { id: x.id })}<div class="more"><p>${esc(x.note)}</p><p>${btn('open-paper', '全文直訳を読む（図・表つき）', { id: x.id }, 'main')}</p></div></li>`).join('')}</ul>` };
   }
 
   // ---------------------------------------------------------------- とどいた手紙：カモメがくわえてくる
@@ -109,8 +109,9 @@ ${all.length ? `<div class="slips"><div>${half[0].join('')}</div><div>${half[1].
   const load = async (id) => { v.thread[id] = await data.thread(id); again(); }, flip = (k, id) => { v[k] = v[k] === id ? null : id; again(); };
   const acts = {
     issue: ({ id }) => { if (id === v.issue && !v.paper) return again({ aim: true }); v.issue = id; v.story = null; v.paper = false; again({ top: true }); }, story: ({ id }) => flip('story', id),
-    paper: () => { v.paper = true; again({ top: true }); if (!v.paperHtml) loadPaper(base).then((html) => { v.paperHtml = html ?? '<p class="none">論文の全文が読めませんでした。</p>'; if (v.paper) again(); }); },
-    'paper-back': () => { v.paper = false; again({ top: true }); }, mail: ({ id }) => flip('mail', id), task: ({ id }) => flip('task', id), rest: () => { v.rest = true; again(); }, filter: ({ id }) => { v.filter = id; again({ top: true }); }, nowhere: () => toast(data.sample ? '見本なので行き先はありません。' : '行き先が書かれていません。'),
+    paper: () => { v.paper = true; v.paperFrom = 'news'; v.paperHtml = null; again({ top: true }); loadPaper(base, 'firefly').then((html) => { v.paperHtml = html ?? '<p class="none">論文の全文が読めませんでした。</p>'; if (v.paper) again(); }); },
+    'open-paper': ({ id }) => { v.paperId = id; v.paperFrom = 'memo'; v.paperHtml = null; again({ top: true }); loadPaper(base, id).then((html) => { v.paperHtml = html ?? '<p class="none">論文の全文が読めませんでした。</p>'; if (v.paperId === id) again(); }); },
+    'paper-back': () => { v.paper = false; v.paperId = null; v.paperHtml = null; again({ top: true }); }, mail: ({ id }) => flip('mail', id), task: ({ id }) => flip('task', id), rest: () => { v.rest = true; again(); }, filter: ({ id }) => { v.filter = id; again({ top: true }); }, nowhere: () => toast(data.sample ? '見本なので行き先はありません。' : '行き先が書かれていません。'),
     // はんこが押されるのを見てから、終わったほうへ移す
     tick: ({ id }, b) => { const t = data.room.todos.find((x) => String(x.id) === id); if (!t || b?.dataset.busy) return; const to = !t.done; if (!b) return data.tick(id, to); b.dataset.busy = 1; b.setAttribute('aria-checked', String(to)); b.closest('li')?.classList.toggle('done', to); setTimeout(() => data.tick(id, to), to ? 520 : 200); },
     'todo-edit': ({ id }) => { v.todo = v.todo === id ? null : id; again({ focus: 'todo-edit' }); }, due: ({ id, due: d }) => { const f = document.getElementById('todo-edit'); data.editTodo(id, { due: d, ...(f?.value.trim() ? { text: f.value.trim() } : {}) }); },
@@ -118,17 +119,15 @@ ${all.length ? `<div class="slips"><div>${half[0].join('')}</div><div>${half[1].
     more: ({ id }) => { v.more.has(id) ? v.more.delete(id) : v.more.add(id); again(); },
     state: ({ id, state }) => { const c = data.room.candidates.find((x) => String(x.id) === id), was = c.state; if (String(v.item) === id) v.item = null; v.more.delete(id); data.setState(id, state); undo(state === '未確認' ? `「${c.title}」を未確認に戻しました` : `「${c.title}」を${state}にしました`, { undo: () => data.setState(id, was), go() {} }); },
     consult: ({ id }) => { v.talk = v.talk === id ? null : id; if (v.talk) v.more.add(id); again({ focus: v.talk ? `consult-${id}` : null }); if (v.talk) load(id); },
-    'memo-edit': ({ id }) => { v.memo = id; again({ focus: 'memo-edit', top: true }); }, 'memo-drop': ({ id }) => { v.memo = null; data.draft(`memo-${id}`, ''); undo('メモを捨てました', data.dropMemo(id)); },
     job: ({ id }) => { v.item = id || null; if (id) data.readJob(id); again({ top: true }); }, 'job-drop': ({ id }) => { v.item = null; data.dropJob(id); again(); }, go: ({ open: n, item }) => open(n, { item }), talk: ({ text }) => talk(text),
   };
   const forms = {
     todo: (text, f) => { data.draft('todo', ''); f.elements.text.value = ''; data.addTodo(text); again({ focus: 'todo-new' }); }, 'todo-edit': (text, f) => { v.todo = null; data.editTodo(f.dataset.id, { text }); },
-    memo: (text, f) => { data.draft('memo', ''); f.elements.text.value = ''; data.addMemo(text); }, 'memo-edit': (text, f) => { v.memo = null; data.draft(`memo-${f.dataset.id}`, ''); data.editMemo(f.dataset.id, text); },
     consult: async (text, f) => { const id = f.dataset.id; data.draft(`consult-${id}`, ''); f.elements.text.value = ''; if (await data.consult(id, text)) load(id); },
   };
   const see = { github: () => { v.fresh = new Set(data.replies().map(data.ghKey).filter((k) => !data.seen(k))); data.see(...v.fresh); }, news: () => { const i = data.issues()[0]; if (i) data.see(`n:${i.dateKey}`); }, updates: () => data.see(...data.pick().map(data.cKey)), letters: () => { if (v.item) data.readJob(v.item); } };
   return { v, show: { news, todo, github, routine, updates, memo, letters }, acts, forms,
     date: (id, value) => { const m = /^\d+-(\d+)-(\d+)$/.exec(value); data.editTodo(id, { due: m ? `${+m[1]}/${+m[2]}` : '' }); },
     /** 開く直前。手紙の中身が決まっていれば、その1つを上に置いて開いておく */
-    enter(name, item) { v.item = item ?? null; v.todo = v.memo = v.talk = v.story = v.task = null; v.paper = false; v.rest = false; v.more.clear(); v.mail = name === 'github' ? v.item : null; if (name === 'updates' && item !== undefined && item !== null) v.more.add(String(item)); if (name === 'news') { const l = data.issues(); v.issue = String((l.find((i) => i.dateKey === item) ?? l[0])?.dateKey ?? ''); } if (name === 'github') v.filter = 'all'; see[name]?.(); } };
+    enter(name, item) { v.item = item ?? null; v.todo = v.memo = v.paperId = v.talk = v.story = v.task = null; v.paper = false; v.rest = false; v.more.clear(); v.mail = name === 'github' ? v.item : null; if (name === 'updates' && item !== undefined && item !== null) v.more.add(String(item)); if (name === 'news') { const l = data.issues(); v.issue = String((l.find((i) => i.dateKey === item) ?? l[0])?.dateKey ?? ''); } if (name === 'github') v.filter = 'all'; see[name]?.(); } };
 }

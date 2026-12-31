@@ -1,5 +1,7 @@
-// 今日の論文の全文直訳（蛍効果、arXiv:2612.46851v1、CC BY 4.0）。
-// 本文は paper/paper-ja.md、図は paper/figs/ に置き、開いた時だけ読む。
+// 論文置き場の全文直訳。本文は各論文のフォルダの paper-ja.md、図は figs/ に置き、開いた時だけ読む。
+export const PAPERS = [
+  { id: 'firefly', dir: 'paper', title: '蛍効果：マルチエージェントLLMにおける時間的同期の創発', sub: 'arXiv:2612.46851v1（2026年12月29日）・全文直訳・図18点', note: 'LLMエージェントが「いつ行動するか」で同期してしまう現象を、蛍の自発的同期になぞらえて調べた論文。' },
+];
 // 新聞の前画面として二段組で出す。題名・出典・見出しは全幅、
 // 図・表は段内に収まるものは段内、大きいものは全幅（column-span: all）。
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -8,7 +10,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const isPaper = (n) => /今日の論文/.test(n?.headline ?? '') && /2612\.46851/.test(n?.source ?? '');
 
 // 全幅で出す図（横に長いもの）。それ以外は段の中に置く
-const WIDE = /teaser|pop_ridges|flash_fireflies|crowd_grid|pop_daily|pop_mixed|crowd_tasks/;
+const WIDE = /teaser|pop_ridges|flash_fireflies|crowd_grid|pop_daily|pop_mixed|crowd_tasks|figs\/fig\d+\.png/;
 
 const inline = (s) => esc(s)
   .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
@@ -18,7 +20,7 @@ const inline = (s) => esc(s)
   .replace(/\$([^$]+)\$/g, '<i class="math">$1</i>');
 
 /** 直訳の markdown を、二段組の紙面の HTML にする。base は panels/ の場所 */
-export function paperHtml(md, base = '') {
+export function paperHtml(md, base = '', dir = 'paper') {
   const out = [];
   const lines = String(md).split('\n');
   let para = [], list = null, table = null;
@@ -42,7 +44,7 @@ export function paperHtml(md, base = '') {
     if (fig) {
       flush();
       const [, file, caption] = fig;
-      out.push(`<figure class="pfig${WIDE.test(file) ? ' wide' : ''}"><img src="${base}paper/${esc(file)}" alt="${esc(caption)}" loading="lazy"><figcaption>${inline(caption)}</figcaption></figure>`);
+      out.push(`<figure class="pfig${WIDE.test(file) ? ' wide' : ''}"><img src="${base}${dir}/${esc(file)}" alt="${esc(caption)}" loading="lazy"><figcaption>${inline(caption)}</figcaption></figure>`);
     } else if (tab) {
       flush(); table = { caption: tab[1], rows: [] };
     } else if (line === '[[/TABLE]]') {
@@ -69,14 +71,15 @@ export function paperHtml(md, base = '') {
   return `<article class="paper-full">${out.join('\n')}</article>`;
 }
 
-let cache = null;
-/** 全文を読んで HTML にする（1回だけ）。読めなければ null */
-export async function loadPaper(base = '') {
-  if (cache) return cache;
+const cache = {};
+/** 全文を読んで HTML にする（論文ごとに1回だけ）。読めなければ null */
+export async function loadPaper(base = '', id = 'firefly') {
+  const paper = PAPERS.find((x) => x.id === id) ?? PAPERS[0];
+  if (cache[paper.id]) return cache[paper.id];
   try {
-    const r = await fetch(`${base}paper/paper-ja.md`);
+    const r = await fetch(`${base}${paper.dir}/paper-ja.md`);
     if (!r.ok) return null;
-    cache = paperHtml(await r.text(), base);
-    return cache;
+    cache[paper.id] = paperHtml(await r.text(), base, paper.dir);
+    return cache[paper.id];
   } catch { return null; }
 }

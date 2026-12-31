@@ -1,8 +1,9 @@
 // パネルとデータのあいだ。画面はここだけを見る。つながっていれば store（link.js）を通して本物に、
 // いなければ見本に書く。書いたことはすぐ画面に出し、渡せなかったら元に戻して知らせる。
 import { sample, key } from './sample.js';
+import { PAPERS } from './paper.js';
 const W = '日月火水木金土', KEY = 'muse.panels';
-export const names = { news: 'Muse新聞', todo: 'TODO', github: 'GitHub通知', routine: '定期タスク', updates: 'アップデート管理室', memo: 'メモ' };
+export const names = { news: 'Muse新聞', todo: 'TODO', github: 'GitHub通知', routine: '定期タスク', updates: 'アップデート管理室', memo: '論文置き場' };
 export const order = Object.keys(names);
 export const states = ['未確認', '相談中', '採用', '保留', '見送り', '反映済み'];
 const days = (a, b) => Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
@@ -90,7 +91,7 @@ export function createData(store = null, { now = () => new Date(), box = globalT
     github: () => { const n = me.replies().length, w = me.waiting.github; return w ? `新しい返信 ${w}` : n ? `返信 ${n}` : '返信なし'; },
     routine: () => { const n = me.next(); return n ? `次は${hm(n.at)}` : me.room.scheduled.items.length ? `${me.room.scheduled.items.length}つ` : 'まだなし'; },
     updates: () => { const n = me.pick().length; return n ? `候補 ${n}` : '見終わりました'; },
-    memo: () => { const t = me.draft('memo') || me.room.memos[0]?.text; return !t ? '白紙' : me.draft('memo') ? '書きかけ' : t.split('\n')[0]; },
+    memo: () => `論文 ${PAPERS.length}本`,
   };
   store?.on?.('jobs', () => tell('seen')); store?.on?.('room', () => quiet());
   return me;
