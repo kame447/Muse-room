@@ -1,4 +1,5 @@
 // 論文置き場の全文直訳。本文は各論文のフォルダの paper-ja.md、図は figs/ に置き、開いた時だけ読む。
+// 本文に節ごとの解説（[[EXPLAIN]] から [[/EXPLAIN]]）がある論文は、explain: true を付けると、解説を隠すボタンが出る。
 export const PAPERS = [
   { id: 'firefly', dir: 'paper', title: '蛍効果：マルチエージェントLLMにおける時間的同期の創発', sub: 'arXiv:2612.46851v1（2026年12月29日）・全文直訳・図18点', note: 'LLMエージェントが「いつ行動するか」で同期してしまう現象を、蛍の自発的同期になぞらえて調べた論文。' },
 ];
@@ -10,7 +11,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const isPaper = (n) => /今日の論文/.test(n?.headline ?? '') && /2612\.46851/.test(n?.source ?? '');
 
 // 全幅で出す図（横に長いもの）。それ以外は自然な幅で置く
-const WIDE = /teaser|pop_ridges|flash_fireflies|crowd_grid|pop_daily|pop_mixed|crowd_tasks|figs\/fig\d+\.png/;
+const WIDE = /explain-figs\/|teaser|pop_ridges|flash_fireflies|crowd_grid|pop_daily|pop_mixed|crowd_tasks|figs\/fig\d+\.png/;
 
 const inline = (s) => esc(s)
   .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
@@ -23,7 +24,7 @@ const inline = (s) => esc(s)
 export function paperHtml(md, base = '', dir = 'paper') {
   const out = [];
   const lines = String(md).split('\n');
-  let para = [], list = null, table = null;
+  let para = [], list = null, table = null, explain = null;
   const flushPara = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
   const flushList = () => { if (list) { out.push(`<ul>${list.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>`); list = null; } };
   const flushTable = () => {
@@ -40,6 +41,9 @@ export function paperHtml(md, base = '', dir = 'paper') {
   for (const raw of lines) {
     const line = raw.trim();
     const fig = /^\[\[FIGURE file=(\S+) caption=(.*)\]\]$/.exec(line);
+    if (line === '[[EXPLAIN]]') { flush(); explain = []; continue; }
+    if (line === '[[/EXPLAIN]]') { if (explain) out.push(`<aside class="explain"><b class="explain-tag">解説</b>${explain.map((x) => `<p>${inline(x)}</p>`).join('')}</aside>`); explain = null; continue; }
+    if (explain) { if (line) explain.push(line); continue; }
     const tab = /^\[\[TABLE caption=(.*)\]\]$/.exec(line);
     if (fig) {
       flush();

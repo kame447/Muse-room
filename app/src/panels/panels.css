@@ -137,3 +137,8 @@ body > .mp { position: fixed; }
 .paper-ask .ends button { min-height: 40px; padding: 0 10px; font-weight: 700; color: var(--blue); }
 .paper-thread { background: #fffdf2; margin-bottom: 10px; }
 .paper-thread .quote { display: block; margin-bottom: 4px; font-size: 12.5px; color: var(--soft); text-align: left; }
+
+/* 論文の解説ブロック：直訳本文と区別して、隠すこともできる */
+.paper-full .explain { margin: 10px 0 16px; padding: 12px 14px 4px; border-left: 4px solid #7aa95c; border-radius: 0 12px 12px 0; background: #f2f7ea; font-family: sans-serif; font-size: 13.5px; line-height: 1.8; text-align: left; }
+.paper-full .explain-tag { display: inline-block; margin-bottom: 6px; padding: 1px 10px; border-radius: 999px; background: #7aa95c; color: #fff; font-size: 11px; letter-spacing: .1em; }
+.hide-explain .paper-full .explain { display: none; }
